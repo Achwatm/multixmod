@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Staff::factory()->create([
+        Staff::factory()->admin()->create([
             'name' => 'Test Staff',
             'email' => 'staff@example.com',
         ]);

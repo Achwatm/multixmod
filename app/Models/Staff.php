@@ -6,6 +6,7 @@ use App\Enums\StaffRole;
 use Database\Factories\StaffFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -15,7 +16,7 @@ use Spatie\Multitenancy\Models\Concerns\UsesLandlordConnection;
 /**
  * Platform staff (admins, managers, support) stored in the landlord database.
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class Staff extends Authenticatable
 {
@@ -32,32 +33,44 @@ class Staff extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => StaffRole::class,
         ];
     }
 
     /**
-     * Tenants this staff member has been granted access to.
+     * Tenants this staff member is assigned to. Admins can access all tenants regardless.
      *
      * @return BelongsToMany<Tenant, $this>
      */
     public function tenants(): BelongsToMany
     {
-        return $this->belongsToMany(Tenant::class)
-            ->using(StaffTenant::class)
-            ->withPivot('role')
-            ->withTimestamps();
+        return $this->belongsToMany(Tenant::class)->withTimestamps();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === StaffRole::Admin;
+    }
+
+    public function hasRole(StaffRole ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
     }
 
     /**
-     * The staff member's role for the given tenant, or null without access.
+     * Tenants this staff member can access: all of them for admins, otherwise only assigned ones.
+     *
+     * @return Builder<Tenant>
      */
-    public function roleFor(Tenant $tenant): ?StaffRole
+    public function accessibleTenants(): Builder
     {
-        return $this->tenants()->whereKey($tenant->getKey())->first()?->pivot->role;
+        return $this->isAdmin()
+            ? Tenant::query()
+            : Tenant::query()->whereIn('id', $this->tenants()->select('tenants.id'));
     }
 
-    public function hasRoleFor(Tenant $tenant, StaffRole ...$roles): bool
+    public function canAccessTenant(Tenant $tenant): bool
     {
-        return in_array($this->roleFor($tenant), $roles, true);
+        return $this->isAdmin() || $this->tenants()->whereKey($tenant->getKey())->exists();
     }
 }

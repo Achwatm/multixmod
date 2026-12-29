@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\TenantRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -13,6 +14,9 @@ use Spatie\Multitenancy\Models\Concerns\UsesTenantConnection;
 
 /**
  * A tenant's own user, stored in that tenant's database.
+ *
+ * The role is intentionally not fillable, so it can't be set through mass assignment
+ * (e.g. a registration form); assign it explicitly.
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -31,6 +35,17 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => TenantRole::class,
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === TenantRole::Admin;
+    }
+
+    public function hasRole(TenantRole ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
     }
 }

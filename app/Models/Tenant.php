@@ -10,15 +10,12 @@ use Spatie\Multitenancy\Models\Tenant as BaseTenant;
 class Tenant extends BaseTenant
 {
     /**
-     * Staff members who have been granted access to this tenant.
+     * Staff members assigned to this tenant. Admins can access it without being assigned.
      *
      * @return BelongsToMany<Staff, $this>
      */
     public function staff(): BelongsToMany
     {
-        return $this->belongsToMany(Staff::class)
-            ->using(StaffTenant::class)
-            ->withPivot('role')
-            ->withTimestamps();
+        return $this->belongsToMany(Staff::class)->withTimestamps();
     }
 }
