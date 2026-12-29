@@ -1,0 +1,16 @@
+# Development overrides, applied automatically by `docker compose up`.
+# Mounts the project so code changes apply without a rebuild.
+# To run the production-like image only: docker compose -f docker-compose.yml up --build
+services:
+  app:
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      # Cache files would be written to the mounted bootstrap/cache and go stale.
+      AUTORUN_LARAVEL_OPTIMIZE: "false"
+      AUTORUN_LARAVEL_CONFIG_CACHE: "false"
+      AUTORUN_LARAVEL_ROUTE_CACHE: "false"
+      AUTORUN_LARAVEL_VIEW_CACHE: "false"
+      AUTORUN_LARAVEL_EVENT_CACHE: "false"
