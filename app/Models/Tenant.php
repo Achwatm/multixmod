@@ -2,25 +2,22 @@
 
 namespace App\Models;
 
-use App\Casts\HexColor;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Multitenancy\Models\Tenant as BaseTenant;
 
-#[Fillable(['name', 'domain', 'database', 'accent_color', 'accent_color_2'])]
+#[Fillable(['name', 'domain', 'database', 'theme_id'])]
 class Tenant extends BaseTenant
 {
     /**
-     * Get the attributes that should be cast.
+     * The portal's color theme. Without one the tenant uses the default colors.
      *
-     * @return array<string, string>
+     * @return BelongsTo<Theme, $this>
      */
-    protected function casts(): array
+    public function theme(): BelongsTo
     {
-        return [
-            'accent_color' => HexColor::class,
-            'accent_color_2' => HexColor::class,
-        ];
+        return $this->belongsTo(Theme::class);
     }
 
     /**

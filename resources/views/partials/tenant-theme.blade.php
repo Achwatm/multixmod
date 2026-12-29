@@ -1,29 +1,29 @@
 {{--
-    The tenant's own accent colors, if set. Include after the page styles so these win.
-    Values are validated "#rrggbb" colors (App\Casts\HexColor); dark mode uses a lighter mix of them.
+    The tenant's theme, if it has one. Include after the page styles so these variables win.
+    Every value comes from App\Models\Theme::cssVariables() (validated hex colors only).
 --}}
-@if ($tenant->accent_color)
-    @php($accent = $tenant->accent_color)
-    @php($accent2 = $tenant->accent_color_2 ?? $tenant->accent_color)
+@if ($theme = $tenant->theme)
+    @php($light = $theme->cssVariables('light'))
+    @php($dark = $theme->cssVariables('dark'))
     <style>
         :root {
-            --accent: {{ $accent }};
-            --accent-2: {{ $accent2 }};
-            --accent-soft: color-mix(in srgb, {{ $accent }} 12%, transparent);
+            @foreach ($light as $variable => $value)
+                {{ $variable }}: {{ $value }};
+            @endforeach
         }
 
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --accent: color-mix(in srgb, {{ $accent }} 70%, white);
-                --accent-2: color-mix(in srgb, {{ $accent2 }} 70%, white);
-                --accent-soft: color-mix(in srgb, {{ $accent }} 18%, transparent);
+                @foreach ($dark as $variable => $value)
+                    {{ $variable }}: {{ $value }};
+                @endforeach
             }
         }
 
         :root[data-theme="dark"] {
-            --accent: color-mix(in srgb, {{ $accent }} 70%, white);
-            --accent-2: color-mix(in srgb, {{ $accent2 }} 70%, white);
-            --accent-soft: color-mix(in srgb, {{ $accent }} 18%, transparent);
+            @foreach ($dark as $variable => $value)
+                {{ $variable }}: {{ $value }};
+            @endforeach
         }
     </style>
 @endif
