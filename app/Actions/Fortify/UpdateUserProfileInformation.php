@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\Staff;
+use App\Models\User;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      *
      * @throws ValidationException
      */
-    public function update(Staff $user, array $input): void
+    public function update(Staff|User $user, array $input): void
     {
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
@@ -28,7 +29,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'string',
                 'email',
                 'max:255',
-                Rule::unique(Staff::class)->ignore($user->id),
+                Rule::unique($user::class)->ignore($user->id),
             ],
         ])->validateWithBag('updateProfileInformation');
 
@@ -48,7 +49,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      *
      * @param  array<string, string>  $input
      */
-    protected function updateVerifiedUser(Staff $user, array $input): void
+    protected function updateVerifiedUser(Staff|User $user, array $input): void
     {
         $user->forceFill([
             'name' => $input['name'],

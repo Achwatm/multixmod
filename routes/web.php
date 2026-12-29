@@ -5,25 +5,52 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Multitenancy\Http\Middleware\EnsureValidTenantSession;
 use Spatie\Multitenancy\Http\Middleware\NeedsTenant;
 
+// Fortify's routes file reads its guard from config while it is loaded, so it is loaded once per guard.
+$fortifyRoutes = function (string $guard) {
+    $original = config('fortify.guard');
+    config(['fortify.guard' => $guard]);
+
+    require base_path('vendor/laravel/fortify/routes/routes.php');
+
+    config(['fortify.guard' => $original]);
+};
+
 // Main domain: platform landing page and the staff area.
-Route::domain(config('fortify.domain'))->group(function () {
+Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) {
     Route::get('/', function () {
-        return view('staff.welcome');
+        return view('staff.welcome', ['tenants' => Tenant::query()->orderBy('id')->limit(2)->get()]);
     })->name('home');
 
-    Route::group(['prefix' => 'admin', 'middleware' => 'auth:staff'], function () {
-        Route::get('/', function () {
-            return view('staff.dashboard');
-        })->name('admin.dashboard');
+    Route::prefix('admin')->group(function () use ($fortifyRoutes) {
+        $fortifyRoutes('staff');
 
-        Route::get('/security', function () {
-            return view('staff.security');
-        })->name('admin.security')->middleware('password.confirm');
+        Route::middleware('auth:staff')->group(function () {
+            Route::get('/', function () {
+                return view('staff.dashboard');
+            })->name('admin.dashboard');
+
+            Route::get('/security', function () {
+                return view('staff.security');
+            })->name('admin.security')->middleware('password.confirm');
+        });
     });
 });
 
-Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->group(function () {
+// Tenant domains. Registered after the main domain routes, so these only match other hosts.
+Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('tenant.')->group(function () use ($fortifyRoutes) {
     Route::get('/', function () {
         return view('tenant.welcome', ['tenant' => Tenant::current()]);
-    })->name('tenant.home');
+    })->name('home');
+
+    $fortifyRoutes('web');
+
+    Route::middleware('auth:web')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('tenant.dashboard', ['tenant' => Tenant::current()]);
+        })->name('dashboard');
+
+        Route::get('/profile', function () {
+            return view('tenant.profile', ['tenant' => Tenant::current()]);
+        })->name('profile')->middleware('password.confirm:tenant.password.confirm');
+    });
 });

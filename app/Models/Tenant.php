@@ -18,4 +18,15 @@ class Tenant extends BaseTenant
     {
         return $this->belongsToMany(Staff::class)->withTimestamps();
     }
+
+    /**
+     * The tenant's portal URL, using the current request's scheme and port (e.g. http://tenant1.localhost:8085).
+     */
+    public function url(string $path = '/'): string
+    {
+        $request = request();
+        $port = in_array($request->getPort(), [80, 443], true) ? '' : ':'.$request->getPort();
+
+        return $request->getScheme().'://'.$this->domain.$port.'/'.ltrim($path, '/');
+    }
 }

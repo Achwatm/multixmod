@@ -4,6 +4,7 @@
 
 @section('content')
     <h1>Choose a new password</h1>
+    <p class="muted">Pick a strong password you don't use anywhere else.</p>
 
     <form method="POST" action="{{ route('password.update') }}">
         @csrf

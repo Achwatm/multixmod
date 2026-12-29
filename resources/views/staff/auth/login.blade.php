@@ -3,7 +3,8 @@
 @section('title', 'Log in')
 
 @section('content')
-    <h1>Log in</h1>
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to your staff account.</p>
 
     @if (session('status'))
         <div class="status">{{ session('status') }}</div>

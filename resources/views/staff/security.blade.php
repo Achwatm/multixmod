@@ -9,6 +9,7 @@
 
     <div class="card">
         <h2>Profile information</h2>
+        <p class="muted">Update your name and email address.</p>
 
         @if (session('status') === 'profile-information-updated')
             <div class="status">Profile updated.</div>
@@ -36,6 +37,7 @@
 
     <div class="card">
         <h2>Change password</h2>
+        <p class="muted">Use a long, unique password to keep your account secure.</p>
 
         @if (session('status') === 'password-updated')
             <div class="status">Password updated.</div>

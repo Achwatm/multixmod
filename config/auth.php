@@ -16,9 +16,10 @@ return [
     |
     */
 
+    // Staff on the main domain. SwitchFortifyToTenantTask switches to tenant users on tenant domains.
     'defaults' => [
-        'guard' => env('AUTH_GUARD', 'web'),
-        'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
+        'guard' => env('AUTH_GUARD', 'staff'),
+        'passwords' => env('AUTH_PASSWORD_BROKER', 'staff'),
     ],
 
     /*
@@ -106,6 +107,7 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
+            'connection' => 'tenant',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
             'throttle' => 60,

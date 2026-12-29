@@ -24,6 +24,7 @@
             </a>
 
             <div class="nav-links">
+                <a href="#tenants">Example tenants</a>
                 <a href="#how-it-works">How it works</a>
                 <a href="#features">Features</a>
                 <a href="{{ $staffUrl }}" class="btn btn-ghost">{{ $staffLabel }}</a>
@@ -47,12 +48,42 @@
                     {{ $staffLabel }}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
-                <a href="#how-it-works" class="btn btn-ghost btn-lg">Learn more</a>
+                <a href="#tenants" class="btn btn-ghost btn-lg">See example tenants</a>
             </div>
         </div>
     </header>
 
     <main>
+        <section id="tenants">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Try it</div>
+                    <h2>Example tenants</h2>
+                    <p>Each tenant has its own portal on its own domain, backed by its own database. Open one to see it.</p>
+                </div>
+
+                @if ($tenants->isEmpty())
+                    <p class="empty">No tenants have been created yet.</p>
+                @else
+                    <div class="tenant-links">
+                        @foreach ($tenants as $tenant)
+                            <a href="{{ $tenant->url() }}" class="card tenant-link">
+                                <span class="tenant-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                                <span class="tenant-info">
+                                    <h3>{{ $tenant->name }}</h3>
+                                    <span class="tenant-domain">{{ $tenant->domain }}</span>
+                                </span>
+                                <span class="tenant-open">
+                                    Open portal
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+
         <section id="how-it-works">
             <div class="wrap">
                 <div class="section-head">
@@ -105,18 +136,20 @@
                         <span>Landlord database<small>Tenants · Staff · Roles</small></span>
                     </div>
 
-                    <div class="connector"></div>
+                    @if ($tenants->isNotEmpty())
+                        <div class="connector"></div>
 
-                    <div class="tenants">
-                        @foreach (['acme' => 'Acme Inc.', 'globex' => 'Globex', 'initech' => 'Initech'] as $slug => $name)
-                            <div class="node">
-                                <span class="icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                                </span>
-                                <span>{{ $name }}<small>{{ $slug }}.example.com</small></span>
-                            </div>
-                        @endforeach
-                    </div>
+                        <div class="tenants">
+                            @foreach ($tenants as $tenant)
+                                <a href="{{ $tenant->url() }}" class="node node-link">
+                                    <span class="icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                    </span>
+                                    <span>{{ $tenant->name }}<small>{{ $tenant->domain }} · {{ $tenant->database }}</small></span>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
         </section>

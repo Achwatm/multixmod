@@ -4,19 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
-    @include('staff.partials.styles')
-    <style>
-        .guest { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-        .guest-inner { width: 100%; max-width: 400px; }
-        .brand { text-align: center; font-weight: 700; font-size: 18px; margin-bottom: 24px; }
-    </style>
+    @include('partials.app-styles')
 </head>
 <body>
     <main class="guest">
         <div class="guest-inner">
-            <div class="brand">{{ config('app.name') }} · Staff</div>
+            <a class="guest-brand" href="{{ route('home') }}">
+                <span class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </span>
+                {{ config('app.name') }} · Staff
+            </a>
+
             <div class="card">
                 @yield('content')
+            </div>
+
+            <div class="guest-footer">
+                <a href="{{ route('home') }}">&larr; Back to {{ config('app.name') }}</a>
             </div>
         </div>
     </main>

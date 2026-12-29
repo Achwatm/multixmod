@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
-use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Models\Staff;
+use App\Models\Tenant;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -21,7 +23,8 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Fortify's routes are registered twice in routes/web.php: for staff and for tenant users.
+        Fortify::ignoreRoutes();
     }
 
     /**
@@ -33,19 +36,37 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
-        
+
+        // Include the host, so the same email on two tenants doesn't share one limit.
         RateLimiter::for('login', function (Request $request) {
-            return Limit::perMinute(5)->by(app(LoginRateLimiter::class)->throttleKeyFor($request));
+            return Limit::perMinute(5)->by(app(LoginRateLimiter::class)->throttleKeyFor($request).'|'.$request->getHost());
         });
 
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
-        Fortify::loginView(fn () => view('staff.auth.login'));
-        Fortify::requestPasswordResetLinkView(fn () => view('staff.auth.forgot-password'));
-        Fortify::resetPasswordView(fn (Request $request) => view('staff.auth.reset-password', ['request' => $request]));
-        Fortify::confirmPasswordView(fn () => view('staff.auth.confirm-password'));
+        Fortify::loginView(fn () => view($this->area().'.auth.login'));
+        Fortify::requestPasswordResetLinkView(fn () => view($this->area().'.auth.forgot-password'));
+        Fortify::resetPasswordView(fn (Request $request) => view($this->area().'.auth.reset-password', ['request' => $request]));
+        Fortify::confirmPasswordView(fn () => view($this->area().'.auth.confirm-password'));
 
+        // Staff and tenant users reset their password on different routes.
+        ResetPassword::createUrlUsing(function (object $notifiable, string $token) {
+            $route = $notifiable instanceof Staff ? 'password.reset' : 'tenant.password.reset';
+
+            return url(route($route, [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ], false));
+        });
+    }
+
+    /**
+     * The view folder for the current request: tenant users on a tenant domain, otherwise staff.
+     */
+    protected function area(): string
+    {
+        return Tenant::checkCurrent() ? 'tenant' : 'staff';
     }
 }

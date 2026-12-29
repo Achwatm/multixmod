@@ -294,7 +294,31 @@
     .cta .btn:hover { transform: translateY(-1px); }
 
     footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 28px; }
+    /* Example tenant links */
+    .tenant-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 840px; margin: 0 auto; }
+    .tenant-link { display: flex; align-items: center; gap: 16px; color: inherit; }
+    .tenant-link h3 { margin: 0; }
+    .tenant-mark {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 8px 20px -8px var(--accent);
+    }
+    .tenant-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .tenant-domain { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tenant-open { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+    .tenant-open svg { transition: transform .2s; }
+    .tenant-link:hover .tenant-open svg { transform: translateX(3px); }
+    .node-link { color: inherit; transition: border-color .2s, transform .2s; }
+    .node-link:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .empty { text-align: center; color: var(--muted); }
 
-    .btn-disabled { color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); cursor: not-allowed; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 28px; }
 </style>

@@ -1,25 +1,21 @@
+@php($staff = auth('staff')->user())
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
-    @include('staff.partials.styles')
-    <style>
-        .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
-        .topbar-inner, .content { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-        .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
-        .brand { font-weight: 700; color: var(--text); }
-        .nav { display: flex; align-items: center; gap: 20px; }
-        .nav a.active { font-weight: 600; color: var(--text); }
-        .user { display: flex; align-items: center; gap: 12px; }
-        .content { padding-top: 32px; padding-bottom: 32px; }
-    </style>
+    @include('partials.app-styles')
 </head>
 <body>
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="brand" href="{{ route('admin.dashboard') }}">{{ config('app.name') }} · Staff</a>
+            <a class="brand" href="{{ route('admin.dashboard') }}">
+                <span class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </span>
+                {{ config('app.name') }} · Staff
+            </a>
 
             <nav class="nav">
                 <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
@@ -27,7 +23,8 @@
             </nav>
 
             <div class="user">
-                <span class="muted">{{ auth('staff')->user()->name }}</span>
+                <span class="avatar">{{ mb_strtoupper(mb_substr($staff->name, 0, 1)) }}</span>
+                <span class="name">{{ $staff->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn-link">Log out</button>

@@ -11,6 +11,9 @@
     @include('partials.landing-styles')
 </head>
 <body>
+    @php($accountUrl = auth('web')->check() ? route('tenant.dashboard') : route('tenant.login'))
+    @php($accountLabel = auth('web')->check() ? 'Open dashboard' : 'Sign in')
+
     <nav class="nav">
         <div class="wrap">
             <a href="/" class="logo">
@@ -19,7 +22,7 @@
             </a>
 
             <div class="nav-links">
-                <span class="btn btn-disabled" title="Coming soon">Sign in</span>
+                <a href="{{ $accountUrl }}" class="btn btn-ghost">{{ $accountLabel }}</a>
             </div>
         </div>
     </nav>
@@ -36,7 +39,10 @@
             </p>
 
             <div class="hero-actions">
-                <span class="btn btn-lg btn-disabled" title="Coming soon">Sign in · coming soon</span>
+                <a href="{{ $accountUrl }}" class="btn btn-primary btn-lg">
+                    {{ $accountLabel }}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
             </div>
         </div>
     </header>
