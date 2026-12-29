@@ -21,6 +21,7 @@ services:
       SESSION_DRIVER: database
       CACHE_STORE: database
       QUEUE_CONNECTION: database
+      ADMIN_DOMAIN: localhost
     healthcheck:
       test: ["CMD", "curl", "-fs", "http://localhost:8080/up"]
       interval: 10s

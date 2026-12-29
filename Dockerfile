@@ -13,6 +13,10 @@ ENV PHP_OPCACHE_ENABLE=1 \
     AUTORUN_ENABLED=true \
     LOG_CHANNEL=stderr
 
+USER root
+RUN install-php-extensions intl
+USER www-data
+
 WORKDIR /var/www/html
 
 COPY --chown=www-data:www-data composer.json composer.lock ./

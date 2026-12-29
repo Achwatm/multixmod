@@ -8,6 +8,8 @@ services:
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
+      # OPcache never rechecks files in this image, so mounted code changes would be ignored.
+      PHP_OPCACHE_ENABLE: "0"
       # Cache files would be written to the mounted bootstrap/cache and go stale.
       AUTORUN_LARAVEL_OPTIMIZE: "false"
       AUTORUN_LARAVEL_CONFIG_CACHE: "false"
