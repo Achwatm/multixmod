@@ -1,9 +1,10 @@
 @php($staff = auth('staff')->user())
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ $themeMode }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('partials.theme-script')
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
     @include('partials.app-styles')
 </head>
@@ -23,6 +24,7 @@
             </nav>
 
             <div class="user">
+                @include('partials.theme-switch', ['action' => route('admin.theme')])
                 <span class="avatar">{{ mb_strtoupper(mb_substr($staff->name, 0, 1)) }}</span>
                 <span class="name">{{ $staff->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">

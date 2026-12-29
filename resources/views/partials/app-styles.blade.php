@@ -3,6 +3,7 @@
 <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 <style>
     :root {
+        color-scheme: light;
         --bg: #f8fafc;
         --surface: #ffffff;
         --surface-2: #f1f5f9;
@@ -21,8 +22,10 @@
         --grid-line: rgba(15, 23, 42, 0.05);
     }
 
+    /* Dark mode: set by <html data-theme="light|dark"> (dark by default); the system preference is only a fallback. */
     @media (prefers-color-scheme: dark) {
-        :root {
+        :root:not([data-theme="light"]) {
+            color-scheme: dark;
             --bg: #0b1120;
             --surface: #111827;
             --surface-2: #1e293b;
@@ -40,6 +43,26 @@
             --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
             --grid-line: rgba(255, 255, 255, 0.04);
         }
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1f2a3c;
+        --input-border: #334155;
+        --accent: #818cf8;
+        --accent-2: #22d3ee;
+        --accent-soft: rgba(129, 140, 248, 0.16);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
+        --success: #34d399;
+        --success-soft: rgba(52, 211, 153, 0.12);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+        --grid-line: rgba(255, 255, 255, 0.04);
     }
 
     * { box-sizing: border-box; }
@@ -312,6 +335,30 @@
         background: var(--accent-soft);
         border-radius: 50%;
     }
+    .theme-switch {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+    }
+    .theme-switch button {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 28px;
+        padding: 0;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: color .15s, background .15s;
+    }
+    .theme-switch button:hover { color: var(--text); }
+    .theme-switch button.active { color: var(--accent); background: var(--surface); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
+    .theme-switch svg { width: 16px; height: 16px; }
     .content { padding-top: 40px; padding-bottom: 56px; }
     .content > h1 { margin-bottom: 28px; }
     .content .card { padding: 28px 32px; }

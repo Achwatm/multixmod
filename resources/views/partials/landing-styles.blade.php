@@ -1,6 +1,7 @@
 {{-- Shared styles for the public landing pages (main domain and tenant domains). --}}
 <style>
     :root {
+        color-scheme: light;
         --bg: #f8fafc;
         --surface: #ffffff;
         --surface-2: #f1f5f9;
@@ -18,8 +19,10 @@
         --grid-line: rgba(15, 23, 42, 0.05);
     }
 
+    /* Dark mode: set by <html data-theme="light|dark"> (dark by default); the system preference is only a fallback. */
     @media (prefers-color-scheme: dark) {
-        :root {
+        :root:not([data-theme="light"]) {
+            color-scheme: dark;
             --bg: #0b1120;
             --surface: #111827;
             --surface-2: #1e293b;
@@ -36,6 +39,25 @@
             --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
             --grid-line: rgba(255, 255, 255, 0.04);
         }
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1f2a3c;
+        --accent: #818cf8;
+        --accent-2: #22d3ee;
+        --accent-soft: rgba(129, 140, 248, 0.14);
+        --success: #34d399;
+        --success-soft: rgba(52, 211, 153, 0.12);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.12);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+        --grid-line: rgba(255, 255, 255, 0.04);
     }
 
     * { box-sizing: border-box; }

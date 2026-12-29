@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StaffRole;
+use App\Enums\ThemeMode;
 use Database\Factories\StaffFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -16,7 +17,7 @@ use Spatie\Multitenancy\Models\Concerns\UsesLandlordConnection;
 /**
  * Platform staff (admins, managers, support) stored in the landlord database.
  */
-#[Fillable(['name', 'email', 'password', 'role'])]
+#[Fillable(['name', 'email', 'password', 'role', 'theme'])]
 #[Hidden(['password', 'remember_token'])]
 class Staff extends Authenticatable
 {
@@ -34,6 +35,7 @@ class Staff extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => StaffRole::class,
+            'theme' => ThemeMode::class,
         ];
     }
 

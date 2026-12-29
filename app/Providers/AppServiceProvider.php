@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Enums\ThemeMode;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +24,11 @@ class AppServiceProvider extends ServiceProvider
         // Lets a plain `php artisan migrate` (run on deploy) migrate the landlord database.
         // Tenant migrations run separately via `tenants:artisan`.
         $this->loadMigrationsFrom(database_path('migrations/landlord'));
+
+        // The logged-in user's light / dark choice for <html data-theme>, dark for guests. The default
+        // guard is staff on the main domain and tenant users on tenant domains.
+        View::composer(['staff.layouts.*', 'tenant.layouts.*', 'staff.welcome', 'tenant.welcome'], function ($view) {
+            $view->with('themeMode', (auth()->user()?->theme ?? ThemeMode::Dark)->value);
+        });
     }
 }

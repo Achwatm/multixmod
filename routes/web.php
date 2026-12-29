@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UpdateThemeController;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Route;
 use Spatie\Multitenancy\Http\Middleware\EnsureValidTenantSession;
@@ -32,6 +33,8 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::get('/security', function () {
                 return view('staff.security');
             })->name('admin.security')->middleware('password.confirm');
+
+            Route::put('/theme', UpdateThemeController::class)->name('admin.theme');
         });
     });
 });
@@ -52,5 +55,7 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         Route::get('/profile', function () {
             return view('tenant.profile', ['tenant' => Tenant::current()]);
         })->name('profile')->middleware('password.confirm:tenant.password.confirm');
+
+        Route::put('/theme', UpdateThemeController::class)->name('theme');
     });
 });
