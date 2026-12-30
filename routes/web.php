@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,8 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             })->name('admin.security')->middleware('password.confirm');
 
             Route::put('/theme', UpdateThemeController::class)->name('admin.theme');
+
+            Route::resource('tenants', TenantController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.tenants');
         });
     });
 });

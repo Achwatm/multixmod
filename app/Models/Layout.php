@@ -54,6 +54,18 @@ class Layout extends Model
         return static::query()->active()->first();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    public function preview(): array
+    {
+        return [
+            'name' => $this->name,
+            'group' => $this->group->label(),
+            'description' => $this->description,
+        ];
+    }
+
     public function viewExists(): bool
     {
         return View::exists($this->view);

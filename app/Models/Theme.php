@@ -27,6 +27,11 @@ class Theme extends Model
         'accent_2' => '--accent-2',
     ];
 
+    public const DEFAULTS = [
+        'light' => ['bg' => '#f8fafc', 'surface' => '#ffffff', 'surface_2' => '#f1f5f9', 'text' => '#0f172a', 'muted' => '#64748b', 'border' => '#e2e8f0', 'input_border' => '#cbd5e1', 'accent' => '#6366f1', 'accent_2' => '#06b6d4'],
+        'dark' => ['bg' => '#0b1120', 'surface' => '#111827', 'surface_2' => '#1e293b', 'text' => '#f1f5f9', 'muted' => '#94a3b8', 'border' => '#1f2a3c', 'input_border' => '#334155', 'accent' => '#818cf8', 'accent_2' => '#22d3ee'],
+    ];
+
     protected $guarded = ['id'];
 
     /**
@@ -45,6 +50,32 @@ class Theme extends Model
         }
 
         return $casts;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function palette(?self $theme, string $mode): array
+    {
+        $colors = self::DEFAULTS[$mode];
+
+        foreach (array_keys($colors) as $color) {
+            $colors[$color] = $theme?->{"{$mode}_{$color}"} ?? $colors[$color];
+        }
+
+        return $colors;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function preview(?self $theme): array
+    {
+        return [
+            'name' => $theme?->name ?? 'Default',
+            'light' => self::palette($theme, 'light'),
+            'dark' => self::palette($theme, 'dark'),
+        ];
     }
 
     /**

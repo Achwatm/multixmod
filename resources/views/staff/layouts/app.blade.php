@@ -7,6 +7,7 @@
     @include('partials.theme-script')
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
     @include('partials.app-styles')
+    @stack('styles')
 </head>
 <body>
     <header class="topbar">
@@ -20,6 +21,7 @@
 
             <nav class="nav">
                 <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
+                <a href="{{ route('admin.tenants.index') }}" @class(['active' => request()->routeIs('admin.tenants.*')])>Tenants</a>
                 <a href="{{ route('admin.security') }}" @class(['active' => request()->routeIs('admin.security')])>Security</a>
             </nav>
 
@@ -38,5 +40,6 @@
     <main class="content">
         @yield('content')
     </main>
+    @stack('scripts')
 </body>
 </html>
