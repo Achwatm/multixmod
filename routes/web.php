@@ -6,7 +6,9 @@ use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
+use App\Models\Layout;
 use App\Models\Tenant;
+use App\Models\Theme;
 use Illuminate\Support\Facades\Route;
 use Spatie\Multitenancy\Http\Middleware\EnsureValidTenantSession;
 use Spatie\Multitenancy\Http\Middleware\NeedsTenant;
@@ -24,7 +26,11 @@ $fortifyRoutes = function (string $guard) {
 // Main domain: platform landing page and the staff area.
 Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) {
     Route::get('/', function () {
-        return view('staff.welcome', ['tenants' => Tenant::query()->orderBy('id')->limit(2)->get()]);
+        return view('staff.welcome', [
+            'tenants' => Tenant::query()->orderBy('id')->limit(2)->get(),
+            'themeCount' => Theme::count(),
+            'layoutCount' => Layout::count(),
+        ]);
     })->name('home');
 
     Route::prefix('admin')->group(function () use ($fortifyRoutes) {

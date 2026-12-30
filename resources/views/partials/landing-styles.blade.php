@@ -203,6 +203,9 @@
 
     /* Cards */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1000px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .cards-4 { grid-template-columns: minmax(0, 1fr); } }
     .card {
         padding: 28px;
         background: var(--surface);

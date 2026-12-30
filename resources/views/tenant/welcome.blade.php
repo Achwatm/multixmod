@@ -36,7 +36,7 @@
             <h1>Welcome to <span class="gradient-text">{{ $tenant->name }}</span></h1>
 
             <p>
-                This is the private portal of {{ $tenant->name }}. Employees and clients sign in here
+                This is the private portal of {{ $tenant->name }}. Admins, employees and clients sign in here
                 to access their account and everything shared with them.
             </p>
 
@@ -52,13 +52,21 @@
     <main>
         <section>
             <div class="wrap">
-                <div class="cards">
+                <div class="cards cards-4">
+                    <div class="card">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                        </div>
+                        <h3>For admins</h3>
+                        <p>Manage every account of {{ $tenant->name }}: add users, change roles and deactivate access.</p>
+                    </div>
+
                     <div class="card">
                         <div class="icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                         </div>
                         <h3>For employees</h3>
-                        <p>Work with your team and the clients of {{ $tenant->name }} in one place.</p>
+                        <p>Work with the clients of {{ $tenant->name }} in one place and manage their accounts.</p>
                     </div>
 
                     <div class="card">
