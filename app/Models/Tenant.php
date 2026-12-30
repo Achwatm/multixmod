@@ -50,6 +50,16 @@ class Tenant extends BaseTenant
     }
 
     /**
+     * Modules switched on for this tenant.
+     *
+     * @return BelongsToMany<Module, $this>
+     */
+    public function modules(): BelongsToMany
+    {
+        return $this->belongsToMany(Module::class)->withTimestamps();
+    }
+
+    /**
      * The tenant's portal URL, using the current request's scheme and port (e.g. http://tenant1.localhost:8085).
      */
     public function url(string $path = '/'): string

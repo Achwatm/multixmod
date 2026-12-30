@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\TenantModuleController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\UserController;
@@ -51,6 +53,10 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::get('/tenants/{tenant}/staff/search', [TenantStaffController::class, 'search'])->name('admin.tenants.staff.search');
             Route::post('/tenants/{tenant}/staff', [TenantStaffController::class, 'store'])->name('admin.tenants.staff.store');
             Route::delete('/tenants/{tenant}/staff/{staff}', [TenantStaffController::class, 'destroy'])->name('admin.tenants.staff.destroy');
+            Route::get('/tenants/{tenant}/modules', [TenantModuleController::class, 'index'])->name('admin.tenants.modules.index');
+            Route::put('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'store'])->name('admin.tenants.modules.store');
+            Route::delete('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'destroy'])->name('admin.tenants.modules.destroy');
+            Route::resource('modules', ModuleController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.modules');
             Route::resource('themes', ThemeController::class)->names('admin.themes');
             Route::resource('staff', StaffController::class)->except('destroy')->names('admin.staff');
             Route::patch('/staff/{staff}/status', [StaffController::class, 'toggleStatus'])->name('admin.staff.status');

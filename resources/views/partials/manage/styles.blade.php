@@ -24,6 +24,10 @@
     .t-name small { display: block; overflow: hidden; font-size: 13px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
     .t-cell { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
     .t-cell .muted { font-size: 13px; }
+    .page-tabs { display: flex; gap: 4px; margin: -8px 0 24px; overflow-x: auto; border-bottom: 1px solid var(--border); }
+    .page-tabs a { display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; padding: 10px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--muted); border-bottom: 2px solid transparent; }
+    .page-tabs a:hover { color: var(--text); text-decoration: none; }
+    .page-tabs a.active { color: var(--accent); border-color: var(--accent); }
     .empty { padding: 40px 24px; text-align: center; color: var(--muted); }
 
     .dropdown { position: relative; justify-self: end; }
