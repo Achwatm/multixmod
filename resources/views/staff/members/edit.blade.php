@@ -3,8 +3,8 @@
 @section('title', "Edit {$member->name}")
 
 @push('styles')
-    @include('staff.tenants.partials.styles')
-    @include('staff.members.partials.styles')
+    @include('partials.manage.styles')
+    @include('partials.manage.people-styles')
 @endpush
 
 @section('content')
@@ -17,5 +17,5 @@
         </div>
     </div>
 
-    @include('staff.members.partials.form', ['action' => route('admin.staff.update', $member), 'method' => 'PUT', 'submit' => 'Save changes', 'cancel' => route('admin.staff.show', $member)])
+    @include('partials.manage.person-form', ['fixedRoleHint' => 'You can only add and edit support staff.', 'roleHint' => 'Admins can access every tenant; managers and support only the tenants they are assigned to.', 'action' => route('admin.staff.update', $member), 'method' => 'PUT', 'submit' => 'Save changes', 'cancel' => route('admin.staff.show', $member)])
 @endsection

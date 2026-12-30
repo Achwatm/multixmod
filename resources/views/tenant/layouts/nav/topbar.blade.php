@@ -51,6 +51,7 @@
             .tl-backdrop { top: 64px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-topbar-layout">
     <header class="tl-header tl-chrome">
@@ -87,5 +88,6 @@
     </main>
 
     @include('partials.nav.scripts')
+    @stack('scripts')
 </body>
 </html>

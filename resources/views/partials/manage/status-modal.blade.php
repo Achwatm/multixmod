@@ -1,8 +1,7 @@
-@php($reopen = $errors->toggleStaff->any() && old('status_member'))
-@php($reopenMember = $reopen ? \App\Models\Staff::find(old('status_member')) : null)
-@php($reopenMember = $reopenMember && auth('staff')->user()->can('toggleStatus', $reopenMember) ? $reopenMember : null)
-<dialog class="modal" id="staff-status-modal" aria-labelledby="staff-status-title" @if ($reopenMember) data-open @endif>
-    <form method="POST" action="{{ $reopenMember ? route('admin.staff.status', $reopenMember) : '' }}" data-status-form>
+@php($reopenMember = $errors->{$statusBag}->any() && old('status_member') ? $statusModel::find(old('status_member')) : null)
+@php($reopenMember = $reopenMember && auth()->user()->can('toggleStatus', $reopenMember) ? $reopenMember : null)
+<dialog class="modal" id="status-modal" aria-labelledby="status-title" @if ($reopenMember) data-open @endif>
+    <form method="POST" action="{{ $reopenMember ? route($statusRoute, $reopenMember) : '' }}" data-status-form>
         @csrf
         @method('PATCH')
         <input type="hidden" name="status_member" value="{{ $reopenMember?->id }}" data-status-id>
@@ -10,14 +9,14 @@
         <div class="modal-title" data-status-icon>
             <x-icon name="user-minus" class="i" data-icon-deactivate />
             <x-icon name="user-check" class="i" data-icon-activate hidden />
-            <h2 id="staff-status-title"><span data-status-verb>{{ $reopenMember?->is_active === false ? 'Activate' : 'Deactivate' }}</span> <span data-status-name>{{ $reopenMember?->name }}</span>?</h2>
+            <h2 id="status-title"><span data-status-verb>{{ $reopenMember?->is_active === false ? 'Activate' : 'Deactivate' }}</span> <span data-status-name>{{ $reopenMember?->name }}</span>?</h2>
         </div>
         <p class="muted" data-status-text></p>
 
         <div class="field">
             <label for="status-password">Your password</label>
             <input id="status-password" type="password" name="password" required autocomplete="current-password">
-            @error('password', 'toggleStaff') <div class="error">{{ $message }}</div> @enderror
+            @error('password', $statusBag) <div class="error">{{ $message }}</div> @enderror
         </div>
 
         <div class="modal-actions">
@@ -30,7 +29,7 @@
 @push('scripts')
     <script>
         (() => {
-            const modal = document.getElementById('staff-status-modal');
+            const modal = document.getElementById('status-modal');
             const form = modal.querySelector('[data-status-form]');
             const password = modal.querySelector('#status-password');
             const texts = {
@@ -68,7 +67,7 @@
             document.addEventListener('keydown', (event) => event.key === 'Escape' && modal.open && modal.close());
 
             @if ($reopenMember)
-                fill(@js(['action' => route('admin.staff.status', $reopenMember), 'id' => (string) $reopenMember->id, 'name' => $reopenMember->name, 'active' => $reopenMember->is_active ? '1' : '0']));
+                fill(@js(['action' => route($statusRoute, $reopenMember), 'id' => (string) $reopenMember->id, 'name' => $reopenMember->name, 'active' => $reopenMember->is_active ? '1' : '0']));
                 modal.showModal();
                 password.focus();
             @endif

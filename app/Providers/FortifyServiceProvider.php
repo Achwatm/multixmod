@@ -47,7 +47,7 @@ class FortifyServiceProvider extends ServiceProvider
                 return null;
             }
 
-            if ($user instanceof Staff && ! $user->is_active) {
+            if (! $user->is_active) {
                 throw ValidationException::withMessages([Fortify::username() => 'This account has been deactivated.']);
             }
 

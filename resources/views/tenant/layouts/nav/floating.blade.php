@@ -101,6 +101,7 @@
             .tl-main .content { padding-left: 4px; padding-right: 4px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-floating">
     <div class="tl-layout">
@@ -161,5 +162,6 @@
     </div>
 
     @include('partials.nav.scripts')
+    @stack('scripts')
 </body>
 </html>

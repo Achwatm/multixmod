@@ -8,6 +8,8 @@ use App\Enums\ThemeMode;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -38,6 +40,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => TenantRole::class,
             'theme' => ThemeMode::class,
+            'is_active' => 'boolean',
         ];
     }
 
@@ -49,5 +52,41 @@ class User extends Authenticatable
     public function hasRole(TenantRole ...$roles): bool
     {
         return in_array($this->role, $roles, true);
+    }
+
+    #[Scope]
+    protected function visibleTo(Builder $query, User $viewer): void
+    {
+        match ($viewer->role) {
+            TenantRole::Admin => null,
+            TenantRole::Employee => $query->where('role', TenantRole::Client->value),
+            TenantRole::Client => $query->whereRaw('1 = 0'),
+        };
+    }
+
+    public function canSee(User $other): bool
+    {
+        return match ($this->role) {
+            TenantRole::Admin => true,
+            TenantRole::Employee => $other->role === TenantRole::Client,
+            TenantRole::Client => false,
+        };
+    }
+
+    /**
+     * @return list<TenantRole>
+     */
+    public function assignableRoles(): array
+    {
+        return match ($this->role) {
+            TenantRole::Admin => TenantRole::cases(),
+            TenantRole::Employee => [TenantRole::Client],
+            TenantRole::Client => [],
+        };
+    }
+
+    public function canManage(User $other): bool
+    {
+        return in_array($other->role, $this->assignableRoles(), true);
     }
 }

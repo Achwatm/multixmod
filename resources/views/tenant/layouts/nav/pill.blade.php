@@ -43,6 +43,7 @@
             .tl-pill-layout .content { padding-bottom: 140px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-pill-layout">
     <header class="tl-header tl-chrome">
@@ -65,5 +66,6 @@
     </main>
 
     @include('partials.nav.scripts')
+    @stack('scripts')
 </body>
 </html>

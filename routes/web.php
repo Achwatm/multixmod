@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Route;
@@ -69,5 +70,8 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         })->name('profile')->middleware('password.confirm:tenant.password.confirm');
 
         Route::put('/theme', UpdateThemeController::class)->name('theme');
+
+        Route::resource('users', UserController::class)->except('destroy');
+        Route::patch('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
     });
 });

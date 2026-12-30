@@ -90,6 +90,7 @@
             .tl-topbar { padding: 0 16px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-brand-layout">
     <div class="tl-layout">
@@ -153,5 +154,6 @@
             });
         })();
     </script>
+    @stack('scripts')
 </body>
 </html>

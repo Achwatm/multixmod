@@ -27,6 +27,7 @@
             .tl-tabs { margin: 0 -12px 0 -16px; padding: 0 12px 0 16px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-tabs-layout">
     <header class="tl-header tl-chrome">
@@ -54,5 +55,6 @@
     </main>
 
     @include('partials.nav.scripts')
+    @stack('scripts')
 </body>
 </html>

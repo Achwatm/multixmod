@@ -111,6 +111,7 @@
             .tl-sheet-grid a { display: grid; justify-items: center; gap: 8px; padding: 16px 8px; font-size: 13px; font-weight: 500; color: var(--muted); background: var(--surface-2); border-radius: 14px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-rail-layout">
     @php($tabs = count($links) > 5 ? array_slice($links, 0, 4) : $links)
@@ -193,5 +194,6 @@
             });
         })();
     </script>
+    @stack('scripts')
 </body>
 </html>

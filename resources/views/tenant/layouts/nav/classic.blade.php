@@ -73,6 +73,7 @@
             .tl-topbar { padding: 0 16px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-classic">
     <div class="tl-layout">
@@ -131,5 +132,6 @@
     </div>
 
     @include('partials.nav.scripts')
+    @stack('scripts')
 </body>
 </html>

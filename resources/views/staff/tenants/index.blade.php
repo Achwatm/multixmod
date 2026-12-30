@@ -3,7 +3,7 @@
 @section('title', 'Tenants')
 
 @push('styles')
-    @include('staff.tenants.partials.styles')
+    @include('partials.manage.styles')
 @endpush
 
 @section('content')

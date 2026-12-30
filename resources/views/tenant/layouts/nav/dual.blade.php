@@ -106,6 +106,7 @@
             .tl-topbar { padding: 0 16px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-dual">
     @php($current = collect($groups)->firstWhere('active', true) ?? $groups[0])
@@ -178,5 +179,6 @@
             }));
         })();
     </script>
+    @stack('scripts')
 </body>
 </html>

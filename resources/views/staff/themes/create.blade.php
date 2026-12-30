@@ -3,7 +3,7 @@
 @section('title', 'New theme')
 
 @push('styles')
-    @include('staff.tenants.partials.styles')
+    @include('partials.manage.styles')
     @include('staff.themes.partials.styles')
 @endpush
 

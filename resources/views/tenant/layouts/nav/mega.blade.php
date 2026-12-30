@@ -95,6 +95,7 @@
             .tl-header-inner { padding: 0 12px 0 16px; }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="tl-mega-layout">
     <header class="tl-header tl-chrome">
@@ -173,5 +174,6 @@
             document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
         })();
     </script>
+    @stack('scripts')
 </body>
 </html>

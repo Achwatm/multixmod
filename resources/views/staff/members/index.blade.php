@@ -3,8 +3,8 @@
 @section('title', 'Staff')
 
 @push('styles')
-    @include('staff.tenants.partials.styles')
-    @include('staff.members.partials.styles')
+    @include('partials.manage.styles')
+    @include('partials.manage.people-styles')
 @endpush
 
 @section('content')
@@ -83,7 +83,7 @@
     {{ $members->links('partials.pagination') }}
 
     @can('create', \App\Models\Staff::class)
-        @include('staff.members.partials.status-modal')
+        @include('partials.manage.status-modal', ['statusModel' => \App\Models\Staff::class, 'statusRoute' => 'admin.staff.status', 'statusBag' => 'toggleStaff'])
     @endcan
 @endsection
 

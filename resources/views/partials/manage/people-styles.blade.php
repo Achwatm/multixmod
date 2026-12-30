@@ -1,5 +1,6 @@
 <style>
     .m-row { grid-template-columns: minmax(0, 2.4fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, .8fr) minmax(0, 1fr) 48px; }
+    .m-row.u-row { grid-template-columns: minmax(0, 2.4fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1fr) 48px; }
     .m-row.inactive .t-name, .m-row.inactive .t-cell { opacity: .55; }
     .badge-success { color: var(--success); background: var(--success-soft); }
     .badge-muted { color: var(--muted); background: var(--surface-2); }
@@ -28,7 +29,7 @@
     .status-error::before { content: "!"; background: var(--danger); }
 
     @media (max-width: 860px) {
-        .m-row { grid-template-columns: minmax(0, 1fr) 48px; }
+        .m-row, .m-row.u-row { grid-template-columns: minmax(0, 1fr) 48px; }
         .m-row .t-cell:nth-child(4), .m-row .t-cell:nth-child(5) { display: none; }
         .m-row .t-cell:nth-child(2), .m-row .t-cell:nth-child(3) { display: inline-flex; }
     }

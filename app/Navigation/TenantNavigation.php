@@ -2,6 +2,9 @@
 
 namespace App\Navigation;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
 class TenantNavigation
 {
     /**
@@ -11,6 +14,7 @@ class TenantNavigation
     {
         return [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home', 'route' => 'tenant.dashboard', 'description' => 'Your overview'],
+            ['key' => 'users', 'label' => 'Users', 'icon' => 'users', 'route' => 'tenant.users.index', 'pattern' => 'tenant.users.*', 'description' => 'People with access to this portal', 'can' => ['viewAny', User::class]],
             ['key' => 'account', 'label' => 'Account', 'icon' => 'user', 'children' => [
                 ['key' => 'profile', 'label' => 'Profile', 'icon' => 'user', 'route' => 'tenant.profile', 'description' => 'Name, email and password'],
             ]],
@@ -22,7 +26,9 @@ class TenantNavigation
      */
     public static function groups(): array
     {
-        return array_map(static::resolve(...), static::definition());
+        $items = array_filter(static::definition(), fn (array $item) => ! isset($item['can']) || Gate::allows(...$item['can']));
+
+        return array_values(array_map(static::resolve(...), $items));
     }
 
     /**
@@ -52,7 +58,7 @@ class TenantNavigation
             'url' => isset($item['route']) ? route($item['route']) : null,
             'children' => $children,
             'active' => isset($item['route'])
-                ? request()->routeIs($item['route'])
+                ? request()->routeIs($item['pattern'] ?? $item['route'])
                 : in_array(true, array_column($children, 'active'), true),
         ];
     }

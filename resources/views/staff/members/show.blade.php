@@ -3,8 +3,8 @@
 @section('title', $member->name)
 
 @push('styles')
-    @include('staff.tenants.partials.styles')
-    @include('staff.members.partials.styles')
+    @include('partials.manage.styles')
+    @include('partials.manage.people-styles')
 @endpush
 
 @section('content')
@@ -82,6 +82,6 @@
     </div>
 
     @can('toggleStatus', $member)
-        @include('staff.members.partials.status-modal')
+        @include('partials.manage.status-modal', ['statusModel' => \App\Models\Staff::class, 'statusRoute' => 'admin.staff.status', 'statusBag' => 'toggleStaff'])
     @endcan
 @endsection

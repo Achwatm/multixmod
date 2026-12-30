@@ -21,14 +21,14 @@
         @if (count($roles) === 1)
             <input type="hidden" name="role" value="{{ $roles[0]->value }}">
             <div class="fixed-value"><span class="badge">{{ ucfirst($roles[0]->value) }}</span></div>
-            <div class="field-hint">{{ $member->is(auth('staff')->user()) ? 'You cannot change your own role.' : 'You can only add and edit support staff.' }}</div>
+            <div class="field-hint">{{ $member->is(auth()->user()) ? 'You cannot change your own role.' : $fixedRoleHint }}</div>
         @else
             <select id="role" name="role" required>
                 @foreach ($roles as $role)
                     <option value="{{ $role->value }}" @selected(old('role', $member->role?->value) === $role->value)>{{ ucfirst($role->value) }}</option>
                 @endforeach
             </select>
-            <div class="field-hint">Admins can access every tenant; managers and support only the tenants they are assigned to.</div>
+            <div class="field-hint">{{ $roleHint }}</div>
         @endif
         @error('role') <div class="error">{{ $message }}</div> @enderror
     </div>
