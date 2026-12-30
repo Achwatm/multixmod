@@ -160,6 +160,6 @@
         </div>
     </div>
 
-    @include('tenant.layouts.partials.scripts')
+    @include('partials.nav.scripts')
 </body>
 </html>

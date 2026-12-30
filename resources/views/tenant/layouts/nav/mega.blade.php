@@ -156,7 +156,7 @@
         @yield('content')
     </main>
 
-    @include('tenant.layouts.partials.scripts')
+    @include('partials.nav.scripts')
     <script>
         (() => {
             const triggers = document.querySelectorAll('[data-mega]');

@@ -165,7 +165,7 @@
         </div>
     </div>
 
-    @include('tenant.layouts.partials.scripts')
+    @include('partials.nav.scripts')
     <script>
         (() => {
             const close = document.querySelector('.tl-close');

@@ -27,6 +27,18 @@ class Theme extends Model
         'accent_2' => '--accent-2',
     ];
 
+    public const LABELS = [
+        'bg' => 'Background',
+        'surface' => 'Surface',
+        'surface_2' => 'Secondary surface',
+        'text' => 'Text',
+        'muted' => 'Muted text',
+        'border' => 'Border',
+        'input_border' => 'Input border',
+        'accent' => 'Accent',
+        'accent_2' => 'Second accent',
+    ];
+
     public const DEFAULTS = [
         'light' => ['bg' => '#f8fafc', 'surface' => '#ffffff', 'surface_2' => '#f1f5f9', 'text' => '#0f172a', 'muted' => '#64748b', 'border' => '#e2e8f0', 'input_border' => '#cbd5e1', 'accent' => '#6366f1', 'accent_2' => '#06b6d4'],
         'dark' => ['bg' => '#0b1120', 'surface' => '#111827', 'surface_2' => '#1e293b', 'text' => '#f1f5f9', 'muted' => '#94a3b8', 'border' => '#1f2a3c', 'input_border' => '#334155', 'accent' => '#818cf8', 'accent_2' => '#22d3ee'],

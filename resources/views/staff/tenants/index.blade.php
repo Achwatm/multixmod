@@ -9,7 +9,7 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Tenants <span class="badge">{{ $tenants->count() }}</span></h1>
+            <h1>Tenants <span class="badge">{{ $tenants->total() }}</span></h1>
             <p class="muted">{{ auth('staff')->user()->isAdmin() ? 'All tenants on the platform.' : 'Tenants you have been assigned to.' }}</p>
         </div>
     </div>
@@ -61,6 +61,8 @@
             @endforeach
         @endif
     </div>
+
+    {{ $tenants->links('partials.pagination') }}
 @endsection
 
 @push('scripts')

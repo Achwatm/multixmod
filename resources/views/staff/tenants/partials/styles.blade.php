@@ -128,6 +128,22 @@
     .live-meta strong { display: block; }
     .live-meta p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 
+    .pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+    .pager-info { margin: 0; font-size: 14px; color: var(--muted); }
+    .pager-info strong { color: var(--text); font-weight: 600; }
+    .pager-links { display: flex; align-items: center; gap: 4px; }
+    .pager-btn { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; transition: background .15s, border-color .15s, color .15s; }
+    a.pager-btn:hover { text-decoration: none; background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .pager-btn.active { color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); border-color: transparent; }
+    .pager-btn[aria-disabled="true"] { opacity: .4; }
+    .pager-gap { background: none; border-color: transparent; color: var(--muted); }
+    .pager-next { transform: rotate(180deg); }
+    @media (max-width: 640px) {
+        .pager { justify-content: center; }
+        .pager-info { width: 100%; text-align: center; }
+        .pager-page, .pager-gap { display: none; }
+    }
+
     @media (max-width: 1000px) {
         .edit-grid { grid-template-columns: minmax(0, 1fr); }
         .edit-aside { position: static; order: -1; }

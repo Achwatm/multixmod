@@ -174,7 +174,7 @@
         </div>
     @endif
 
-    @include('tenant.layouts.partials.scripts')
+    @include('partials.nav.scripts')
     <script>
         (() => {
             const button = document.querySelector('[data-pin]');

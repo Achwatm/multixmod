@@ -3,5 +3,5 @@
 @include('partials.theme-script')
 <title>@yield('title') · {{ $tenant->name }}</title>
 @include('partials.app-styles')
-@include('tenant.layouts.partials.base-styles')
+@include('partials.nav.base-styles')
 @include('partials.tenant-theme')

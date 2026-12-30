@@ -64,6 +64,6 @@
         @yield('content')
     </main>
 
-    @include('tenant.layouts.partials.scripts')
+    @include('partials.nav.scripts')
 </body>
 </html>

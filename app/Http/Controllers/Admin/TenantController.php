@@ -13,13 +13,17 @@ use Illuminate\View\View;
 
 class TenantController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         Gate::authorize('viewAny', Tenant::class);
 
-        return view('staff.tenants.index', [
-            'tenants' => $request->user('staff')->accessibleTenants()->with(['theme', 'layout'])->orderBy('name')->get(),
-        ]);
+        $tenants = $request->user('staff')->accessibleTenants()->with(['theme', 'layout'])->orderBy('name')->paginate(10)->withQueryString();
+
+        if ($tenants->isEmpty() && $tenants->currentPage() > 1) {
+            return redirect($tenants->url($tenants->lastPage()));
+        }
+
+        return view('staff.tenants.index', ['tenants' => $tenants]);
     }
 
     public function show(Tenant $tenant): View
