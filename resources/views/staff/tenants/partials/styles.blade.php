@@ -134,14 +134,15 @@
     .modal::backdrop { background: rgba(2, 6, 23, .6); backdrop-filter: blur(3px); }
     .modal[open] { animation: modal-in .18s ease-out; }
     @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
-    .modal h2 { margin: 0 0 6px; font-size: 20px; }
-    .modal-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; color: var(--danger); background: var(--danger-soft); border-radius: 12px; }
-    .modal-icon svg { width: 20px; height: 20px; }
+    .modal-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--danger); }
+    .modal-title svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .modal-title [hidden] { display: none; }
+    .modal-title h2 { margin: 0; font-size: 20px; color: var(--text); }
+    .modal-title-accent { color: var(--accent); }
     .modal .field { margin: 18px 0 0; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 
     .modal-wide { width: min(640px, calc(100vw - 32px)); }
-    .modal-icon-accent { color: var(--accent); background: var(--accent-soft); }
     .btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
     .card-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .card-head-row h2 { display: flex; align-items: center; gap: 8px; }
@@ -159,6 +160,10 @@
     .staff-table th, .staff-table td { padding: 10px 8px; }
     .staff-table td:last-child { text-align: right; }
     @media (max-width: 560px) { .staff-table th:nth-child(2), .staff-table td:nth-child(2) { display: none; } }
+
+    .dropdown-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 500; text-align: left; color: var(--text); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+    .dropdown-menu button:hover { background: var(--surface-2); }
+    .dropdown-menu .danger, .dropdown-menu .danger svg { color: var(--danger); }
 
     .pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
     .pager-info { margin: 0; font-size: 14px; color: var(--muted); }

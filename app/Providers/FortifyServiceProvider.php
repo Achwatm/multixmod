@@ -10,8 +10,10 @@ use App\Models\Tenant;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\LoginRateLimiter;
@@ -36,6 +38,21 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
+
+        Fortify::authenticateUsing(function (Request $request) {
+            $provider = Auth::guard(config('fortify.guard'))->getProvider();
+            $user = $provider->retrieveByCredentials($request->only(Fortify::username()));
+
+            if (! $user || ! $provider->validateCredentials($user, $request->only('password'))) {
+                return null;
+            }
+
+            if ($user instanceof Staff && ! $user->is_active) {
+                throw ValidationException::withMessages([Fortify::username() => 'This account has been deactivated.']);
+            }
+
+            return $user;
+        });
 
         // Include the host, so the same email on two tenants doesn't share one limit.
         RateLimiter::for('login', function (Request $request) {

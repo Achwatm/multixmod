@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureStaffIsActive;
 use App\Models\Tenant;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->web(append: EnsureStaffIsActive::class);
 
         // Staff use the main domain, tenant users their tenant's domain.
         $middleware->redirectGuestsTo(fn () => Tenant::checkCurrent() ? route('tenant.login') : route('login'));

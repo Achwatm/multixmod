@@ -1,6 +1,8 @@
 <dialog class="modal modal-wide" id="assign-staff-modal" aria-labelledby="assign-staff-title" @if ($errors->assignStaff->any()) data-open @endif>
-    <div class="modal-icon modal-icon-accent"><x-icon name="user-plus" class="i" /></div>
-    <h2 id="assign-staff-title">Assign staff to {{ $tenant->name }}</h2>
+    <div class="modal-title modal-title-accent">
+        <x-icon name="user-plus" class="i" />
+        <h2 id="assign-staff-title">Assign staff to {{ $tenant->name }}</h2>
+    </div>
     <p class="muted">Search managers and support staff by name or email. Admins already have access to every tenant.</p>
 
     <label class="staff-search">

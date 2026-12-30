@@ -28,6 +28,7 @@ class TenantStaffController extends Controller
 
         $staff = Staff::query()
             ->where('role', '!=', StaffRole::Admin->value)
+            ->where('is_active', true)
             ->whereDoesntHave('tenants', fn ($query) => $query->whereKey($tenant->getKey()))
             ->where(fn ($query) => $query->where('name', 'like', $like)->orWhere('email', 'like', $like))
             ->orderBy('name')

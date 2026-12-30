@@ -4,6 +4,7 @@
         ['label' => 'Dashboard', 'icon' => 'home', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
         ['label' => 'Tenants', 'icon' => 'building', 'route' => 'admin.tenants.index', 'active' => 'admin.tenants.*'],
         ['label' => 'Themes', 'icon' => 'palette', 'route' => 'admin.themes.index', 'active' => 'admin.themes.*'],
+        ['label' => 'Staff', 'icon' => 'users', 'route' => 'admin.staff.index', 'active' => 'admin.staff.*'],
     ],
     'Account' => [
         ['label' => 'Security', 'icon' => 'shield', 'route' => 'admin.security', 'active' => 'admin.security'],

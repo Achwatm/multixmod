@@ -51,9 +51,6 @@
     .color-hint { font-size: 12px; color: var(--muted); }
     .name-field { max-width: 420px; margin-bottom: 8px; }
 
-    .dropdown-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 500; text-align: left; color: var(--text); background: none; border: 0; border-radius: 8px; cursor: pointer; }
-    .dropdown-menu button:hover { background: var(--surface-2); }
-    .dropdown-menu .danger, .dropdown-menu .danger svg { color: var(--danger); }
 
 
     .palette-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

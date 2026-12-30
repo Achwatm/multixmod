@@ -7,6 +7,7 @@ use App\Enums\ThemeMode;
 use Database\Factories\StaffFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -36,6 +37,7 @@ class Staff extends Authenticatable
             'password' => 'hashed',
             'role' => StaffRole::class,
             'theme' => ThemeMode::class,
+            'is_active' => 'boolean',
         ];
     }
 
@@ -74,5 +76,46 @@ class Staff extends Authenticatable
     public function canAccessTenant(Tenant $tenant): bool
     {
         return $this->isAdmin() || $this->tenants()->whereKey($tenant->getKey())->exists();
+    }
+
+    /**
+     * @param  Builder<Staff>  $query
+     */
+    #[Scope]
+    protected function visibleTo(Builder $query, Staff $viewer): void
+    {
+        match ($viewer->role) {
+            StaffRole::Admin => null,
+            StaffRole::Manager => $query->where(fn (Builder $query) => $query
+                ->where('role', StaffRole::Support->value)
+                ->orWhere(fn (Builder $query) => $query->where('role', StaffRole::Manager->value)->where('is_active', true))),
+            StaffRole::Support => $query->where('role', StaffRole::Support->value)->where('is_active', true),
+        };
+    }
+
+    public function canSee(Staff $other): bool
+    {
+        return match ($this->role) {
+            StaffRole::Admin => true,
+            StaffRole::Manager => $other->role === StaffRole::Support || ($other->role === StaffRole::Manager && $other->is_active),
+            StaffRole::Support => $other->role === StaffRole::Support && $other->is_active,
+        };
+    }
+
+    /**
+     * @return list<StaffRole>
+     */
+    public function assignableRoles(): array
+    {
+        return match ($this->role) {
+            StaffRole::Admin => StaffRole::cases(),
+            StaffRole::Manager => [StaffRole::Support],
+            StaffRole::Support => [],
+        };
+    }
+
+    public function canManage(Staff $other): bool
+    {
+        return in_array($other->role, $this->assignableRoles(), true);
     }
 }

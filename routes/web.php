@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
@@ -44,6 +45,8 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::post('/tenants/{tenant}/staff', [TenantStaffController::class, 'store'])->name('admin.tenants.staff.store');
             Route::delete('/tenants/{tenant}/staff/{staff}', [TenantStaffController::class, 'destroy'])->name('admin.tenants.staff.destroy');
             Route::resource('themes', ThemeController::class)->names('admin.themes');
+            Route::resource('staff', StaffController::class)->except('destroy')->names('admin.staff');
+            Route::patch('/staff/{staff}/status', [StaffController::class, 'toggleStatus'])->name('admin.staff.status');
         });
     });
 });

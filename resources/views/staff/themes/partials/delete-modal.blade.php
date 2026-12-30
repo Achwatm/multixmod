@@ -6,8 +6,10 @@
         <input type="hidden" name="delete_theme" value="{{ $reopen ? old('delete_theme') : '' }}" data-delete-id>
         <input type="hidden" name="delete_theme_name" value="{{ $reopen ? old('delete_theme_name') : '' }}" data-delete-name-input>
 
-        <div class="modal-icon"><x-icon name="trash" class="i" /></div>
-        <h2 id="delete-theme-title">Delete <span data-delete-name>{{ $reopen ? old('delete_theme_name') : 'theme' }}</span>?</h2>
+        <div class="modal-title">
+            <x-icon name="trash" class="i" />
+            <h2 id="delete-theme-title">Delete <span data-delete-name>{{ $reopen ? old('delete_theme_name') : 'theme' }}</span>?</h2>
+        </div>
         <p class="muted">This permanently deletes the theme. It cannot be undone. Confirm with your password.</p>
 
         <div class="field">
