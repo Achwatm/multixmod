@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sidebar 3 · Floating</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        /*
+         * Layout 3 · Floating: the sidebar is a rounded card inset from the edges, with a tenant
+         * switcher, search and collapsible groups. Below 1024px it slides in as a floating panel.
+         */
+        body { background: radial-gradient(1200px 600px at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), var(--bg); background-attachment: fixed; }
+
+        .layout { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 16px; min-height: 100vh; padding: 16px; }
+
+        .sidebar {
+            position: sticky;
+            top: 16px;
+            height: calc(100vh - 32px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 14px;
+            overflow-y: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .switcher {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 8px;
+            text-align: left;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            cursor: pointer;
+        }
+        .switcher:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+        .switcher-info { flex: 1; min-width: 0; }
+        .switcher-info strong { display: block; font-size: 14px; }
+        .switcher-info span { font-size: 12px; color: var(--muted); }
+        .switcher svg { color: var(--muted); }
+        .sidebar-head { display: flex; align-items: center; gap: 8px; }
+        .sidebar-head .switcher { flex: 1; }
+        .sidebar-close { display: none; }
+
+        .group summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            list-style: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .group summary::-webkit-details-marker { display: none; }
+        .group summary:hover { color: var(--text); }
+        .group summary svg { transition: transform .2s; }
+        .group:not([open]) summary svg { transform: rotate(-90deg); }
+        .group nav { display: grid; gap: 2px; margin-top: 4px; }
+        .group a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 38px;
+            padding: 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            border-radius: 10px;
+            transition: color .15s, background .15s;
+        }
+        .group a:hover { color: var(--text); background: var(--surface-2); }
+        .group a.active { color: var(--text); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+        .group a.active svg { color: var(--accent); }
+        .group a .badge-count { margin-left: auto; }
+
+        .usage { margin-top: auto; padding: 14px; background: var(--accent-soft); border-radius: 16px; }
+        .usage strong { display: block; font-size: 14px; }
+        .usage span { font-size: 12px; color: var(--muted); }
+        .bar { height: 6px; margin: 10px 0 4px; overflow: hidden; background: color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 6px; }
+        .bar i { display: block; width: 64%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; }
+
+        .user { display: flex; align-items: center; gap: 12px; padding: 4px; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-info strong { display: block; font-size: 14px; }
+        .user-info span { font-size: 12px; color: var(--muted); }
+
+        .main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+        .topbar {
+            position: sticky;
+            top: 16px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 60px;
+            padding: 0 12px 0 20px;
+            background: color-mix(in srgb, var(--surface) 85%, transparent);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+        .crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+        .crumbs strong { color: var(--text); }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .menu-btn { display: none; }
+        .content { padding: 16px 8px 96px; }
+
+        @media (max-width: 1023px) {
+            .layout { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+            .sidebar {
+                position: fixed;
+                top: 12px;
+                bottom: 12px;
+                left: 12px;
+                z-index: 50;
+                width: min(320px, calc(100vw - 24px));
+                height: auto;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(calc(-100% - 24px));
+                transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+            }
+            .nav-open .sidebar { transform: none; }
+            .menu-btn, .sidebar-close { display: inline-grid; }
+            .topbar { top: 12px; padding: 0 8px; }
+            .content { padding: 8px 4px 96px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="sidebar-head">
+                <button type="button" class="switcher" aria-label="Switch tenant">
+                    <span class="logo-mark">T</span>
+                    <span class="switcher-info"><strong>Tenant 1</strong><span>Client portal</span></span>
+                    <i data-icon="updown" class="icon-sm"></i>
+                </button>
+                <button type="button" class="icon-btn sidebar-close" data-nav-close aria-label="Close menu"><i data-icon="x"></i></button>
+            </div>
+
+            <label class="search"><i data-icon="search" class="icon-sm"></i><input type="search" placeholder="Search…"><kbd>⌘K</kbd></label>
+
+            <details class="group" open>
+                <summary>Overview <i data-icon="chevron" class="icon-sm"></i></summary>
+                <nav>
+                    <a href="#" class="active" aria-current="page"><i data-icon="home"></i> Dashboard</a>
+                    <a href="#"><i data-icon="message"></i> Messages <span class="badge-count">3</span></a>
+                    <a href="#"><i data-icon="calendar"></i> Calendar</a>
+                </nav>
+            </details>
+
+            <details class="group" open>
+                <summary>Work <i data-icon="chevron" class="icon-sm"></i></summary>
+                <nav>
+                    <a href="#"><i data-icon="users"></i> Clients</a>
+                    <a href="#"><i data-icon="folder"></i> Projects</a>
+                    <a href="#"><i data-icon="file"></i> Documents</a>
+                    <a href="#"><i data-icon="chart"></i> Reports</a>
+                </nav>
+            </details>
+
+            <details class="group">
+                <summary>Account <i data-icon="chevron" class="icon-sm"></i></summary>
+                <nav>
+                    <a href="#"><i data-icon="settings"></i> Settings</a>
+                    <a href="#"><i data-icon="help"></i> Help</a>
+                </nav>
+            </details>
+
+            <div class="usage">
+                <strong>Storage</strong>
+                <div class="bar"><i></i></div>
+                <span>6.4 GB of 10 GB used</span>
+            </div>
+
+            <div class="user">
+                <span class="avatar">AK</span>
+                <div class="user-info"><strong>Anna Kowalska</strong><span>anna@example.com</span></div>
+                <button type="button" class="icon-btn" aria-label="Log out"><i data-icon="logout" class="icon-sm"></i></button>
+            </div>
+        </aside>
+
+        <div class="backdrop" data-nav-close></div>
+
+        <div class="main">
+            <header class="topbar">
+                <button type="button" class="icon-btn menu-btn" data-nav-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button>
+                <div class="crumbs">Tenant 1 <span>/</span> <strong>Dashboard</strong></div>
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" aria-label="Search"><i data-icon="search"></i></button>
+                    <button type="button" class="icon-btn" aria-label="Notifications"><i data-icon="bell"></i></button>
+                    <span class="avatar">AK</span>
+                </div>
+            </header>
+            <main class="content" data-demo-content></main>
+        </div>
+    </div>
+
+    <script src="assets/preview.js"></script>
+</body>
+</html>

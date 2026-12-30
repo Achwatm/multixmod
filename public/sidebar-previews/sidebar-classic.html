@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sidebar 1 · Classic</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        /* Layout 1 · Classic: full sidebar on desktop, slide-in drawer below 1024px. */
+        .layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            overflow-y: auto;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 16px; font-weight: 700; }
+        .brand small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+        .sidebar-close { display: none; margin-left: auto; }
+
+        .nav-section { margin-top: 18px; }
+        .nav-title { margin: 0 0 6px; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+        .nav { display: grid; gap: 2px; }
+        .nav a {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 40px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            border-radius: 10px;
+            transition: color .15s, background .15s;
+        }
+        .nav a:hover { color: var(--text); background: var(--surface-2); }
+        .nav a.active { color: var(--accent); background: var(--accent-soft); }
+        .nav a.active::before {
+            content: "";
+            position: absolute;
+            left: -16px;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--accent);
+        }
+        .nav .badge-count { margin-left: auto; }
+
+        .sidebar-footer { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 16px 4px 0; border-top: 1px solid var(--border); }
+        .user-info { flex: 1; min-width: 0; }
+        .user-info strong { display: block; font-size: 14px; }
+        .user-info span { font-size: 12px; color: var(--muted); }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 64px;
+            padding: 0 28px;
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar .search { flex: 1; max-width: 420px; }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .menu-btn { display: none; }
+        .content { max-width: 1280px; padding: 32px 28px 96px; }
+
+        @media (max-width: 1023px) {
+            .layout { grid-template-columns: minmax(0, 1fr); }
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 50;
+                width: min(300px, 86vw);
+                transform: translateX(-100%);
+                transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-open .sidebar { transform: none; }
+            .menu-btn, .sidebar-close { display: inline-grid; }
+            .topbar { padding: 0 16px; }
+            .content { padding: 24px 16px 96px; }
+        }
+        @media (max-width: 640px) { .topbar .search { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="brand">
+                <span class="logo-mark">T</span>
+                <div>Tenant 1<small>Client portal</small></div>
+                <button type="button" class="icon-btn sidebar-close" data-nav-close aria-label="Close menu"><i data-icon="x"></i></button>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-title">Main</p>
+                <nav class="nav">
+                    <a href="#" class="active" aria-current="page"><i data-icon="home"></i> Dashboard</a>
+                    <a href="#"><i data-icon="users"></i> Clients</a>
+                    <a href="#"><i data-icon="folder"></i> Projects</a>
+                    <a href="#"><i data-icon="calendar"></i> Calendar</a>
+                    <a href="#"><i data-icon="message"></i> Messages <span class="badge-count">3</span></a>
+                </nav>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-title">Workspace</p>
+                <nav class="nav">
+                    <a href="#"><i data-icon="file"></i> Documents</a>
+                    <a href="#"><i data-icon="chart"></i> Reports</a>
+                </nav>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-title">Account</p>
+                <nav class="nav">
+                    <a href="#"><i data-icon="settings"></i> Settings</a>
+                    <a href="#"><i data-icon="help"></i> Help</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="avatar">AK</span>
+                <div class="user-info"><strong>Anna Kowalska</strong><span>Admin</span></div>
+                <button type="button" class="icon-btn" aria-label="Log out"><i data-icon="logout" class="icon-sm"></i></button>
+            </div>
+        </aside>
+
+        <div class="backdrop" data-nav-close></div>
+
+        <div class="main">
+            <header class="topbar">
+                <button type="button" class="icon-btn menu-btn" data-nav-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button>
+                <label class="search"><i data-icon="search" class="icon-sm"></i><input type="search" placeholder="Search…"><kbd>⌘K</kbd></label>
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" aria-label="Notifications"><i data-icon="bell"></i></button>
+                    <span class="avatar">AK</span>
+                </div>
+            </header>
+            <main class="content" data-demo-content></main>
+        </div>
+    </div>
+
+    <script src="assets/preview.js"></script>
+</body>
+</html>

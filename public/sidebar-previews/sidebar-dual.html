@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Layout 5 · Dual sidebar</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        /*
+         * Layout 5 · Dual sidebar: an icon rail picks the section, a second panel lists that section's
+         * pages. Below 1024px both slide in together as one drawer.
+         */
+        .layout { display: grid; grid-template-columns: 72px 248px minmax(0, 1fr); min-height: 100vh; }
+        .nav-wrap { display: contents; }
+
+        .rail {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 16px 0;
+            background: var(--surface-2);
+            border-right: 1px solid var(--border);
+        }
+        .rail .logo-mark { margin-bottom: 14px; }
+        .rail-btn {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            color: var(--muted);
+            background: none;
+            border: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: color .15s, background .15s;
+        }
+        .rail-btn:hover { color: var(--text); background: var(--surface); }
+        .rail-btn[aria-selected="true"] { color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+        .rail-btn .dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border: 2px solid var(--surface-2); border-radius: 50%; background: var(--accent); }
+        .rail-bottom { display: grid; gap: 6px; margin-top: auto; justify-items: center; }
+
+        .panel {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 18px 14px;
+            overflow-y: auto;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+        }
+        .panel-head { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 6px; }
+        .panel-head h2 { margin: 0; font-size: 17px; }
+        .sidebar-close { display: none; }
+        .panel-title { margin: 6px 0 2px; padding: 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+        .panel nav { display: grid; gap: 2px; }
+        .panel nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 36px;
+            padding: 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            border-radius: 9px;
+        }
+        .panel nav a:hover { color: var(--text); background: var(--surface-2); }
+        .panel nav a.active { color: var(--accent); background: var(--accent-soft); }
+        .panel nav a .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+        .fav-dot { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 64px;
+            padding: 0 28px;
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .crumbs { font-size: 14px; color: var(--muted); }
+        .crumbs strong { color: var(--text); }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .menu-btn { display: none; }
+        .content { max-width: 1280px; padding: 32px 28px 96px; }
+
+        @media (max-width: 1023px) {
+            .layout { grid-template-columns: minmax(0, 1fr); }
+            .nav-wrap {
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 50;
+                display: flex;
+                width: min(320px, 92vw);
+                transform: translateX(-100%);
+                transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-open .nav-wrap { transform: none; }
+            .rail, .panel { position: static; height: 100%; }
+            .panel { flex: 1; min-width: 0; }
+            .menu-btn, .sidebar-close { display: inline-grid; }
+            .topbar { padding: 0 16px; }
+            .content { padding: 24px 16px 96px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="nav-wrap" id="sidebar">
+            <nav class="rail" aria-label="Sections" role="tablist">
+                <span class="logo-mark">T</span>
+                <button type="button" class="rail-btn" role="tab" data-section="home" aria-selected="true" title="Home"><i data-icon="home"></i></button>
+                <button type="button" class="rail-btn" role="tab" data-section="work" aria-selected="false" title="Work"><i data-icon="briefcase"></i></button>
+                <button type="button" class="rail-btn" role="tab" data-section="inbox" aria-selected="false" title="Inbox"><i data-icon="inbox"></i><span class="dot"></span></button>
+                <button type="button" class="rail-btn" role="tab" data-section="library" aria-selected="false" title="Library"><i data-icon="book"></i></button>
+                <div class="rail-bottom">
+                    <button type="button" class="rail-btn" role="tab" data-section="settings" aria-selected="false" title="Settings"><i data-icon="settings"></i></button>
+                    <span class="avatar">AK</span>
+                </div>
+            </nav>
+
+            <aside class="panel" aria-label="Section navigation">
+                <div class="panel-head">
+                    <h2 data-section-title>Home</h2>
+                    <button type="button" class="icon-btn sidebar-close" data-nav-close aria-label="Close menu"><i data-icon="x"></i></button>
+                </div>
+                <label class="search"><i data-icon="search" class="icon-sm"></i><input type="search" placeholder="Search…"></label>
+                <div data-section-items></div>
+            </aside>
+        </div>
+
+        <div class="backdrop" data-nav-close></div>
+
+        <div class="main">
+            <header class="topbar">
+                <button type="button" class="icon-btn menu-btn" data-nav-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button>
+                <div class="crumbs">Home / <strong>Dashboard</strong></div>
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" aria-label="Notifications"><i data-icon="bell"></i></button>
+                </div>
+            </header>
+            <main class="content" data-demo-content></main>
+        </div>
+    </div>
+
+    <script>
+        // Switch the panel's links when a rail section is chosen (demo data).
+        (() => {
+            const sections = {
+                home: ['Home', [['Overview', [['Dashboard', 1], ['Activity'], ['Calendar']]], ['Favorites', [['Q1 campaign', 0, '#f472b6'], ['Website redesign', 0, '#34d399'], ['Onboarding', 0, '#fbbf24']]]]],
+                work: ['Work', [['Clients', [['All clients', 0, null, '1,284'], ['Active', 0, null, '932'], ['Leads', 0, null, '58']]], ['Projects', [['Open', 0, null, '38'], ['Archived']]]]],
+                inbox: ['Inbox', [['Messages', [['Unread', 0, null, '3'], ['All messages'], ['Sent']]], ['Notifications', [['Mentions'], ['Updates']]]]],
+                library: ['Library', [['Files', [['Documents'], ['Reports'], ['Templates']]]]],
+                settings: ['Settings', [['Account', [['Profile'], ['Security'], ['Notifications']]], ['Portal', [['Users'], ['Theme'], ['Billing']]]]],
+            };
+            const items = document.querySelector('[data-section-items]');
+            const title = document.querySelector('[data-section-title]');
+            const show = (key) => {
+                const [name, groups] = sections[key];
+                title.textContent = name;
+                items.innerHTML = groups.map(([group, links]) => `
+                    <p class="panel-title">${group}</p>
+                    <nav>${links.map(([label, active, color, count]) => `<a href="#"${active ? ' class="active" aria-current="page"' : ''}>${color ? `<span class="fav-dot" style="background:${color}"></span>` : ''}${label}${count ? `<span class="count">${count}</span>` : ''}</a>`).join('')}</nav>`).join('');
+                document.querySelectorAll('[data-section]').forEach((b) => b.setAttribute('aria-selected', b.dataset.section === key));
+            };
+            document.querySelectorAll('[data-section]').forEach((b) => b.addEventListener('click', () => show(b.dataset.section)));
+            show('home');
+        })();
+    </script>
+    <script src="assets/preview.js"></script>
+</body>
+</html>

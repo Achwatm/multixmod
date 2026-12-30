@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Layout 9 · Floating pill</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        /*
+         * Layout 9 · Floating pill: a centered, floating pill menu at the top.
+         * Below 768px the pill moves to the bottom as an icon bar.
+         */
+        body { background: radial-gradient(900px 500px at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), var(--bg); background-attachment: fixed; }
+
+        .header { position: sticky; top: 0; z-index: 40; padding: 14px 20px; }
+        .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; max-width: 1280px; margin: 0 auto; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        .pill-nav {
+            display: flex;
+            gap: 2px;
+            padding: 5px;
+            background: color-mix(in srgb, var(--surface) 75%, transparent);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            box-shadow: var(--shadow);
+        }
+        .pill-nav a {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 36px;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            border-radius: 999px;
+            transition: color .15s, background .15s;
+        }
+        .pill-nav a:hover { color: var(--text); }
+        .pill-nav a.active { color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); box-shadow: 0 6px 18px -8px var(--accent); }
+        .pill-nav .label-short { display: none; }
+        .actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+        .actions .icon-btn { background: color-mix(in srgb, var(--surface) 75%, transparent); border-color: var(--border); border-radius: 999px; }
+
+        .content { max-width: 1280px; margin: 0 auto; padding: 16px 20px 96px; }
+
+        @media (max-width: 1100px) { .pill-nav .label-long { display: none; } .pill-nav .label-short { display: inline; } }
+
+        @media (max-width: 767px) {
+            :root { --picker-bottom: calc(96px + env(safe-area-inset-bottom)); }
+            /* Blur on a pseudo-element: backdrop-filter on .header itself would pin the fixed pill to the header. */
+            .header { padding: 12px 16px; }
+            .header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+            .header-inner { grid-template-columns: 1fr auto; }
+            .pill-nav {
+                position: fixed;
+                left: 50%;
+                bottom: calc(16px + env(safe-area-inset-bottom));
+                z-index: 45;
+                transform: translateX(-50%);
+                padding: 6px;
+                box-shadow: var(--shadow-lg);
+            }
+            .pill-nav a { flex-direction: column; justify-content: center; gap: 2px; width: 58px; height: 52px; padding: 0; font-size: 10px; border-radius: 22px; }
+            .pill-nav a .label-short { display: inline; }
+            .pill-nav .badge-count { position: absolute; top: 4px; right: 8px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }
+            .content { padding: 16px 16px 140px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="brand"><span class="logo-mark">T</span> Tenant 1</a>
+            <nav class="pill-nav" aria-label="Main navigation">
+                <a href="#" class="active" aria-current="page"><i data-icon="home" class="icon-sm"></i><span class="label-long">Dashboard</span><span class="label-short">Home</span></a>
+                <a href="#"><i data-icon="users" class="icon-sm"></i><span class="label-long">Clients</span><span class="label-short">Clients</span></a>
+                <a href="#"><i data-icon="folder" class="icon-sm"></i><span class="label-long">Projects</span><span class="label-short">Projects</span></a>
+                <a href="#"><i data-icon="message" class="icon-sm"></i><span class="label-long">Messages</span><span class="label-short">Inbox</span><span class="badge-count">3</span></a>
+                <a href="#"><i data-icon="settings" class="icon-sm"></i><span class="label-long">Settings</span><span class="label-short">More</span></a>
+            </nav>
+            <div class="actions">
+                <button type="button" class="icon-btn" aria-label="Search"><i data-icon="search"></i></button>
+                <button type="button" class="icon-btn" aria-label="Notifications"><i data-icon="bell"></i></button>
+                <span class="avatar">AK</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content" data-demo-content></main>
+
+    <script src="assets/preview.js"></script>
+</body>
+</html>

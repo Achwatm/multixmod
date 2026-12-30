@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Enums\ThemeMode;
+use App\Models\Tenant;
+use App\Navigation\TenantNavigation;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +31,15 @@ class AppServiceProvider extends ServiceProvider
         // guard is staff on the main domain and tenant users on tenant domains.
         View::composer(['staff.layouts.*', 'tenant.layouts.*', 'staff.welcome', 'tenant.welcome'], function ($view) {
             $view->with('themeMode', (auth()->user()?->theme ?? ThemeMode::Dark)->value);
+        });
+
+        View::composer('tenant.layouts.nav.*', function ($view) {
+            $view->with([
+                'tenant' => Tenant::current(),
+                'user' => auth()->user(),
+                'groups' => TenantNavigation::groups(),
+                'links' => TenantNavigation::links(),
+            ]);
         });
     }
 }

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Navigation Layouts</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 56px 20px 96px; }
+        .intro { max-width: 660px; margin-bottom: 40px; }
+        .intro h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+        .intro p { margin: 0; font-size: 17px; color: var(--muted); }
+        .group-title { display: flex; align-items: baseline; gap: 10px; margin: 40px 0 16px; font-size: 20px; letter-spacing: -0.01em; }
+        .group-title span { font-size: 14px; font-weight: 500; color: var(--muted); }
+
+        .layouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .layout-card { display: flex; flex-direction: column; overflow: hidden; transition: transform .2s, border-color .2s; }
+        .layout-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+        .layout-card .body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
+        .layout-card h3 { margin: 0 0 6px; font-size: 17px; }
+        .layout-card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+        .layout-card ul { margin: 0 0 18px; padding-left: 18px; font-size: 14px; color: var(--muted); }
+        .layout-card li { margin-bottom: 4px; }
+        .layout-card .open { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+        /* Mini wireframes */
+        .thumb { height: 160px; padding: 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+        .frame { position: relative; display: flex; gap: 6px; height: 100%; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+        .frame.col { flex-direction: column; gap: 0; }
+        .side { flex-shrink: 0; padding-top: 6px; background: var(--surface); border-right: 1px solid var(--border); }
+        .line { height: 6px; margin: 6px 8px; border-radius: 3px; background: var(--border); }
+        .line.on { background: var(--accent); }
+        .dot { width: 14px; height: 14px; margin: 6px auto; border-radius: 4px; background: var(--border); }
+        .dot.on { background: var(--accent); }
+        .main { flex: 1; padding: 8px; }
+        .bar { height: 14px; margin-bottom: 8px; border-radius: 4px; background: var(--surface); }
+        .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .tile { height: 30px; border-radius: 5px; background: var(--surface); }
+        .big { height: 40px; margin-top: 6px; border-radius: 5px; background: var(--surface); }
+        .hdr { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; background: var(--surface); border-bottom: 1px solid var(--border); }
+        .hdr i { display: block; width: 22px; height: 5px; border-radius: 3px; background: var(--border); }
+        .hdr i.on { background: var(--accent); }
+        .hdr b { display: block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--accent); }
+
+        .t-classic .side { width: 30%; }
+        .t-rail .side { width: 32px; }
+        .t-float .frame { padding: 6px; }
+        .t-float .side { width: 30%; border: 1px solid var(--border); border-radius: 8px; }
+        .t-float .main { padding: 0; }
+        .t-brand .side { width: 30%; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #000), color-mix(in srgb, var(--accent-2) 55%, #000)); }
+        .t-brand .line { background: rgba(255, 255, 255, .3); }
+        .t-brand .line.on { background: #fff; }
+        .t-dual .side.a { width: 26px; background: var(--surface-2); }
+        .t-dual .side.b { width: 26%; }
+        .t-tabs .hdr.sub { height: 16px; }
+        .t-mega .menu-panel { position: absolute; top: 26px; left: 30px; width: 56%; height: 62px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+        .t-mega .menu-panel span { border-radius: 4px; background: var(--surface-2); }
+        .t-mega .menu-panel span:last-child { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+        .t-pill .pill { display: flex; gap: 4px; width: 50%; height: 16px; margin: 8px auto; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+        .t-pill .pill i { flex: 1; border-radius: 999px; background: var(--border); }
+        .t-pill .pill i.on { background: var(--accent); }
+
+        .note { margin-top: 40px; font-size: 14px; color: var(--muted); }
+        .note code { padding: 1px 6px; background: var(--surface-2); border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="intro">
+            <h1>Navigation layouts</h1>
+            <p>Nine responsive layouts a tenant could choose from: five with a sidebar, four with a top bar. Open one, resize the window or use a phone, and try the palettes with the Theme button.</p>
+        </div>
+
+        <h2 class="group-title">Sidebars <span>1–5</span></h2>
+        <div class="layouts">
+            <a href="sidebar-classic.html" class="card layout-card">
+                <div class="thumb t-classic"><div class="frame"><div class="side"><div class="line on"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="main"><div class="bar"></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>1 · Classic sidebar</h3>
+                    <p>A full sidebar with labelled sections, badges and a user card.</p>
+                    <ul><li>Desktop: fixed 272px sidebar</li><li>Below 1024px: slide-in drawer</li><li>Best for many menu items</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="sidebar-rail.html" class="card layout-card">
+                <div class="thumb t-rail"><div class="frame"><div class="side"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="main"><div class="bar"></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>2 · Rail</h3>
+                    <p>A compact icon rail that expands on hover and can be pinned open.</p>
+                    <ul><li>Desktop: 76px rail, 248px expanded</li><li>Below 768px: bottom tab bar + "More" sheet</li><li>Best for maximum content space</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="sidebar-floating.html" class="card layout-card">
+                <div class="thumb t-float"><div class="frame"><div class="side"><div class="line on"></div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="main"><div class="bar"></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>3 · Floating sidebar</h3>
+                    <p>A rounded card with tenant switcher, search and collapsible groups.</p>
+                    <ul><li>Desktop: inset 288px card, floating top bar</li><li>Below 1024px: floating slide-in panel</li><li>Best for a modern, app-like look</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="sidebar-brand.html" class="card layout-card">
+                <div class="thumb t-brand"><div class="frame"><div class="side"><div class="line on"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="main"><div class="bar"></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>4 · Brand sidebar</h3>
+                    <p>A sidebar filled with the tenant's accent color, collapsible to icons.</p>
+                    <ul><li>Desktop: 260px, 84px when collapsed</li><li>Below 1024px: slide-in drawer</li><li>Best for a strong brand presence</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="sidebar-dual.html" class="card layout-card">
+                <div class="thumb t-dual"><div class="frame"><div class="side a"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="side b"><div class="line on"></div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="main"><div class="bar"></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>5 · Dual sidebar</h3>
+                    <p>An icon rail picks the section, a second panel lists its pages.</p>
+                    <ul><li>Desktop: 72px rail + 248px panel</li><li>Below 1024px: both in one drawer</li><li>Best for large, deep menus</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="group-title">Top bars <span>6–9</span></h2>
+        <div class="layouts">
+            <a href="topbar-simple.html" class="card layout-card">
+                <div class="thumb"><div class="frame col"><div class="hdr"><b></b><i class="on"></i><i></i><i></i><i></i></div><div class="main"><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>6 · Top bar</h3>
+                    <p>A horizontal menu with an underlined active page.</p>
+                    <ul><li>Desktop: links in the header</li><li>Below 900px: menu button + dropdown</li><li>Best for few main pages</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="topbar-tabs.html" class="card layout-card">
+                <div class="thumb t-tabs"><div class="frame col"><div class="hdr"><b></b></div><div class="hdr sub"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="main"><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>7 · Two-tier header</h3>
+                    <p>A header row with search and a second row of tabs.</p>
+                    <ul><li>Desktop: header + tab row</li><li>Small screens: tabs scroll sideways</li><li>Best for 6–10 equal sections</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="topbar-mega.html" class="card layout-card">
+                <div class="thumb t-mega"><div class="frame col"><div class="hdr"><b></b><i class="on"></i><i></i><i></i></div><div class="main"><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div><div class="menu-panel"><span></span><span></span><span></span><span></span></div></div></div>
+                <div class="body">
+                    <h3>8 · Mega menu</h3>
+                    <p>Top bar items open large panels with icons and descriptions.</p>
+                    <ul><li>Desktop: dropdown panels on hover or click</li><li>Below 900px: full menu with expandable sections</li><li>Best for grouped features</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+
+            <a href="topbar-pill.html" class="card layout-card">
+                <div class="thumb t-pill"><div class="frame col"><div class="pill"><i class="on"></i><i></i><i></i><i></i></div><div class="main"><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div><div class="big"></div></div></div></div>
+                <div class="body">
+                    <h3>9 · Floating pill</h3>
+                    <p>A centered, floating pill menu over the page.</p>
+                    <ul><li>Desktop: pill at the top</li><li>Below 768px: pill moves to the bottom</li><li>Best for a light, app-like feel</li></ul>
+                    <span class="open">Open layout →</span>
+                </div>
+            </a>
+        </div>
+
+        <p class="note">Static previews in <code>public/sidebar-previews/</code>. They use the same CSS variables as the app, so tenant themes apply to them unchanged.</p>
+    </div>
+
+    <script src="assets/preview.js"></script>
+</body>
+</html>

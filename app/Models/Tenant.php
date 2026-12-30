@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Multitenancy\Models\Tenant as BaseTenant;
 
-#[Fillable(['name', 'domain', 'database', 'theme_id'])]
+#[Fillable(['name', 'domain', 'database', 'theme_id', 'layout_id'])]
 class Tenant extends BaseTenant
 {
     /**
@@ -18,6 +18,25 @@ class Tenant extends BaseTenant
     public function theme(): BelongsTo
     {
         return $this->belongsTo(Theme::class);
+    }
+
+    /**
+     * @return BelongsTo<Layout, $this>
+     */
+    public function layout(): BelongsTo
+    {
+        return $this->belongsTo(Layout::class);
+    }
+
+    public function layoutView(): string
+    {
+        foreach ([$this->layout, Layout::default()] as $layout) {
+            if ($layout?->is_active && $layout->viewExists()) {
+                return $layout->view;
+            }
+        }
+
+        return Layout::FALLBACK_VIEW;
     }
 
     /**

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Layout 8 · Mega menu</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('preview-mode') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="assets/preview.css">
+    <style>
+        /*
+         * Layout 8 · Mega menu: a top bar whose items open large panels with descriptions.
+         * Below 900px a full-height menu with expandable sections.
+         */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            background: color-mix(in srgb, var(--surface) 88%, transparent);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner { position: relative; display: flex; align-items: center; gap: 24px; max-width: 1280px; height: 64px; margin: 0 auto; padding: 0 24px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        .menu { display: flex; align-items: center; gap: 2px; height: 100%; }
+        .menu > a, .menu-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            background: none;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .menu > a:hover, .menu-trigger:hover, .menu-trigger[aria-expanded="true"] { color: var(--text); background: var(--surface-2); }
+        .menu > a.active { color: var(--accent); }
+        .menu-trigger svg { transition: transform .2s; }
+        .menu-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+        .mega {
+            position: absolute;
+            top: 60px;
+            left: 24px;
+            right: 24px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr);
+            gap: 8px;
+            max-width: 920px;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+            transition: opacity .18s, transform .18s;
+        }
+        .mega.open { opacity: 1; transform: none; pointer-events: auto; }
+        .mega a { display: flex; gap: 12px; padding: 12px; border-radius: 12px; }
+        .mega a:hover { background: var(--surface-2); }
+        .mega .ico { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; color: var(--accent); background: var(--accent-soft); border-radius: 10px; }
+        .mega strong { display: block; font-size: 14px; }
+        .mega span { font-size: 13px; color: var(--muted); }
+        .mega .feature {
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 150px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        }
+        .mega .feature span { color: rgba(255, 255, 255, .85); }
+        .mega .feature:hover { background: linear-gradient(135deg, var(--accent), var(--accent-2)); filter: brightness(1.05); }
+
+        .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .menu-btn { display: none; }
+
+        .mobile-menu {
+            position: fixed;
+            inset: 64px 0 0 0;
+            z-index: 44;
+            display: none;
+            padding: 12px 16px 32px;
+            overflow-y: auto;
+            background: var(--surface);
+            transform: translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+        }
+        .nav-open .mobile-menu { transform: none; opacity: 1; pointer-events: auto; }
+        .mobile-menu > a, .mobile-menu summary { display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 12px; font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer; list-style: none; }
+        .mobile-menu summary::-webkit-details-marker { display: none; }
+        .mobile-menu summary svg:last-child { margin-left: auto; color: var(--muted); transition: transform .2s; }
+        .mobile-menu details[open] summary svg:last-child { transform: rotate(180deg); }
+        .mobile-menu details a { display: block; padding: 10px 12px 10px 44px; color: var(--muted); }
+        .mobile-menu > a.active { color: var(--accent); background: var(--accent-soft); }
+
+        .content { max-width: 1280px; margin: 0 auto; padding: 32px 24px 96px; }
+
+        @media (max-width: 899px) {
+            .menu, .mega, .actions .avatar { display: none; }
+            .menu-btn { display: inline-grid; }
+            .mobile-menu { display: block; }
+            .header-inner { padding: 0 12px 0 16px; }
+            .content { padding: 24px 16px 96px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="brand"><span class="logo-mark">T</span> Tenant 1</a>
+            <nav class="menu" aria-label="Main navigation">
+                <a href="#" class="active" aria-current="page">Dashboard</a>
+                <button type="button" class="menu-trigger" data-mega="work" aria-expanded="false" aria-controls="mega-work">Work <i data-icon="chevron" class="icon-sm"></i></button>
+                <button type="button" class="menu-trigger" data-mega="resources" aria-expanded="false" aria-controls="mega-resources">Resources <i data-icon="chevron" class="icon-sm"></i></button>
+                <a href="#">Messages <span class="badge-count">3</span></a>
+            </nav>
+            <div class="actions">
+                <button type="button" class="icon-btn" aria-label="Search"><i data-icon="search"></i></button>
+                <button type="button" class="icon-btn" aria-label="Notifications"><i data-icon="bell"></i></button>
+                <span class="avatar">AK</span>
+                <button type="button" class="icon-btn menu-btn" data-nav-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button>
+            </div>
+
+            <div class="mega" id="mega-work">
+                <a href="#"><span class="ico"><i data-icon="users"></i></span><div><strong>Clients</strong><span>Contacts, companies and their history</span></div></a>
+                <a href="#"><span class="ico"><i data-icon="folder"></i></span><div><strong>Projects</strong><span>Plan work and track progress</span></div></a>
+                <a href="#"><span class="ico"><i data-icon="calendar"></i></span><div><strong>Calendar</strong><span>Meetings, deadlines and events</span></div></a>
+                <a href="#" class="feature"><i data-icon="star"></i><strong>New: client portal</strong><span>Share files and invoices with your clients.</span></a>
+            </div>
+            <div class="mega" id="mega-resources">
+                <a href="#"><span class="ico"><i data-icon="file"></i></span><div><strong>Documents</strong><span>Contracts, offers and templates</span></div></a>
+                <a href="#"><span class="ico"><i data-icon="chart"></i></span><div><strong>Reports</strong><span>Revenue, activity and exports</span></div></a>
+                <a href="#"><span class="ico"><i data-icon="help"></i></span><div><strong>Help center</strong><span>Guides and answers</span></div></a>
+                <a href="#" class="feature"><i data-icon="book"></i><strong>Getting started</strong><span>Set up your portal in 5 minutes.</span></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="backdrop" data-nav-close></div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main navigation">
+        <a href="#" class="active" aria-current="page"><i data-icon="home"></i> Dashboard</a>
+        <details><summary><i data-icon="briefcase"></i> Work <i data-icon="chevron" class="icon-sm"></i></summary><a href="#">Clients</a><a href="#">Projects</a><a href="#">Calendar</a></details>
+        <details><summary><i data-icon="book"></i> Resources <i data-icon="chevron" class="icon-sm"></i></summary><a href="#">Documents</a><a href="#">Reports</a><a href="#">Help center</a></details>
+        <a href="#"><i data-icon="message"></i> Messages</a>
+        <a href="#"><i data-icon="settings"></i> Settings</a>
+    </nav>
+
+    <main class="content" data-demo-content></main>
+
+    <script src="assets/preview.js"></script>
+    <script>
+        // Mega panels: open on click or hover, close on outside click, Esc or leaving the header.
+        (() => {
+            const triggers = document.querySelectorAll('[data-mega]');
+            const close = () => triggers.forEach((t) => { t.setAttribute('aria-expanded', 'false'); document.getElementById(t.getAttribute('aria-controls')).classList.remove('open'); });
+            const open = (trigger) => { close(); trigger.setAttribute('aria-expanded', 'true'); document.getElementById(trigger.getAttribute('aria-controls')).classList.add('open'); };
+
+            triggers.forEach((t) => {
+                t.addEventListener('click', () => (t.getAttribute('aria-expanded') === 'true' ? close() : open(t)));
+                t.addEventListener('mouseenter', () => matchMedia('(hover: hover)').matches && open(t));
+            });
+            document.querySelector('.header').addEventListener('mouseleave', close);
+            document.addEventListener('click', (e) => { if (! e.target.closest('[data-mega], .mega')) close(); });
+            document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+        })();
+    </script>
+</body>
+</html>

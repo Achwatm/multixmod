@@ -1,0 +1,1 @@
+<a href="{{ $item['url'] }}" @class([$class ?? null, 'active' => $item['active']]) @if ($item['active']) aria-current="page" @endif title="{{ $item['label'] }}"><x-icon :name="$item['icon']" :class="$iconClass ?? 'tl-icon'" /><span class="tl-label">{{ $item['label'] }}</span></a>
