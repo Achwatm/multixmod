@@ -29,6 +29,8 @@
 
     @if (session('status') === 'tenant-updated')
         <div class="status">Tenant updated. The portal now uses the new theme and layout.</div>
+    @elseif (session('status'))
+        <div class="status">{{ session('status') }}</div>
     @endif
 
     <div class="detail-grid">
@@ -73,21 +75,39 @@
         </div>
 
         <div class="card wide">
-            <h2>Assigned staff</h2>
-            <p class="muted">Admins can access every tenant without being assigned.</p>
+            <div class="card-head-row">
+                <div>
+                    <h2>Assigned staff <span class="badge">{{ $tenant->staff->count() }}</span></h2>
+                    <p class="muted">Managers and support staff with access to this tenant. Admins can access every tenant without being assigned.</p>
+                </div>
+                @can('update', $tenant)
+                    <button type="button" class="btn" data-open-assign><x-icon name="user-plus" class="i" /> Assign staff</button>
+                @endcan
+            </div>
             @if ($tenant->staff->isEmpty())
                 <p class="muted" style="margin: 0">Nobody is assigned to this tenant.</p>
             @else
                 <ul class="people">
-                    @foreach ($tenant->staff as $member)
+                    @foreach ($tenant->staff->sortBy('name') as $member)
                         <li>
                             <span class="avatar">{{ mb_strtoupper(mb_substr($member->name, 0, 1)) }}</span>
                             <div style="flex: 1; min-width: 0"><strong>{{ $member->name }}</strong><br><span class="muted">{{ $member->email }}</span></div>
                             <span class="badge">{{ ucfirst($member->role->value) }}</span>
+                            @can('update', $tenant)
+                                <form method="POST" action="{{ route('admin.tenants.staff.destroy', [$tenant, $member]) }}" class="tl-inline-form">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-link remove-btn" aria-label="Remove {{ $member->name }}">Remove</button>
+                                </form>
+                            @endcan
                         </li>
                     @endforeach
                 </ul>
             @endif
         </div>
     </div>
+
+    @can('update', $tenant)
+        @include('staff.tenants.partials.assign-staff-modal')
+    @endcan
 @endsection

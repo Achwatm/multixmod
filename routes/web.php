@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Tenant;
@@ -39,6 +40,9 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::put('/theme', UpdateThemeController::class)->name('admin.theme');
 
             Route::resource('tenants', TenantController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.tenants');
+            Route::get('/tenants/{tenant}/staff/search', [TenantStaffController::class, 'search'])->name('admin.tenants.staff.search');
+            Route::post('/tenants/{tenant}/staff', [TenantStaffController::class, 'store'])->name('admin.tenants.staff.store');
+            Route::delete('/tenants/{tenant}/staff/{staff}', [TenantStaffController::class, 'destroy'])->name('admin.tenants.staff.destroy');
             Route::resource('themes', ThemeController::class)->names('admin.themes');
         });
     });

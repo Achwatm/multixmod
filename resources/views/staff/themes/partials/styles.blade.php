@@ -51,21 +51,10 @@
     .color-hint { font-size: 12px; color: var(--muted); }
     .name-field { max-width: 420px; margin-bottom: 8px; }
 
-    .btn-danger { background: var(--danger); box-shadow: 0 6px 20px -8px var(--danger); }
-    .btn-danger:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
     .dropdown-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 500; text-align: left; color: var(--text); background: none; border: 0; border-radius: 8px; cursor: pointer; }
     .dropdown-menu button:hover { background: var(--surface-2); }
     .dropdown-menu .danger, .dropdown-menu .danger svg { color: var(--danger); }
 
-    .modal { width: min(440px, calc(100vw - 32px)); padding: 28px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg, 0 24px 64px -12px rgba(0, 0, 0, .5)); }
-    .modal::backdrop { background: rgba(2, 6, 23, .6); backdrop-filter: blur(3px); }
-    .modal[open] { animation: modal-in .18s ease-out; }
-    @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
-    .modal h2 { margin: 0 0 6px; font-size: 20px; }
-    .modal-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; color: var(--danger); background: var(--danger-soft); border-radius: 12px; }
-    .modal-icon svg { width: 20px; height: 20px; }
-    .modal .field { margin: 18px 0 0; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 
     .palette-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .palette-table ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
