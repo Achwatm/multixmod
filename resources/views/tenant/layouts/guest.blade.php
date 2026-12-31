@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.theme-script')
     <title>@yield('title') · {{ $tenant->name }}</title>
-    @include('partials.app-styles')
+    @include('partials.fonts')
+    @vite('resources/css/app.css')
     @include('partials.tenant-theme')
 </head>
 <body>

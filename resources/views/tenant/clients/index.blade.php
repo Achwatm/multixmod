@@ -3,9 +3,7 @@
 @section('title', 'Clients')
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
-    @include('tenant.clients.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/clients.css'])
 @endpush
 
 @section('content')
@@ -76,16 +74,3 @@
 
     @include('partials.manage.status-modal', ['statusModel' => \App\Models\Client::class, 'statusRoute' => 'tenant.clients.status', 'statusBag' => 'toggleClient', 'statusTexts' => ['deactivate' => 'The client will be marked as inactive. You can activate them again at any time.', 'activate' => 'The client will be marked as active again.']])
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('click', (event) => {
-            document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => {
-                if (! dropdown.contains(event.target)) dropdown.open = false;
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => (dropdown.open = false));
-        });
-    </script>
-@endpush

@@ -3,8 +3,7 @@
 @section('title', 'Staff')
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css'])
 @endpush
 
 @section('content')
@@ -86,16 +85,3 @@
         @include('partials.manage.status-modal', ['statusModel' => \App\Models\Staff::class, 'statusRoute' => 'admin.staff.status', 'statusBag' => 'toggleStaff'])
     @endcan
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('click', (event) => {
-            document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => {
-                if (! dropdown.contains(event.target)) dropdown.open = false;
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => (dropdown.open = false));
-        });
-    </script>
-@endpush

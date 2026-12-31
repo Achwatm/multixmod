@@ -1,20 +1,26 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import tailwindcss from '@tailwindcss/vite';
+
+const layouts = ['staff', 'classic', 'rail', 'floating', 'brand', 'dual', 'topbar', 'tabs', 'mega', 'pill'];
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
+            input: [
+                'resources/css/app.css',
+                'resources/css/landing.css',
+                'resources/css/nav/base.css',
+                'resources/css/manage/base.css',
+                'resources/css/manage/people.css',
+                'resources/css/staff/modules.css',
+                'resources/css/staff/themes.css',
+                'resources/css/staff/client-fields.css',
+                'resources/css/tenant/clients.css',
+                ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
+                'resources/js/app.js',
             ],
+            refresh: true,
         }),
-        tailwindcss(),
     ],
     server: {
         watch: {

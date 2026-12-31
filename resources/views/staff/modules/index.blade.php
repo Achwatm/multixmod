@@ -3,9 +3,7 @@
 @section('title', 'Modules')
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
-    @include('staff.modules.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/staff/modules.css'])
 @endpush
 
 @section('content')
@@ -60,16 +58,3 @@
 
     {{ $modules->links('partials.pagination') }}
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('click', (event) => {
-            document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => {
-                if (! dropdown.contains(event.target)) dropdown.open = false;
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => (dropdown.open = false));
-        });
-    </script>
-@endpush

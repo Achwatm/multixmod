@@ -1,0 +1,30 @@
+const form = document.querySelector('[data-tenant-form]');
+const preview = document.querySelector('[data-preview]');
+
+if (form && preview) {
+    const themes = JSON.parse(preview.dataset.themes);
+    const layouts = JSON.parse(preview.dataset.layouts);
+    let mode = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+    const render = () => {
+        const theme = themes[form.querySelector('input[name="theme_id"]:checked')?.value ?? ''] ?? themes[''];
+        const layoutId = form.querySelector('input[name="layout_id"]:checked')?.value;
+        const layout = layouts[layoutId];
+
+        Object.entries(theme[mode]).forEach(([name, value]) => preview.style.setProperty(`--${name.replace('_', '-')}`, value));
+        preview.style.setProperty('--accent-soft', `color-mix(in srgb, ${theme[mode].accent} 14%, transparent)`);
+        preview.querySelectorAll('[data-preview-layout]').forEach((el) => (el.hidden = el.dataset.previewLayout !== layoutId));
+        document.querySelectorAll('[data-preview-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.previewMode === mode));
+
+        document.querySelector('[data-preview-title]').textContent = `${theme.name} · ${layout?.name ?? ''}`;
+        document.querySelector('[data-preview-subtitle]').textContent = `${layout?.group ?? ''} · ${mode === 'dark' ? 'Dark' : 'Light'} mode`;
+        document.querySelector('[data-preview-description]').textContent = layout?.description ?? '';
+    };
+
+    form.addEventListener('change', render);
+    document.querySelectorAll('[data-preview-mode]').forEach((button) => button.addEventListener('click', () => {
+        mode = button.dataset.previewMode;
+        render();
+    }));
+    render();
+}

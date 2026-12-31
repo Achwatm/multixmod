@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 
-    @include('partials.landing-styles')
+    @vite('resources/css/landing.css')
 </head>
 <body>
     @php($staffUrl = auth('staff')->check() ? route('admin.dashboard') : route('login'))

@@ -2,118 +2,12 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ $themeMode }}">
 <head>
     @include('tenant.layouts.partials.head')
-    <style>
-        .tl-layout { display: grid; grid-template-columns: 76px minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns .22s ease; }
-        .tl-pinned .tl-layout { grid-template-columns: 248px minmax(0, 1fr); }
-        .tl-rail { position: sticky; top: 0; z-index: 30; height: 100vh; }
-        .tl-rail-inner {
-            position: absolute;
-            inset: 0 auto 0 0;
-            width: 76px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 16px 14px;
-            overflow: hidden;
-            background: var(--surface);
-            border-right: 1px solid var(--border);
-            transition: width .22s ease, box-shadow .22s ease;
-        }
-        .tl-rail:hover .tl-rail-inner, .tl-rail:focus-within .tl-rail-inner, .tl-pinned .tl-rail-inner { width: 248px; }
-        .tl-rail:hover .tl-rail-inner { box-shadow: var(--shadow-lg); }
-        .tl-pinned .tl-rail:hover .tl-rail-inner { box-shadow: none; }
-        .tl-rail .tl-label { opacity: 0; transition: opacity .15s; }
-        .tl-rail:hover .tl-label, .tl-rail:focus-within .tl-label, .tl-pinned .tl-rail .tl-label { opacity: 1; }
-        .tl-rail-brand { display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 7px; margin-bottom: 12px; font-weight: 700; white-space: nowrap; }
-        .tl-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            height: 44px;
-            padding: 0 12px;
-            font: inherit;
-            font-size: 14px;
-            font-weight: 500;
-            white-space: nowrap;
-            color: var(--muted);
-            background: none;
-            border: 0;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: color .15s, background .15s;
-        }
-        .tl-item:hover { color: var(--text); background: var(--surface-2); }
-        .tl-item.active { color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); box-shadow: 0 8px 20px -10px var(--accent); }
-        .tl-sep { height: 1px; margin: 8px 6px; background: var(--border); }
-        .tl-rail-bottom { display: grid; gap: 4px; margin-top: auto; }
-        .tl-pinned [data-pin] { color: var(--accent); }
-
-        .tl-topbar {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            height: 64px;
-            padding: 0 28px;
-            background: color-mix(in srgb, var(--bg) 80%, transparent);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-        .tl-title { font-weight: 600; }
-        .tl-mobile-brand { display: none; align-items: center; gap: 10px; font-weight: 700; }
-        .tl-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-        .tl-mobile-only { display: none; }
-        .tl-tabbar, .tl-sheet { display: none; }
-
-        @media (max-width: 767px) {
-            .tl-layout, .tl-pinned .tl-layout { grid-template-columns: minmax(0, 1fr); }
-            .tl-rail, .tl-title { display: none; }
-            .tl-topbar { padding: 0 12px 0 16px; }
-            .tl-mobile-brand { display: flex; }
-            .tl-mobile-only { display: inline-flex; }
-            .tl-rail-layout .content { padding-bottom: 120px; }
-
-            .tl-tabbar {
-                position: fixed;
-                inset: auto 0 0 0;
-                z-index: 45;
-                display: grid;
-                grid-auto-columns: 1fr;
-                grid-auto-flow: column;
-                padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-                background: color-mix(in srgb, var(--surface) 88%, transparent);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                border-top: 1px solid var(--border);
-            }
-            .tl-tab { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font: inherit; font-size: 11px; font-weight: 600; color: var(--muted); background: none; border: 0; border-radius: 12px; cursor: pointer; }
-            .tl-tab.active { color: var(--accent); }
-
-            .tl-sheet {
-                position: fixed;
-                inset: auto 0 0 0;
-                z-index: 50;
-                display: block;
-                padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
-                background: var(--surface);
-                border-top: 1px solid var(--border);
-                border-radius: 22px 22px 0 0;
-                box-shadow: var(--shadow-lg);
-                transform: translateY(105%);
-                transition: transform .3s cubic-bezier(.2, .8, .2, 1);
-            }
-            .nav-open .tl-sheet { transform: none; }
-            .tl-sheet-handle { width: 40px; height: 4px; margin: 0 auto 16px; border-radius: 4px; background: var(--border); }
-            .tl-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .tl-sheet-grid a { display: grid; justify-items: center; gap: 8px; padding: 16px 8px; font-size: 13px; font-weight: 500; color: var(--muted); background: var(--surface-2); border-radius: 14px; }
-        }
-    </style>
+    @vite('resources/css/layouts/rail.css')
     @stack('styles')
 </head>
 <body class="tl-rail-layout">
+    {{-- Restores the pinned state before the first paint, so the rail doesn't animate on every page load. --}}
+    <script>try { localStorage.getItem('tl-rail-pinned') === '1' && document.body.classList.add('tl-pinned'); } catch {}</script>
     @php($tabs = count($links) > 5 ? array_slice($links, 0, 4) : $links)
     @php($more = count($links) > 5 ? array_slice($links, 4) : [])
 
@@ -175,25 +69,6 @@
         </div>
     @endif
 
-    @include('partials.nav.scripts')
-    <script>
-        (() => {
-            const button = document.querySelector('[data-pin]');
-            const apply = (pinned) => {
-                document.body.classList.toggle('tl-pinned', pinned);
-                button.setAttribute('aria-pressed', pinned);
-                document.querySelector('[data-pin-label]').textContent = pinned ? 'Unpin sidebar' : 'Pin sidebar';
-            };
-            let pinned = false;
-            try { pinned = localStorage.getItem('tl-rail-pinned') === '1'; } catch {}
-            apply(pinned);
-            button.addEventListener('click', () => {
-                pinned = ! pinned;
-                apply(pinned);
-                try { localStorage.setItem('tl-rail-pinned', pinned ? '1' : '0'); } catch {}
-            });
-        })();
-    </script>
     @stack('scripts')
 </body>
 </html>

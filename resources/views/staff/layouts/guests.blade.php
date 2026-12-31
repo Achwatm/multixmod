@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.theme-script')
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
-    @include('partials.app-styles')
+    @include('partials.fonts')
+    @vite('resources/css/app.css')
 </head>
 <body>
     <main class="guest">

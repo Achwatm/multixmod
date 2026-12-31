@@ -3,7 +3,7 @@
 @section('title', 'Tenants')
 
 @push('styles')
-    @include('partials.manage.styles')
+    @vite('resources/css/manage/base.css')
 @endpush
 
 @section('content')
@@ -64,16 +64,3 @@
 
     {{ $tenants->links('partials.pagination') }}
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('click', (event) => {
-            document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => {
-                if (! dropdown.contains(event.target)) dropdown.open = false;
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => (dropdown.open = false));
-        });
-    </script>
-@endpush

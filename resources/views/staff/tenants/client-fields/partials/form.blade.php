@@ -44,22 +44,3 @@
         <a href="{{ route('admin.tenants.client-fields.index', $tenant) }}" class="btn btn-secondary">Cancel</a>
     </div>
 </form>
-
-@unless ($field->exists)
-    @push('scripts')
-        <script>
-            (() => {
-                const display = document.querySelector('[data-display-name]');
-                const machine = document.querySelector('[data-machine-name]');
-                let touched = machine.value !== '';
-
-                machine.addEventListener('input', () => (touched = machine.value !== ''));
-                display.addEventListener('input', () => {
-                    if (touched) return;
-                    machine.value = display.value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-                        .replace(/[^a-z0-9]+/g, '_').replace(/^[^a-z]+|_+$/g, '').slice(0, 64);
-                });
-            })();
-        </script>
-    @endpush
-@endunless

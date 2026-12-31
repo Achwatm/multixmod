@@ -3,9 +3,7 @@
 @section('title', 'New client')
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
-    @include('tenant.clients.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/clients.css'])
 @endpush
 
 @section('content')

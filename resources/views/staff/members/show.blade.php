@@ -3,8 +3,7 @@
 @section('title', $member->name)
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css'])
 @endpush
 
 @section('content')

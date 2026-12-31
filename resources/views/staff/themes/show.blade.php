@@ -3,8 +3,7 @@
 @section('title', $theme->name)
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('staff.themes.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/staff/themes.css'])
 @endpush
 
 @section('content')

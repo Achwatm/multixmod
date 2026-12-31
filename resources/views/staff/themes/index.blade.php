@@ -3,8 +3,7 @@
 @section('title', 'Themes')
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('staff.themes.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/staff/themes.css'])
 @endpush
 
 @section('content')
@@ -56,16 +55,3 @@
 
     @include('staff.themes.partials.delete-modal')
 @endsection
-
-@push('scripts')
-    <script>
-        document.addEventListener('click', (event) => {
-            document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => {
-                if (! dropdown.contains(event.target)) dropdown.open = false;
-            });
-        });
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') document.querySelectorAll('details.dropdown[open]').forEach((dropdown) => (dropdown.open = false));
-        });
-    </script>
-@endpush

@@ -3,10 +3,7 @@
 @section('title', "{$tenant->name} · New client field")
 
 @push('styles')
-    @include('partials.manage.styles')
-    @include('partials.manage.people-styles')
-    @include('staff.modules.partials.styles')
-    @include('staff.tenants.client-fields.partials.styles')
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/staff/modules.css', 'resources/css/staff/client-fields.css'])
 @endpush
 
 @section('content')
