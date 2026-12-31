@@ -2,6 +2,7 @@
 
 namespace App\Navigation;
 
+use App\Models\Client;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
@@ -14,6 +15,7 @@ class TenantNavigation
     {
         return [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home', 'route' => 'tenant.dashboard', 'description' => 'Your overview'],
+            ['key' => 'clients', 'label' => 'Clients', 'icon' => 'briefcase', 'route' => 'tenant.clients.index', 'pattern' => 'tenant.clients.*', 'description' => 'Client companies and contact people', 'can' => ['viewAny', Client::class]],
             ['key' => 'users', 'label' => 'Users', 'icon' => 'users', 'route' => 'tenant.users.index', 'pattern' => 'tenant.users.*', 'description' => 'People with access to this portal', 'can' => ['viewAny', User::class]],
             ['key' => 'account', 'label' => 'Account', 'icon' => 'user', 'children' => [
                 ['key' => 'profile', 'label' => 'Profile', 'icon' => 'user', 'route' => 'tenant.profile', 'description' => 'Name, email and password'],

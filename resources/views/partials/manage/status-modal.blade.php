@@ -32,10 +32,10 @@
             const modal = document.getElementById('status-modal');
             const form = modal.querySelector('[data-status-form]');
             const password = modal.querySelector('#status-password');
-            const texts = {
-                deactivate: 'They will be logged out and can no longer log in. You can activate them again at any time.',
-                activate: 'They will be able to log in again with their current password.',
-            };
+            const texts = @js($statusTexts ?? [
+                'deactivate' => 'They will be logged out and can no longer log in. You can activate them again at any time.',
+                'activate' => 'They will be able to log in again with their current password.',
+            ]);
 
             const fill = ({ action, id, name, active }) => {
                 const deactivate = active === '1';

@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\TenantClientFieldController;
 use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\TenantModuleController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Tenant\ClientController;
 use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Layout;
@@ -56,6 +58,7 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::get('/tenants/{tenant}/modules', [TenantModuleController::class, 'index'])->name('admin.tenants.modules.index');
             Route::put('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'store'])->name('admin.tenants.modules.store');
             Route::delete('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'destroy'])->name('admin.tenants.modules.destroy');
+            Route::resource('tenants.client-fields', TenantClientFieldController::class)->except('show')->parameters(['client-fields' => 'field'])->names('admin.tenants.client-fields');
             Route::resource('modules', ModuleController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.modules');
             Route::resource('themes', ThemeController::class)->names('admin.themes');
             Route::resource('staff', StaffController::class)->except('destroy')->names('admin.staff');
@@ -85,5 +88,8 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
 
         Route::resource('users', UserController::class)->except('destroy');
         Route::patch('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
+
+        Route::resource('clients', ClientController::class)->except('destroy');
+        Route::patch('/clients/{client}/status', [ClientController::class, 'toggleStatus'])->name('clients.status');
     });
 });

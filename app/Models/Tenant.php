@@ -60,6 +60,14 @@ class Tenant extends BaseTenant
     }
 
     /**
+     * @param  class-string  $model
+     */
+    public function hasModule(string $model): bool
+    {
+        return $this->modules->contains('model', $model);
+    }
+
+    /**
      * The tenant's portal URL, using the current request's scheme and port (e.g. http://tenant1.localhost:8085).
      */
     public function url(string $path = '/'): string

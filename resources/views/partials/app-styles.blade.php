@@ -118,6 +118,7 @@
     .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
     .field input[type="email"],
     .field input[type="password"],
+    .field input[type="tel"],
     .field input[type="text"] {
         width: 100%;
         height: 44px;
