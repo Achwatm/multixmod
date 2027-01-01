@@ -11,9 +11,11 @@ use App\Http\Requests\Tenant\DeleteTicketRequest;
 use App\Http\Requests\Tenant\TicketRequest;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
+use App\Models\TicketField;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -56,7 +58,12 @@ class TicketController extends Controller
 
     public function store(TicketRequest $request): RedirectResponse
     {
-        $ticket = Ticket::create($request->ticketAttributes());
+        $ticket = DB::connection('tenant')->transaction(function () use ($request) {
+            $ticket = Ticket::create($request->ticketAttributes());
+            $ticket->ticketFields()->sync($request->ticketFieldValues());
+
+            return $ticket;
+        });
 
         return redirect()->route('tenant.tickets.show', $ticket)->with('status', "{$ticket->ticket_number} was opened.");
     }
@@ -65,14 +72,17 @@ class TicketController extends Controller
     {
         Gate::authorize('view', $ticket);
 
-        return view('tenant.tickets.show', ['ticket' => $ticket->load(['requester', 'assignee', 'category'])]);
+        return view('tenant.tickets.show', [
+            'ticket' => $ticket->load(['requester', 'assignee', 'category', 'ticketFields']),
+            'ticketFields' => TicketField::query()->orderBy('display_name')->get(),
+        ]);
     }
 
     public function edit(Ticket $ticket): View
     {
         Gate::authorize('update', $ticket);
 
-        return view('tenant.tickets.edit', ['ticket' => $ticket, ...$this->formOptions()]);
+        return view('tenant.tickets.edit', ['ticket' => $ticket->load('ticketFields'), ...$this->formOptions()]);
     }
 
     public function update(TicketRequest $request, Ticket $ticket): RedirectResponse
@@ -84,7 +94,10 @@ class TicketController extends Controller
             $ticket->first_response_at = now();
         }
 
-        $ticket->save();
+        DB::connection('tenant')->transaction(function () use ($request, $ticket) {
+            $ticket->save();
+            $ticket->ticketFields()->sync($request->ticketFieldValues());
+        });
 
         return redirect()->route('tenant.tickets.show', $ticket)->with('status', "{$ticket->ticket_number} was updated.");
     }
@@ -103,6 +116,7 @@ class TicketController extends Controller
     {
         return [
             'categories' => TicketCategory::query()->orderBy('name')->get(),
+            'ticketFields' => TicketField::query()->orderBy('display_name')->get(),
             'users' => User::query()->where('is_active', true)->orderBy('name')->get(),
             'agents' => User::query()->where('is_active', true)->whereIn('role', [TenantRole::Admin, TenantRole::Employee])->orderBy('name')->get(),
         ];
