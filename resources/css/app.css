@@ -100,6 +100,12 @@ p { margin: 0 0 20px; }
 }
 .logo-mark svg { width: 18px; height: 18px; }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* A tenant's own SVG icon replaces the gradient letter. */
+.logo-mark:has(> .tenant-icon), .tenant-mark:has(> .tenant-icon) { background: none; box-shadow: none; }
+.tenant-icon { display: block; width: 100%; height: 100%; object-fit: contain; }
+
 /* Cards */
 .card {
     background: var(--surface);

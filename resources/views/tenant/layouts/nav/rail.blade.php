@@ -14,7 +14,7 @@
     <div class="tl-layout">
         <aside class="tl-rail tl-chrome" aria-label="Main navigation">
             <div class="tl-rail-inner">
-                <div class="tl-rail-brand"><span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span><span class="tl-label">{{ $tenant->name }}</span></div>
+                <div class="tl-rail-brand"><span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span><span class="tl-label">{{ $tenant->name }}</span></div>
 
                 @php($afterGroup = false)
                 @foreach ($groups as $group)
@@ -37,7 +37,7 @@
 
         <div>
             <header class="tl-topbar tl-chrome">
-                <span class="tl-mobile-brand"><span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span> {{ $tenant->name }}</span>
+                <span class="tl-mobile-brand"><span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span> {{ $tenant->name }}</span>
                 <span class="tl-title">@yield('title')</span>
                 <div class="tl-actions">
                     @include('partials.theme-switch', ['action' => route('tenant.theme')])

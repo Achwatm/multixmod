@@ -100,6 +100,14 @@ class Tenant extends BaseTenant
         return $this->modules->reject(fn (Module $module) => $module->model === LandingPage::class)->sortBy('name')->values();
     }
 
+    /**
+     * Where the tenant's SVG icon is served, on whichever domain is showing it; null without an icon.
+     */
+    public function iconUrl(): ?string
+    {
+        return $this->icon_path ? route('tenant-icon', [$this->id, basename($this->icon_path)]) : null;
+    }
+
     public function hasLandingPage(): bool
     {
         return $this->hasModule(LandingPage::class);

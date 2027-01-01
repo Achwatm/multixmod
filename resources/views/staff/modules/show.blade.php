@@ -58,7 +58,7 @@
                     @foreach ($tenants as $tenant)
                         @php($palette = \App\Models\Theme::palette($tenant->theme, 'light'))
                         <li>
-                            <span class="tenant-mark" style="--m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                            <span class="tenant-mark" style="--m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};"><x-tenant-initial :tenant="$tenant" /></span>
                             <div style="flex: 1; min-width: 0">
                                 <a href="{{ route('admin.tenants.modules.index', $tenant) }}"><strong>{{ $tenant->name }}</strong></a>
                                 <br><span class="muted">{{ $tenant->domain }}</span>

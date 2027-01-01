@@ -3,7 +3,7 @@
 
 <div class="page-head">
     <div style="display: flex; align-items: center; gap: 14px">
-        <span class="tenant-mark" style="width: 52px; height: 52px; font-size: 20px; --m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+        <span class="tenant-mark" style="width: 52px; height: 52px; font-size: 20px; --m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};"><x-tenant-initial :tenant="$tenant" /></span>
         <div>
             <h1>{{ $tenant->name }}</h1>
             <p class="muted">{{ $tenant->domain }}</p>

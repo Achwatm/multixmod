@@ -106,7 +106,7 @@
                             @php($dark = \App\Models\Theme::palette($tenant->theme, 'dark'))
                             <a href="{{ $tenant->url() }}" class="card tenant-card" style="--m-a: {{ $light['accent'] }}; --m-b: {{ $light['accent_2'] }}; --m-da: {{ $dark['accent'] }}; --m-db: {{ $dark['accent_2'] }};">
                                 <span class="tenant-band">
-                                    <span class="tenant-mark tenant-mark-themed">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                                    <span class="tenant-mark tenant-mark-themed"><x-tenant-initial :tenant="$tenant" /></span>
                                 </span>
                                 <span class="tenant-body">
                                     <h3>{{ $tenant->name }}</h3>

@@ -16,17 +16,49 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('admin.tenants.update', $tenant) }}" data-tenant-form>
+    <form method="POST" action="{{ route('admin.tenants.update', $tenant) }}" enctype="multipart/form-data" data-tenant-form>
         @csrf
         @method('PUT')
 
         <div class="edit-grid">
             <div>
                 <nav class="edit-jump" aria-label="Sections">
+                    <a href="#icon" data-jump="icon"><x-icon name="globe" class="i" /><span>Icon<small>{{ $tenant->icon_path ? 'Custom SVG' : 'First letter' }}</small></span></a>
                     <a href="#theme" data-jump="theme"><x-icon name="palette" class="i" /><span>Theme<small data-current="theme_id">{{ $tenant->theme?->name ?? 'Default' }}</small></span></a>
                     <a href="#layout" data-jump="layout"><x-icon name="layers" class="i" /><span>Layout<small data-current="layout_id">{{ $tenant->layout?->name ?? 'Default' }}</small></span></a>
                     <a href="#auth-layout" data-jump="auth-layout"><x-icon name="key" class="i" /><span>Auth layout<small data-current="auth_layout_id">{{ $tenant->authLayout?->name ?? 'Default' }}</small></span></a>
                 </nav>
+
+                <section class="card edit-section" id="icon" aria-labelledby="icon-title">
+                    <header class="edit-section-head">
+                        <span class="edit-section-icon"><x-icon name="globe" /></span>
+                        <div>
+                            <h2 id="icon-title">Icon</h2>
+                            <p class="muted">Shown in the menu, on the log-in and landing pages and as the browser tab icon. Without one, the first letter of the name is used.</p>
+                        </div>
+                    </header>
+                    <div class="icon-field">
+                        <span class="icon-preview" aria-hidden="true">
+                            <span class="tenant-mark icon-preview-mark" data-icon-preview>
+                                <x-tenant-initial :tenant="$tenant" />
+                            </span>
+                        </span>
+                        <div class="icon-controls">
+                            <label class="btn btn-secondary icon-upload">
+                                <x-icon name="plus" class="i" /> {{ $tenant->icon_path ? 'Replace icon' : 'Upload icon' }}
+                                <input type="file" name="icon" accept=".svg,image/svg+xml" class="visually-hidden" data-icon-input>
+                            </label>
+                            <p class="muted icon-hint" data-icon-name>SVG only, up to 512 KB. Square images look best. Scripts and links inside the file are removed.</p>
+                            @if ($tenant->icon_path)
+                                <label class="checkbox icon-remove-toggle">
+                                    <input type="hidden" name="remove_icon" value="0">
+                                    <input type="checkbox" name="remove_icon" value="1" @checked(old('remove_icon'))> Remove the icon and use the first letter
+                                </label>
+                            @endif
+                            @error('icon') <div class="error">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+                </section>
 
                 <section class="card edit-section" id="theme" aria-labelledby="theme-title">
                     <header class="edit-section-head">

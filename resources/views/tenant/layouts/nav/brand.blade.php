@@ -11,7 +11,7 @@
     <div class="tl-layout">
         <aside class="tl-sidebar tl-chrome" id="tl-sidebar" aria-label="Main navigation">
             <div class="tl-brand">
-                <span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span><span class="tl-label">{{ $tenant->name }}</span>
+                <span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span><span class="tl-label">{{ $tenant->name }}</span>
                 <button type="button" class="tl-icon-btn tl-close" data-nav-close aria-label="Close menu"><x-icon name="x" /></button>
             </div>
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateTenantRequest;
 use App\Models\Tenant;
+use App\Support\TenantIcon;
 use App\ViewModels\TenantAppearanceOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,13 @@ class TenantController extends Controller
 
     public function update(UpdateTenantRequest $request, Tenant $tenant): RedirectResponse
     {
-        $tenant->update($request->validated());
+        $tenant->update($request->safe()->except(['icon', 'remove_icon']));
+
+        if ($request->hasFile('icon')) {
+            TenantIcon::store($tenant, $request->file('icon'));
+        } elseif ($request->boolean('remove_icon')) {
+            TenantIcon::remove($tenant);
+        }
 
         return redirect()->route('admin.tenants.show', $tenant)->with('status', 'tenant-updated');
     }

@@ -30,7 +30,7 @@
                 @php($palette = \App\Models\Theme::palette($tenant->theme, 'light'))
                 <div class="t-row">
                     <div class="t-name">
-                        <span class="tenant-mark" style="--m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                        <span class="tenant-mark" style="--m-a: {{ $palette['accent'] }}; --m-b: {{ $palette['accent_2'] }};"><x-tenant-initial :tenant="$tenant" /></span>
                         <div style="min-width: 0">
                             <a href="{{ route('admin.tenants.show', $tenant) }}">{{ $tenant->name }}</a>
                             <small>{{ $tenant->domain }}</small>

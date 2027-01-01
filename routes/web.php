@@ -15,12 +15,19 @@ use App\Http\Controllers\Tenant\ProductController;
 use App\Http\Controllers\Tenant\TicketCategoryController;
 use App\Http\Controllers\Tenant\TicketController;
 use App\Http\Controllers\Tenant\UserController;
+use App\Http\Controllers\TenantIconController;
 use App\Http\Controllers\UpdateThemeController;
+use App\Http\Middleware\EnsureAccountIsActive;
 use App\Models\Layout;
 use App\Models\Module;
 use App\Models\Tenant;
 use App\Models\Theme;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Spatie\Multitenancy\Http\Middleware\EnsureValidTenantSession;
 use Spatie\Multitenancy\Http\Middleware\NeedsTenant;
 
@@ -33,6 +40,13 @@ $fortifyRoutes = function (string $guard) {
 
     config(['fortify.guard' => $original]);
 };
+
+// Tenant icons, on the main domain and on tenant domains.
+// Icons are public images: no session, cookies or CSRF, so serving one doesn't touch the database.
+Route::get('/tenant-icons/{tenant}/{file}', TenantIconController::class)
+    ->where(['tenant' => '[0-9]+', 'file' => 'icon-[a-f0-9]{12}\.svg'])
+    ->withoutMiddleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class, EnsureAccountIsActive::class])
+    ->name('tenant-icon');
 
 // Main domain: platform landing page and the staff area.
 Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) {

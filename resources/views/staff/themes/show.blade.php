@@ -74,7 +74,7 @@
                 <ul class="people">
                     @foreach ($tenants as $tenant)
                         <li>
-                            <span class="tenant-mark" style="--m-a: {{ \App\Models\Theme::palette($theme, 'light')['accent'] }}; --m-b: {{ \App\Models\Theme::palette($theme, 'light')['accent_2'] }};">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                            <span class="tenant-mark" style="--m-a: {{ \App\Models\Theme::palette($theme, 'light')['accent'] }}; --m-b: {{ \App\Models\Theme::palette($theme, 'light')['accent_2'] }};"><x-tenant-initial :tenant="$tenant" /></span>
                             <div style="flex: 1; min-width: 0">
                                 <a href="{{ route('admin.tenants.show', $tenant) }}"><strong>{{ $tenant->name }}</strong></a><br>
                                 <span class="muted">{{ $tenant->domain }} · {{ $tenant->layout?->name ?? 'Default layout' }}</span>

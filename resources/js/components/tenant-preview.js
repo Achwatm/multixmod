@@ -33,6 +33,24 @@ if (form && preview) {
     }));
     render();
 
+    // Shows the chosen SVG before saving; the browser renders it in an <img>, so scripts in it never run.
+    const iconInput = form.querySelector('[data-icon-input]');
+    iconInput?.addEventListener('change', () => {
+        const file = iconInput.files[0];
+        const mark = form.querySelector('[data-icon-preview]');
+
+        if (! file) {
+            return;
+        }
+
+        const img = document.createElement('img');
+        img.className = 'tenant-icon';
+        img.alt = '';
+        img.src = URL.createObjectURL(file);
+        mark.replaceChildren(img);
+        form.querySelector('[data-icon-name]').textContent = `${file.name}, ${Math.ceil(file.size / 1024)} KB. Saved when you save the changes.`;
+    });
+
     // Highlights the section in view in the jump bar.
     const jumps = document.querySelectorAll('[data-jump]');
     const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {

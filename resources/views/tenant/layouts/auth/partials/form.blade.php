@@ -1,7 +1,7 @@
 <div class="auth-main">
     <div class="auth-theme">@include('partials.theme-switch', ['action' => null])</div>
     <a class="guest-brand" href="{{ route($tenant->hasLandingPage() ? 'tenant.home' : 'tenant.login') }}">
-        <span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+        <span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span>
         {{ $tenant->name }}
     </a>
 

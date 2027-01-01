@@ -8,7 +8,7 @@
 <body class="tl-topbar-layout">
     <header class="tl-header tl-chrome">
         <div class="tl-header-inner">
-            <a href="{{ route('tenant.dashboard') }}" class="tl-brand"><span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span> {{ $tenant->name }}</a>
+            <a href="{{ route('tenant.dashboard') }}" class="tl-brand"><span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span> {{ $tenant->name }}</a>
             <nav class="tl-links" aria-label="Main navigation">
                 @foreach ($links as $item)
                     @include('tenant.layouts.partials.link')

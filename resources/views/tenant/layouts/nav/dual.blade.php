@@ -11,7 +11,7 @@
     <div class="tl-layout">
         <div class="tl-nav-wrap tl-chrome" id="tl-sidebar">
             <nav class="tl-rail" aria-label="Sections" role="tablist">
-                <span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                <span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span>
                 @foreach ($groups as $group)
                     <button type="button" class="tl-rail-btn" role="tab" data-section="{{ $group['key'] }}" aria-selected="{{ $group['key'] === $current['key'] ? 'true' : 'false' }}" aria-controls="tl-section-{{ $group['key'] }}" title="{{ $group['label'] }}"><x-icon :name="$group['icon']" /></button>
                 @endforeach
