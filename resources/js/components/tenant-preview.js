@@ -14,6 +14,11 @@ if (form && preview) {
         Object.entries(theme[mode]).forEach(([name, value]) => preview.style.setProperty(`--${name.replace('_', '-')}`, value));
         preview.style.setProperty('--accent-soft', `color-mix(in srgb, ${theme[mode].accent} 14%, transparent)`);
         preview.querySelectorAll('[data-preview-layout]').forEach((el) => (el.hidden = el.dataset.previewLayout !== layoutId));
+        const authId = form.querySelector('input[name="auth_layout_id"]:checked')?.value;
+        preview.querySelectorAll('[data-preview-auth]').forEach((el) => (el.hidden = el.dataset.previewAuth !== authId));
+        document.querySelectorAll('[data-current]').forEach((el) => {
+            el.textContent = form.querySelector(`input[name="${el.dataset.current}"]:checked`)?.closest('label').querySelector('strong').textContent.trim() ?? '';
+        });
         document.querySelectorAll('[data-preview-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.previewMode === mode));
 
         document.querySelector('[data-preview-title]').textContent = `${theme.name} · ${layout?.name ?? ''}`;
@@ -27,4 +32,13 @@ if (form && preview) {
         render();
     }));
     render();
+
+    // Highlights the section in view in the jump bar.
+    const jumps = document.querySelectorAll('[data-jump]');
+    const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            jumps.forEach((link) => link.setAttribute('aria-current', link.dataset.jump === entry.target.id ? 'true' : 'false'));
+        }
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    jumps.forEach((link) => spy.observe(document.getElementById(link.dataset.jump)));
 }
