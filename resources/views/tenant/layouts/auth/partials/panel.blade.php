@@ -3,9 +3,9 @@
         <h2>{{ $headline }}</h2>
         <p>{{ $text }}</p>
 
-        @if ($tenant->modules->isNotEmpty())
+        @if ($tenant->sectionModules()->isNotEmpty())
             <ul class="auth-chips" aria-label="Modules in the portal">
-                @foreach ($tenant->modules->sortBy('name') as $module)
+                @foreach ($tenant->sectionModules() as $module)
                     <li><x-icon :name="$module->icon()" class="inline-icon" /> {{ $module->name }}</li>
                 @endforeach
             </ul>

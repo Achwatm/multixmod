@@ -34,6 +34,7 @@ class Module extends Model
             'Ticket' => 'ticket',
             'Process' => 'workflow',
             'CustomList' => 'list',
+            'LandingPage' => 'globe',
             default => 'puzzle',
         };
     }

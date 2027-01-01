@@ -87,8 +87,15 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
 
 // Tenant domains. Registered after the main domain routes, so these only match other hosts.
 Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('tenant.')->group(function () use ($fortifyRoutes) {
+    // Without the Landing page module the domain opens the portal itself.
     Route::get('/', function () {
-        return view('tenant.welcome', ['tenant' => Tenant::current()]);
+        $tenant = Tenant::current();
+
+        if (! $tenant->hasLandingPage()) {
+            return redirect()->route(auth('web')->check() ? 'tenant.dashboard' : 'tenant.login');
+        }
+
+        return view('tenant.welcome', ['tenant' => $tenant]);
     })->name('home');
 
     $fortifyRoutes('web');

@@ -20,6 +20,7 @@ class ModuleSeeder extends Seeder
             ['name' => 'Messages', 'model' => 'App\Models\Message', 'description' => 'Conversations between employees and clients inside the portal.'],
             ['name' => 'Tickets', 'model' => 'App\Models\Ticket', 'description' => 'Support requests from clients and staff, with priorities, due dates and a status from open to closed.'],
             ['name' => 'Processes', 'model' => 'App\Models\Process', 'description' => 'Step-by-step workflows, such as onboarding or approvals, that track progress through each stage.'],
+            ['name' => 'Landing page', 'model' => 'App\Modules\LandingPage', 'description' => 'A public start page for the portal with its modules and a sign-in link. Without it, visitors go straight to the log-in page.'],
             ['name' => 'Lists', 'model' => 'App\Models\CustomList', 'description' => 'Custom lists for anything else the team wants to keep track of, like suppliers or checklists.'],
         ];
 

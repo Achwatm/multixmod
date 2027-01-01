@@ -29,7 +29,7 @@
 
             <div class="nav-links">
                 <a href="#who">Who it's for</a>
-                @if ($tenant->modules->isNotEmpty())
+                @if ($tenant->sectionModules()->isNotEmpty())
                     <a href="#portal">In the portal</a>
                 @endif
                 <a href="#look">Look and feel</a>
@@ -97,7 +97,7 @@
             </div>
         </section>
 
-        @if ($tenant->modules->isNotEmpty())
+        @if ($tenant->sectionModules()->isNotEmpty())
             <section id="portal">
                 <div class="wrap">
                     <div class="section-head">
@@ -107,7 +107,7 @@
                     </div>
 
                     <div class="module-grid module-grid-fit">
-                        @foreach ($tenant->modules->sortBy('name') as $module)
+                        @foreach ($tenant->sectionModules() as $module)
                             <div @class(['module-card', 'is-planned' => ! $module->modelExists()])>
                                 <span class="icon"><x-icon :name="$module->icon()" class="icon-svg" /></span>
                                 <span class="module-text">
@@ -190,7 +190,7 @@
             </a>
             <nav class="foot-links" aria-label="Footer">
                 <a href="#who">Who it's for</a>
-                @if ($tenant->modules->isNotEmpty())
+                @if ($tenant->sectionModules()->isNotEmpty())
                     <a href="#portal">In the portal</a>
                 @endif
                 <a href="#look">Look and feel</a>

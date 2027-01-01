@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Enums\LayoutType;
+use App\Modules\LandingPage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Collection;
 use Spatie\Multitenancy\Models\Tenant as BaseTenant;
 
 #[Fillable(['name', 'domain', 'database', 'theme_id', 'layout_id', 'auth_layout_id'])]
@@ -86,6 +88,21 @@ class Tenant extends BaseTenant
     public function hasModule(string $model): bool
     {
         return $this->modules->contains('model', $model);
+    }
+
+    /**
+     * Modules that add a section to the portal. The landing page is the portal's front door, not a section.
+     *
+     * @return Collection<int, Module>
+     */
+    public function sectionModules(): Collection
+    {
+        return $this->modules->reject(fn (Module $module) => $module->model === LandingPage::class)->sortBy('name')->values();
+    }
+
+    public function hasLandingPage(): bool
+    {
+        return $this->hasModule(LandingPage::class);
     }
 
     /**
