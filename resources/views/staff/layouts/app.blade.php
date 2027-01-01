@@ -44,7 +44,7 @@
                 </div>
             @endforeach
 
-            <div class="tl-footer">
+            <div class="tl-footer tl-user-card">
                 <span class="avatar">{{ mb_strtoupper(mb_substr($staff->name, 0, 1)) }}</span>
                 <div class="tl-user"><strong>{{ $staff->name }}</strong><span>{{ ucfirst($staff->role->value) }}</span></div>
                 <form method="POST" action="{{ route('logout') }}" class="tl-inline-form">

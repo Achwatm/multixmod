@@ -15,10 +15,12 @@
                 <button type="button" class="tl-icon-btn tl-close" data-nav-close aria-label="Close menu"><x-icon name="x" /></button>
             </div>
 
+            @php($afterGroup = false)
             @foreach ($groups as $group)
-                @if (! $loop->first)
+                @if (! $loop->first && ($group['children'] || $afterGroup))
                     <div class="tl-sep"></div>
                 @endif
+                @php($afterGroup = (bool) $group['children'])
                 @foreach ($group['children'] ?: [$group] as $item)
                     @include('tenant.layouts.partials.link', ['class' => 'tl-item'])
                 @endforeach

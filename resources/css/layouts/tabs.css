@@ -13,8 +13,10 @@
 .tl-tabs a::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 8px; transition: background .15s; }
 .tl-tabs a:hover { color: var(--text); }
 .tl-tabs a:hover::before { background: var(--surface-2); }
-.tl-tabs a.active { color: var(--text); }
-.tl-tabs a.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
+.tl-tabs a.active { font-weight: 600; color: var(--text); }
+.tl-tabs a.active svg { color: var(--accent); }
+.tl-tabs a.active::before { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.tl-tabs a.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .tl-tabs .tl-icon { width: 17px; height: 17px; }
 
 @media (max-width: 767px) {

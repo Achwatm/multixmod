@@ -27,7 +27,7 @@
 }
 .tl-menu > a svg { display: none; }
 .tl-menu > a:hover, .tl-trigger:hover, .tl-trigger[aria-expanded="true"] { color: var(--text); background: var(--surface-2); }
-.tl-menu > a.active, .tl-trigger.active { color: var(--accent); }
+.tl-menu > a.active, .tl-trigger.active { font-weight: 600; color: var(--nav-active-text); background: var(--accent-soft); }
 .tl-trigger svg { transition: transform .2s; }
 .tl-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 
@@ -36,11 +36,12 @@
     top: 60px;
     left: 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 8px;
-    width: min(760px, calc(100% - 48px));
-    padding: 14px;
-    background: var(--surface);
+    grid-template-columns: repeat(auto-fit, 280px);
+    gap: 6px;
+    width: max-content;
+    max-width: min(760px, calc(100% - 48px));
+    padding: 10px;
+    background: var(--nav-glow), var(--surface);
     border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: var(--shadow-lg);
@@ -51,7 +52,8 @@
 }
 .tl-mega.open { opacity: 1; transform: none; pointer-events: auto; }
 .tl-mega a { display: flex; gap: 12px; padding: 12px; border-radius: 12px; }
-.tl-mega a:hover, .tl-mega a.active { background: var(--surface-2); }
+.tl-mega a:hover { background: var(--surface-2); }
+.tl-mega a.active { background: var(--nav-active-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent); }
 .tl-mega .tl-ico { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; color: var(--accent); background: var(--accent-soft); border-radius: 10px; }
 .tl-mega strong { display: block; font-size: 14px; }
 .tl-mega span { font-size: 13px; color: var(--muted); }
@@ -80,8 +82,8 @@
 .tl-mobile-menu details a { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 44px; color: var(--muted); }
 .tl-mobile-menu details a svg { display: none; }
 .tl-mobile-menu a.active { color: var(--accent); }
-.tl-mobile-menu > a.active { background: var(--accent-soft); }
-.tl-mobile-user { display: flex; align-items: center; gap: 12px; padding: 14px 12px 0; margin-top: 10px; border-top: 1px solid var(--border); }
+.tl-mobile-menu > a.active { background: var(--nav-active-bg); }
+.tl-mobile-user { margin-top: 12px; }
 
 @media (max-width: 899px) {
     .tl-menu, .tl-mega, .tl-desktop-only { display: none; }

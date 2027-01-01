@@ -13,8 +13,9 @@ body { background: radial-gradient(900px 500px at 50% -10%, color-mix(in srgb, v
     box-shadow: var(--shadow);
 }
 .tl-pill-nav a { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; font-size: 14px; font-weight: 500; color: var(--muted); border-radius: 999px; transition: color .15s, background .15s; }
-.tl-pill-nav a:hover { color: var(--text); }
-.tl-pill-nav a.active { color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); box-shadow: 0 6px 18px -8px var(--accent); }
+.tl-pill-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.tl-pill-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl-pill-nav a.active { font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); box-shadow: 0 6px 18px -8px var(--accent); }
 .tl-pill-nav .tl-icon { width: 16px; height: 16px; }
 .tl-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 

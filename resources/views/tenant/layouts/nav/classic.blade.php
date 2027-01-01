@@ -38,7 +38,7 @@
                 @endif
             @endforeach
 
-            <div class="tl-footer">
+            <div class="tl-footer tl-user-card">
                 <span class="avatar">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
                 <div class="tl-user"><strong>{{ $user->name }}</strong><span>{{ ucfirst($user->role->value) }}</span></div>
                 @include('tenant.layouts.partials.logout')

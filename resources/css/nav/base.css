@@ -1,4 +1,11 @@
-:root { --shadow-lg: 0 24px 64px -12px rgba(15, 23, 42, 0.25); }
+:root {
+    --shadow-lg: 0 24px 64px -12px rgba(15, 23, 42, 0.25);
+    /* The portal's accent glows from the corner of the navigation, like on the landing and log-in pages. */
+    --nav-glow: radial-gradient(320px 220px at 0 0, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
+    --nav-active-bg: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
+    --nav-active-text: color-mix(in srgb, var(--accent) 70%, var(--text));
+    --nav-card-bg: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
 :root[data-theme="dark"] { --shadow-lg: 0 24px 64px -12px rgba(0, 0, 0, 0.7); }
 
 .tl-chrome a { color: inherit; font-weight: inherit; }
@@ -54,3 +61,12 @@
 .tl-user strong { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .tl-user span { display: block; font-size: 12px; color: var(--muted); }
 .tl-inline-form { display: contents; }
+
+/* The signed-in user at the end of a menu, as a small card. */
+.tl-user-card { display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--nav-card-bg); border: 1px solid var(--border); border-radius: 14px; }
+.tl-user-card .tl-icon-btn { width: 36px; height: 36px; }
+.tl-user-card .tl-icon-btn:hover { background: var(--surface); }
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-chrome *, .tl-backdrop { transition: none !important; }
+}

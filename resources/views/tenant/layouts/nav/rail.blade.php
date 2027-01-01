@@ -16,10 +16,12 @@
             <div class="tl-rail-inner">
                 <div class="tl-rail-brand"><span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span><span class="tl-label">{{ $tenant->name }}</span></div>
 
+                @php($afterGroup = false)
                 @foreach ($groups as $group)
-                    @if (! $loop->first)
+                    @if (! $loop->first && ($group['children'] || $afterGroup))
                         <div class="tl-sep"></div>
                     @endif
+                    @php($afterGroup = (bool) $group['children'])
                     @foreach ($group['children'] ?: [$group] as $item)
                         @include('tenant.layouts.partials.link', ['class' => 'tl-item'])
                     @endforeach

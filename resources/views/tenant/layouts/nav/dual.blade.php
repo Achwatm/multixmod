@@ -40,7 +40,7 @@
                     </div>
                 @endforeach
 
-                <div class="tl-panel-user">
+                <div class="tl-panel-user tl-user-card">
                     <div class="tl-user"><strong>{{ $user->name }}</strong><span>{{ ucfirst($user->role->value) }}</span></div>
                     @include('tenant.layouts.partials.logout')
                 </div>
