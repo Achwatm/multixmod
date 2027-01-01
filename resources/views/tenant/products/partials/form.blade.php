@@ -103,6 +103,8 @@
         </div>
     </div>
 
+    @include('partials.manage.custom-fields-form', ['owner' => $product, 'relation' => 'productAttributes'])
+
     <div class="form-actions" style="margin-top: 8px">
         <button type="submit" class="btn">{{ $submit }}</button>
         <a href="{{ $cancel }}" class="btn btn-secondary">Cancel</a>

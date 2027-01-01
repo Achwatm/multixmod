@@ -3,7 +3,9 @@
 namespace App\Http\Requests\Tenant;
 
 use App\Enums\Currency;
+use App\Enums\CustomFieldSet;
 use App\Enums\ProductType;
+use App\Http\Requests\Concerns\ValidatesCustomFields;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use Closure;
@@ -13,6 +15,8 @@ use Illuminate\Validation\Rule;
 
 class ProductRequest extends FormRequest
 {
+    use ValidatesCustomFields;
+
     public function authorize(): bool
     {
         $product = $this->route('product');
@@ -64,6 +68,7 @@ class ProductRequest extends FormRequest
             'tax_rate' => ['required', 'numeric', 'min:0', 'max:100', 'decimal:0,2'],
             'currency' => ['required', Rule::enum(Currency::class)],
             'stock_quantity' => ['required', 'integer', 'min:0', 'max:2147483647'],
+            ...$this->customFieldRules(),
         ];
     }
 
@@ -77,7 +82,13 @@ class ProductRequest extends FormRequest
             'slug.regex' => 'Use lowercase letters, numbers and single hyphens.',
             'slug.not_in' => 'This slug is reserved, please choose another one.',
             'barcode.regex' => 'Enter an EAN-8, UPC-A, EAN-13 or GTIN-14 code (8, 12, 13 or 14 digits).',
+            ...$this->customFieldMessages(),
         ];
+    }
+
+    protected function customFieldSet(): CustomFieldSet
+    {
+        return CustomFieldSet::Products;
     }
 
     /**

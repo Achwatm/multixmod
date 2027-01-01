@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Tenant;
 
+use App\Enums\CustomFieldSet;
+use App\Http\Requests\Concerns\ValidatesCustomFields;
 use App\Models\Client;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -10,6 +12,8 @@ use Locale;
 
 class ClientRequest extends FormRequest
 {
+    use ValidatesCustomFields;
+
     public function authorize(): bool
     {
         $client = $this->route('client');
@@ -46,6 +50,20 @@ class ClientRequest extends FormRequest
                     $fail('Enter a valid two-letter country code, like PL or DE.');
                 }
             }],
+            ...$this->customFieldRules(),
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return $this->customFieldMessages();
+    }
+
+    protected function customFieldSet(): CustomFieldSet
+    {
+        return CustomFieldSet::Clients;
     }
 }

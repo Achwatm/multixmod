@@ -41,50 +41,7 @@
         </div>
     </div>
 
-    @if ($ticketFields->isNotEmpty())
-        @php($fieldValues = $ticket->relationLoaded('ticketFields') ? $ticket->ticketFields->pluck('pivot.value', 'id') : collect())
-        <div class="section">
-            <h2>Additional fields</h2>
-            <div class="extra-fields">
-                @foreach ($ticketFields as $ticketField)
-                    @php($fieldId = "field-{$ticketField->machine_name}")
-                    @php($fieldName = "fields[{$ticketField->machine_name}]")
-                    @php($fieldValue = old("fields.{$ticketField->machine_name}", $fieldValues[$ticketField->id] ?? null))
-                    <div @class(['field', 'wide' => $ticketField->type === \App\Enums\FieldType::Text])>
-                        @switch($ticketField->type)
-                            @case(\App\Enums\FieldType::Boolean)
-                                <input type="hidden" name="{{ $fieldName }}" value="0">
-                                <label class="checkbox extra-checkbox" for="{{ $fieldId }}">
-                                    <input id="{{ $fieldId }}" type="checkbox" name="{{ $fieldName }}" value="1" @checked((bool) $fieldValue)>
-                                    {{ $ticketField->display_name }}
-                                </label>
-                                @break
-                            @case(\App\Enums\FieldType::Text)
-                                <label for="{{ $fieldId }}">{{ $ticketField->display_name }}</label>
-                                <textarea id="{{ $fieldId }}" name="{{ $fieldName }}" rows="4" maxlength="65000">{{ $fieldValue }}</textarea>
-                                @break
-                            @case(\App\Enums\FieldType::Integer)
-                                <label for="{{ $fieldId }}">{{ $ticketField->display_name }}</label>
-                                <input id="{{ $fieldId }}" type="number" name="{{ $fieldName }}" value="{{ $fieldValue }}" step="1">
-                                @break
-                            @case(\App\Enums\FieldType::Decimal)
-                                <label for="{{ $fieldId }}">{{ $ticketField->display_name }}</label>
-                                <input id="{{ $fieldId }}" type="number" name="{{ $fieldName }}" value="{{ $fieldValue }}" step="any">
-                                @break
-                            @case(\App\Enums\FieldType::Date)
-                                <label for="{{ $fieldId }}">{{ $ticketField->display_name }}</label>
-                                <input id="{{ $fieldId }}" type="date" name="{{ $fieldName }}" value="{{ $fieldValue }}">
-                                @break
-                            @default
-                                <label for="{{ $fieldId }}">{{ $ticketField->display_name }}</label>
-                                <input id="{{ $fieldId }}" type="text" name="{{ $fieldName }}" value="{{ $fieldValue }}" maxlength="255" autocomplete="off">
-                        @endswitch
-                        @error("fields.{$ticketField->machine_name}") <div class="error">{{ $message }}</div> @enderror
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    @endif
+    @include('partials.manage.custom-fields-form', ['owner' => $ticket, 'relation' => 'ticketFields'])
 
     @if ($isAgent)
         <div class="section">

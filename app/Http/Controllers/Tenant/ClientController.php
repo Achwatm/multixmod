@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Tenant;
 
+use App\Enums\CustomFieldSet;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tenant\ClientRequest;
 use App\Http\Requests\Tenant\ToggleClientStatusRequest;
 use App\Models\Client;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -34,12 +36,17 @@ class ClientController extends Controller
     {
         Gate::authorize('create', Client::class);
 
-        return view('tenant.clients.create', ['client' => new Client]);
+        return view('tenant.clients.create', ['client' => new Client, 'customFields' => CustomFieldSet::Clients->fields()]);
     }
 
     public function store(ClientRequest $request): RedirectResponse
     {
-        $client = Client::create($request->validated());
+        $client = DB::connection('tenant')->transaction(function () use ($request) {
+            $client = Client::create($request->modelAttributes());
+            $request->syncCustomFields($client);
+
+            return $client;
+        });
 
         return redirect()->route('tenant.clients.show', $client)->with('status', "{$client->name} was added.");
     }
@@ -48,19 +55,22 @@ class ClientController extends Controller
     {
         Gate::authorize('view', $client);
 
-        return view('tenant.clients.show', ['client' => $client]);
+        return view('tenant.clients.show', ['client' => $client->load('fields'), 'customFields' => CustomFieldSet::Clients->fields()]);
     }
 
     public function edit(Client $client): View
     {
         Gate::authorize('update', $client);
 
-        return view('tenant.clients.edit', ['client' => $client]);
+        return view('tenant.clients.edit', ['client' => $client->load('fields'), 'customFields' => CustomFieldSet::Clients->fields()]);
     }
 
     public function update(ClientRequest $request, Client $client): RedirectResponse
     {
-        $client->update($request->validated());
+        DB::connection('tenant')->transaction(function () use ($request, $client) {
+            $client->update($request->modelAttributes());
+            $request->syncCustomFields($client);
+        });
 
         return redirect()->route('tenant.clients.show', $client)->with('status', "{$client->name} was updated.");
     }

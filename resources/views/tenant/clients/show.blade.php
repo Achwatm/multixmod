@@ -62,6 +62,8 @@
                 </dd>
             </dl>
         </div>
+
+        @include('partials.manage.custom-fields-card', ['owner' => $client, 'relation' => 'fields'])
     </div>
 
     @can('toggleStatus', $client)

@@ -2,22 +2,21 @@
 
 namespace App\Http\Requests\Tenant;
 
+use App\Enums\CustomFieldSet;
 use App\Enums\TenantRole;
 use App\Enums\TicketPriority;
 use App\Enums\TicketSource;
 use App\Enums\TicketStatus;
+use App\Http\Requests\Concerns\ValidatesCustomFields;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
-use App\Models\TicketField;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 
 class TicketRequest extends FormRequest
 {
-    /** @var Collection<int, TicketField>|null */
-    private ?Collection $ticketFields = null;
+    use ValidatesCustomFields;
 
     public function authorize(): bool
     {
@@ -36,8 +35,7 @@ class TicketRequest extends FormRequest
             'description' => ['required', 'string', 'max:65000'],
             'category_id' => ['nullable', 'integer', Rule::exists(TicketCategory::class, 'id')],
             'priority' => ['required', Rule::enum(TicketPriority::class)],
-            'fields' => ['nullable', 'array'],
-            ...$this->ticketFields()->mapWithKeys(fn (TicketField $field) => ["fields.{$field->machine_name}" => ['nullable', ...$field->type->rules()]]),
+            ...$this->customFieldRules(),
         ];
 
         if (! $this->isAgent()) {
@@ -57,19 +55,11 @@ class TicketRequest extends FormRequest
     /**
      * @return array<string, string>
      */
-    public function attributes(): array
-    {
-        return $this->ticketFields()->mapWithKeys(fn (TicketField $field) => ["fields.{$field->machine_name}" => $field->display_name])->all();
-    }
-
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [
             'assigned_to.exists' => 'Tickets can only be assigned to admins and employees.',
-            'fields.*.date_format' => 'The :attribute field must be a valid date.',
+            ...$this->customFieldMessages(),
         ];
     }
 
@@ -80,7 +70,7 @@ class TicketRequest extends FormRequest
      */
     public function ticketAttributes(): array
     {
-        $attributes = $this->safe()->except('fields');
+        $attributes = $this->modelAttributes();
 
         if ($this->isAgent()) {
             return $attributes;
@@ -89,30 +79,13 @@ class TicketRequest extends FormRequest
         return [...$attributes, 'requester_id' => $this->user()->id, 'source' => TicketSource::Web, 'status' => TicketStatus::Open];
     }
 
-    /**
-     * The filled ticket fields as pivot rows for sync(), keyed by field id.
-     *
-     * @return array<int, array{value: string}>
-     */
-    public function ticketFieldValues(): array
-    {
-        return $this->ticketFields()
-            ->mapWithKeys(fn (TicketField $field) => [$field->id => $this->validated("fields.{$field->machine_name}")])
-            ->reject(fn ($value) => $value === null || $value === '')
-            ->map(fn ($value) => ['value' => (string) $value])
-            ->all();
-    }
-
-    /**
-     * @return Collection<int, TicketField>
-     */
-    public function ticketFields(): Collection
-    {
-        return $this->ticketFields ??= TicketField::query()->orderBy('display_name')->get();
-    }
-
     public function isAgent(): bool
     {
         return $this->user()->hasRole(TenantRole::Admin, TenantRole::Employee);
+    }
+
+    protected function customFieldSet(): CustomFieldSet
+    {
+        return CustomFieldSet::Tickets;
     }
 }

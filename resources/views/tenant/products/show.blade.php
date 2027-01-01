@@ -68,6 +68,8 @@
                 <p class="muted" style="margin: 0">No description yet.</p>
             @endif
         </div>
+
+        @include('partials.manage.custom-fields-card', ['owner' => $product, 'relation' => 'productAttributes'])
     </div>
 
     @can('delete', $product)

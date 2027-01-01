@@ -77,18 +77,7 @@
             </ul>
         </div>
 
-        @if ($ticketFields->isNotEmpty())
-            @php($fieldValues = $ticket->ticketFields->pluck('pivot.value', 'id'))
-            <div class="card wide">
-                <h2>Additional fields</h2>
-                <dl class="facts">
-                    @foreach ($ticketFields as $ticketField)
-                        <dt>{{ $ticketField->display_name }}</dt>
-                        <dd @class(['extra-text' => $ticketField->type === \App\Enums\FieldType::Text])>{{ $ticketField->type->display($fieldValues[$ticketField->id] ?? null) }}</dd>
-                    @endforeach
-                </dl>
-            </div>
-        @endif
+        @include('partials.manage.custom-fields-card', ['owner' => $ticket, 'relation' => 'ticketFields'])
     </div>
 
     @can('delete', $ticket)

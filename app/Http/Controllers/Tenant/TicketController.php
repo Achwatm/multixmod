@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Tenant;
 
+use App\Enums\CustomFieldSet;
 use App\Enums\TenantRole;
 use App\Enums\TicketPriority;
 use App\Enums\TicketSource;
@@ -11,7 +12,6 @@ use App\Http\Requests\Tenant\DeleteTicketRequest;
 use App\Http\Requests\Tenant\TicketRequest;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
-use App\Models\TicketField;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,7 +60,7 @@ class TicketController extends Controller
     {
         $ticket = DB::connection('tenant')->transaction(function () use ($request) {
             $ticket = Ticket::create($request->ticketAttributes());
-            $ticket->ticketFields()->sync($request->ticketFieldValues());
+            $request->syncCustomFields($ticket);
 
             return $ticket;
         });
@@ -74,7 +74,7 @@ class TicketController extends Controller
 
         return view('tenant.tickets.show', [
             'ticket' => $ticket->load(['requester', 'assignee', 'category', 'ticketFields']),
-            'ticketFields' => TicketField::query()->orderBy('display_name')->get(),
+            'customFields' => CustomFieldSet::Tickets->fields(),
         ]);
     }
 
@@ -96,7 +96,7 @@ class TicketController extends Controller
 
         DB::connection('tenant')->transaction(function () use ($request, $ticket) {
             $ticket->save();
-            $ticket->ticketFields()->sync($request->ticketFieldValues());
+            $request->syncCustomFields($ticket);
         });
 
         return redirect()->route('tenant.tickets.show', $ticket)->with('status', "{$ticket->ticket_number} was updated.");
@@ -116,7 +116,7 @@ class TicketController extends Controller
     {
         return [
             'categories' => TicketCategory::query()->orderBy('name')->get(),
-            'ticketFields' => TicketField::query()->orderBy('display_name')->get(),
+            'customFields' => CustomFieldSet::Tickets->fields(),
             'users' => User::query()->where('is_active', true)->orderBy('name')->get(),
             'agents' => User::query()->where('is_active', true)->whereIn('role', [TenantRole::Admin, TenantRole::Employee])->orderBy('name')->get(),
         ];

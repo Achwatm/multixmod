@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductAttribute;
 use App\Models\Ticket;
 use App\Models\TicketField;
+use Illuminate\Support\Collection;
 
 /**
  * The kinds of extra data staff can define per tenant. The value is the URL segment of its tab.
@@ -51,6 +52,28 @@ enum CustomFieldSet: string
             self::Products => 'products',
             self::Tickets => 'tickets',
         };
+    }
+
+    /**
+     * The owner's relation to its field definitions, with the values on the pivot.
+     */
+    public function ownerRelation(): string
+    {
+        return match ($this) {
+            self::Clients => 'fields',
+            self::Products => 'productAttributes',
+            self::Tickets => 'ticketFields',
+        };
+    }
+
+    /**
+     * The field definitions of the current tenant, in the order forms show them.
+     *
+     * @return Collection<int, ClientField|ProductAttribute|TicketField>
+     */
+    public function fields(): Collection
+    {
+        return $this->model()::query()->orderBy('display_name')->get();
     }
 
     public function title(): string
