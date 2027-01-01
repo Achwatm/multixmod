@@ -14,6 +14,7 @@ use App\Http\Controllers\Tenant\ProductController;
 use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Layout;
+use App\Models\Module;
 use App\Models\Tenant;
 use App\Models\Theme;
 use Illuminate\Support\Facades\Route;
@@ -34,7 +35,10 @@ $fortifyRoutes = function (string $guard) {
 Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) {
     Route::get('/', function () {
         return view('staff.welcome', [
-            'tenants' => Tenant::query()->orderBy('id')->limit(2)->get(),
+            'tenants' => Tenant::query()->with(['theme', 'modules'])->orderBy('id')->limit(4)->get(),
+            'modules' => Module::query()->orderBy('name')->get(),
+            'themes' => Theme::query()->orderBy('name')->limit(6)->get(),
+            'layouts' => Layout::query()->where('is_active', true)->orderBy('id')->get(),
             'themeCount' => Theme::count(),
             'layoutCount' => Layout::count(),
         ]);

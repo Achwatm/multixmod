@@ -362,3 +362,5 @@ th { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: u
 .content .card { padding: 28px 32px; }
 .content .card form { max-width: 520px; }
 @media (max-width: 640px) { .user .name { display: none; } .content .card { padding: 24px 20px; } }
+
+.platform-logo { display: block; flex-shrink: 0; border-radius: 28%; box-shadow: 0 6px 16px -8px rgba(79, 70, 229, .7); }

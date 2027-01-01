@@ -4,7 +4,6 @@
 
 @section('content')
     <h1>Forgot password</h1>
-
     <p class="muted">Enter your email address and we will send you a link to choose a new password.</p>
 
     @if (session('status'))
@@ -14,15 +13,9 @@
     <form method="POST" action="{{ route('tenant.password.email') }}">
         @csrf
 
-        <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
-            @error('email') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        <x-auth.field name="email" type="email" label="Email" icon="mail" :value="old('email')" required autofocus autocomplete="username" />
 
-        <div class="actions">
-            <a href="{{ route('tenant.login') }}">Back to log in</a>
-            <button type="submit" class="btn">Send reset link</button>
-        </div>
+        <button type="submit" class="btn btn-block">Send reset link</button>
+        <a href="{{ route('tenant.login') }}" class="auth-back"><x-icon name="back" class="btn-icon" /> Back to log in</a>
     </form>
 @endsection

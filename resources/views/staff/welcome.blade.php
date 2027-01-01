@@ -5,22 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.theme-script')
     <title>{{ config('app.name') }}</title>
+    @include('partials.favicon')
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 
-    @vite('resources/css/landing.css')
+    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css'])
 </head>
-<body>
+<body class="showcase">
     @php($staffUrl = auth('staff')->check() ? route('admin.dashboard') : route('login'))
     @php($staffLabel = auth('staff')->check() ? 'Open dashboard' : 'Staff log in')
+    @php($adminUrl = parse_url(route('admin.dashboard')))
+    @php($moduleIcons = ['Clients' => 'briefcase', 'Products' => 'package', 'Orders' => 'cart', 'Invoices' => 'receipt', 'Messages' => 'message', 'Tasks' => 'checklist', 'Processes' => 'workflow', 'Lists' => 'list'])
+    @php($features = [
+        ['Separate database per tenant', true],
+        ['Staff log in, password reset and profile', true],
+        ['Staff roles with tenant access', true],
+        ['Staff management with activation', true],
+        ['Staff assignment to tenants', true],
+        ['Tenant management with live preview', true],
+        ['Theme library with colour picker', true],
+        ['Responsive navigation layouts', true],
+        ['Light and dark mode per user', true],
+        ['Tenant user log in', true],
+        ['Tenant user management', true],
+        ['Modules switched on per tenant', true],
+        ['Client management', true],
+        ['Product catalogue with categories', true],
+        ['Custom client fields and product attributes', true],
+        ['Creating new tenants', false],
+        ['Two-factor authentication', false],
+        ['Tenant switching for staff', false],
+    ])
 
     <nav class="nav">
         <div class="wrap">
             <a href="/" class="logo">
-                <span class="logo-mark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-                </span>
+                @include('partials.platform-logo')
                 {{ config('app.name') }}
             </a>
 
@@ -28,13 +49,15 @@
                 <a href="#tenants">Example tenants</a>
                 <a href="#how-it-works">How it works</a>
                 <a href="#branding">Branding</a>
+                <a href="#modules">Modules</a>
                 <a href="#features">Features</a>
                 <a href="{{ $staffUrl }}" class="btn btn-ghost">{{ $staffLabel }}</a>
             </div>
         </div>
     </nav>
 
-    <header class="hero">
+    @php($glow = $tenants->take(2)->map(fn ($tenant) => [\App\Models\Theme::palette($tenant->theme, 'light')['accent'], \App\Models\Theme::palette($tenant->theme, 'dark')['accent']]))
+    <header class="hero" style="@foreach ($glow as $i => [$light, $dark])--t{{ $i + 1 }}: {{ $light }}; --t{{ $i + 1 }}d: {{ $dark }}; @endforeach">
         <div class="wrap">
             <span class="pill"><span class="pill-dot"></span> Multi-tenant platform</span>
 
@@ -48,9 +71,19 @@
             <div class="hero-actions">
                 <a href="{{ $staffUrl }}" class="btn btn-primary btn-lg">
                     {{ $staffLabel }}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <x-icon name="arrow-right" class="btn-icon" />
                 </a>
                 <a href="#tenants" class="btn btn-ghost btn-lg">See example tenants</a>
+            </div>
+
+            <div class="portals">
+                @if ($tenants->get(0))
+                    @include('partials.portal-preview', ['theme' => $tenants[0]->theme, 'name' => $tenants[0]->name, 'url' => $tenants[0]->domain, 'class' => 'portal-left'])
+                @endif
+                @include('partials.portal-preview', ['theme' => null, 'name' => config('app.name').' Staff', 'url' => $adminUrl['host'].($adminUrl['path'] ?? ''), 'class' => 'portal-center'])
+                @if ($tenants->get(1))
+                    @include('partials.portal-preview', ['theme' => $tenants[1]->theme, 'name' => $tenants[1]->name, 'url' => $tenants[1]->domain, 'class' => 'portal-right'])
+                @endif
             </div>
         </div>
     </header>
@@ -67,17 +100,36 @@
                 @if ($tenants->isEmpty())
                     <p class="empty">No tenants have been created yet.</p>
                 @else
-                    <div class="tenant-links">
+                    <div class="tenant-grid">
                         @foreach ($tenants as $tenant)
-                            <a href="{{ $tenant->url() }}" class="card tenant-link">
-                                <span class="tenant-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
-                                <span class="tenant-info">
-                                    <h3>{{ $tenant->name }}</h3>
-                                    <span class="tenant-domain">{{ $tenant->domain }}</span>
+                            @php($light = \App\Models\Theme::palette($tenant->theme, 'light'))
+                            @php($dark = \App\Models\Theme::palette($tenant->theme, 'dark'))
+                            <a href="{{ $tenant->url() }}" class="card tenant-card" style="--m-a: {{ $light['accent'] }}; --m-b: {{ $light['accent_2'] }}; --m-da: {{ $dark['accent'] }}; --m-db: {{ $dark['accent_2'] }};">
+                                <span class="tenant-band">
+                                    <span class="tenant-mark tenant-mark-themed">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
                                 </span>
-                                <span class="tenant-open">
+                                <span class="tenant-body">
+                                    <h3>{{ $tenant->name }}</h3>
+                                    <span class="tenant-domain"><x-icon name="globe" class="inline-icon" /> {{ $tenant->domain }}</span>
+                                    <span class="tenant-theme">
+                                        <span class="swatches">
+                                            @foreach (['bg', 'surface', 'text', 'accent', 'accent_2'] as $color)
+                                                <i style="--s: {{ $light[$color] }}; --sd: {{ $dark[$color] }}"></i>
+                                            @endforeach
+                                        </span>
+                                        {{ $tenant->theme?->name ?? 'Default theme' }}
+                                    </span>
+                                    <span class="chips">
+                                        @forelse ($tenant->modules as $module)
+                                            <span class="chip"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="inline-icon" /> {{ $module->name }}</span>
+                                        @empty
+                                            <span class="chip chip-muted">No modules yet</span>
+                                        @endforelse
+                                    </span>
+                                </span>
+                                <span class="tenant-foot">
                                     Open portal
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    <x-icon name="arrow-right" class="btn-icon" />
                                 </span>
                             </a>
                         @endforeach
@@ -94,38 +146,24 @@
                     <p>Tenants never share data. A central landlord keeps track of who exists, who may access what and how each portal looks.</p>
                 </div>
 
-                <div class="cards cards-4">
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+                <div class="cards cards-4 roles">
+                    @foreach ([
+                        ['building', 'Tenants', 'Every organisation is a tenant with its own domain and its own database.', ['Own domain', 'Own database', 'Users never mix']],
+                        ['users', 'Staff', 'Platform staff log in centrally and support the tenants they look after.', ['Admin, manager or support', 'Access per tenant', 'One login for all']],
+                        ['database', 'Landlord', 'A central database that routes every request to the right tenant.', ['Tenants and staff', 'Themes and layouts', 'Modules per tenant']],
+                        ['shield', 'Tenant users', 'Each tenant has its own people, with roles that decide what they can do.', ['Admins manage everyone', 'Employees manage clients', 'Clients see their portal']],
+                    ] as [$icon, $title, $text, $facts])
+                        <div class="card role">
+                            <div class="icon"><x-icon :name="$icon" class="icon-svg" /></div>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $text }}</p>
+                            <ul class="facts">
+                                @foreach ($facts as $fact)
+                                    <li><x-icon name="check" class="inline-icon" /> {{ $fact }}</li>
+                                @endforeach
+                            </ul>
                         </div>
-                        <h3>Tenants</h3>
-                        <p>Every organisation is a tenant with its own domain and its own database. Users and data stay completely separate.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
-                        <h3>Staff</h3>
-                        <p>Platform staff log in centrally as admin, manager or support. Admins can access every tenant; managers and support only the tenants they are assigned to.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-                        </div>
-                        <h3>Landlord</h3>
-                        <p>A central database stores tenants, staff, themes and layouts, and routes every request to the right tenant database.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                        </div>
-                        <h3>Tenant users</h3>
-                        <p>Each tenant has its own admins, employees and clients. Admins manage every account; employees manage client accounts.</p>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -140,22 +178,23 @@
 
                 <div class="diagram">
                     <div class="node node-main">
-                        <span class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-                        </span>
-                        <span>Landlord database<small>Tenants · Staff · Themes · Layouts</small></span>
+                        <span class="icon"><x-icon name="database" class="icon-svg" /></span>
+                        <span>Landlord database<small>Tenants, staff, themes, layouts and modules</small></span>
                     </div>
 
                     @if ($tenants->isNotEmpty())
                         <div class="connector"></div>
 
-                        <div class="tenants">
+                        <div class="tenants branches">
                             @foreach ($tenants as $tenant)
-                                <a href="{{ $tenant->url() }}" class="node node-link">
-                                    <span class="icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                @php($light = \App\Models\Theme::palette($tenant->theme, 'light'))
+                                @php($dark = \App\Models\Theme::palette($tenant->theme, 'dark'))
+                                <a href="{{ $tenant->url() }}" class="node node-link node-tenant" style="--m-a: {{ $light['accent'] }}; --m-da: {{ $dark['accent'] }};">
+                                    <span class="icon"><x-icon name="database" class="icon-svg" /></span>
+                                    <span>
+                                        {{ $tenant->name }}
+                                        <small class="route"><span>{{ $tenant->domain }}</span> <x-icon name="arrow-right" class="inline-icon" /> <code>{{ $tenant->database }}</code></small>
                                     </span>
-                                    <span>{{ $tenant->name }}<small>{{ $tenant->domain }} · {{ $tenant->database }}</small></span>
                                 </a>
                             @endforeach
                         </div>
@@ -172,30 +211,71 @@
                     <p>Staff choose a theme and a navigation layout for each tenant, with a live preview before saving.</p>
                 </div>
 
-                <div class="cards">
+                <div class="cards brand-cards">
                     <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2Z"/></svg>
+                        <div class="theme-stack" aria-hidden="true">
+                            @foreach ($themes as $theme)
+                                @php($light = \App\Models\Theme::palette($theme, 'light'))
+                                @php($dark = \App\Models\Theme::palette($theme, 'dark'))
+                                <span class="theme-row">
+                                    <span class="swatches">
+                                        @foreach (['surface', 'accent', 'accent_2'] as $color)
+                                            <i style="--s: {{ $light[$color] }}; --sd: {{ $dark[$color] }}"></i>
+                                        @endforeach
+                                    </span>
+                                    <span class="theme-name">{{ $theme->name }}</span>
+                                </span>
+                            @endforeach
                         </div>
                         <h3>{{ $themeCount }} {{ Str::plural('theme', $themeCount) }}</h3>
                         <p>Ready-made and custom colour palettes for light and dark mode, edited with a colour picker and a live preview.</p>
                     </div>
 
                     <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M9 9h12"/></svg>
+                        <div class="layout-grid" aria-hidden="true">
+                            @foreach ($layouts as $layout)
+                                <span class="layout-glyph glyph-{{ $layout->group->value }}" title="{{ $layout->name }}"><i></i><b></b></span>
+                            @endforeach
                         </div>
                         <h3>{{ $layoutCount }} {{ Str::plural('layout', $layoutCount) }}</h3>
                         <p>Sidebars, rails and top bars. Every layout is responsive and works on phones.</p>
                     </div>
 
                     <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <div class="mode-split" aria-hidden="true">
+                            <span class="mode-light"><x-icon name="sun" class="icon-svg" /><i></i><i></i></span>
+                            <span class="mode-dark"><x-icon name="moon" class="icon-svg" /><i></i><i></i></span>
                         </div>
                         <h3>Light and dark</h3>
                         <p>Every user picks light or dark mode, and the choice is remembered across devices.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modules">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Modules</div>
+                    <h2>Switch on what a tenant needs</h2>
+                    <p>Staff turn modules on or off for each tenant. A module appears in that tenant's menu as soon as it is switched on.</p>
+                </div>
+
+                <div class="module-grid">
+                    @foreach ($modules as $module)
+                        <div @class(['module-card', 'is-planned' => ! $module->modelExists()])>
+                            <span class="icon"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="icon-svg" /></span>
+                            <span class="module-text">
+                                <strong>{{ $module->name }}</strong>
+                                <small>{{ $module->description }}</small>
+                            </span>
+                            @if ($module->modelExists())
+                                <span class="status status-available">Available</span>
+                            @else
+                                <span class="status status-planned">Planned</span>
+                            @endif
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -208,32 +288,27 @@
                     <p>The core of the platform is in place. More is on the way.</p>
                 </div>
 
-                <div class="features">
-                    @foreach ([
-                        ['Separate database per tenant', true],
-                        ['Staff log in, password reset and profile', true],
-                        ['Staff roles with tenant access', true],
-                        ['Staff management with activation', true],
-                        ['Staff assignment to tenants', true],
-                        ['Tenant management with live preview', true],
-                        ['Theme library with colour picker', true],
-                        ['Responsive navigation layouts', true],
-                        ['Light and dark mode per user', true],
-                        ['Tenant user log in', true],
-                        ['Tenant user management', true],
-                        ['Creating new tenants', false],
-                        ['Two-factor authentication', false],
-                        ['Tenant switching for staff', false],
-                    ] as [$feature, $available])
-                        <div class="feature">
-                            <span>{{ $feature }}</span>
-                            @if ($available)
-                                <span class="status status-available">Available</span>
-                            @else
-                                <span class="status status-planned">Planned</span>
-                            @endif
-                        </div>
-                    @endforeach
+                <div class="feature-groups">
+                    <div class="feature-group">
+                        <h3><span class="status status-available">Available</span> {{ collect($features)->where(1, true)->count() }} features</h3>
+                        <ul class="feature-list">
+                            @foreach ($features as [$feature, $available])
+                                @if ($available)
+                                    <li><span class="feature-icon"><x-icon name="check" class="inline-icon" /></span> {{ $feature }}</li>
+                                @endif
+                            @endforeach
+                        </ul>
+                    </div>
+                    <div class="feature-group feature-group-planned">
+                        <h3><span class="status status-planned">Planned</span> Coming next</h3>
+                        <ul class="feature-list">
+                            @foreach ($features as [$feature, $available])
+                                @unless ($available)
+                                    <li><span class="feature-icon"><x-icon name="clock" class="inline-icon" /></span> {{ $feature }}</li>
+                                @endunless
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -246,10 +321,11 @@
                 </div>
 
                 <div class="stack">
-                    <span>Laravel {{ app()->version() }}</span>
-                    <span>PHP {{ PHP_MAJOR_VERSION }}.{{ PHP_MINOR_VERSION }}</span>
+                    <span>Laravel <b>{{ app()->version() }}</b></span>
+                    <span>PHP <b>{{ PHP_MAJOR_VERSION }}.{{ PHP_MINOR_VERSION }}</b></span>
                     <span>Spatie Multitenancy</span>
                     <span>Laravel Fortify</span>
+                    <span>Vite</span>
                     <span>TiDB Cloud</span>
                     <span>Docker</span>
                     <span>Render</span>
@@ -261,8 +337,13 @@
             <div class="wrap">
                 <div class="cta">
                     <h2>Part of the staff team?</h2>
-                    <p>Log in to manage tenants, staff, themes and layouts.</p>
-                    <a href="{{ $staffUrl }}" class="btn btn-lg">{{ $staffLabel }}</a>
+                    <p>Log in to manage tenants, staff, themes, layouts and modules.</p>
+                    <div class="cta-actions">
+                        <a href="{{ $staffUrl }}" class="btn btn-lg">{{ $staffLabel }}</a>
+                        @if ($tenants->isNotEmpty())
+                            <a href="{{ $tenants->first()->url() }}" class="btn btn-lg btn-on-color">Open {{ $tenants->first()->name }}</a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </section>
@@ -270,8 +351,17 @@
 
     <footer>
         <div class="wrap">
-            <span>&copy; {{ date('Y') }} {{ config('app.name') }}</span>
-            <span>Laravel {{ app()->version() }}</span>
+            <a href="/" class="logo">
+                @include('partials.platform-logo')
+                {{ config('app.name') }}
+            </a>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="#tenants">Example tenants</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#modules">Modules</a>
+                <a href="{{ $staffUrl }}">{{ $staffLabel }}</a>
+            </nav>
+            <span>&copy; {{ date('Y') }} {{ config('app.name') }}, Laravel {{ app()->version() }}</span>
         </div>
     </footer>
 </body>

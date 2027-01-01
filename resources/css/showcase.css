@@ -1,0 +1,213 @@
+/* Shared extras for the landlord and tenant landing pages, loaded after landing.css. */
+.showcase {
+    --radius-lg: 20px;
+    --ring: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.showcase .card:hover { transform: none; border-color: var(--border); }
+.showcase a.card:hover, .showcase a.node:hover { transform: translateY(-3px); border-color: var(--ring); }
+.showcase a:focus-visible, .showcase .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.logo-icon { width: 18px; height: 18px; }
+.btn-icon { width: 16px; height: 16px; transition: transform .2s; }
+.btn:hover .btn-icon, a.card:hover .btn-icon { transform: translateX(3px); }
+.icon-svg { width: 22px; height: 22px; }
+.inline-icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Colours that follow the tenant's own theme: --s / --sd and --m-* are set inline per element. */
+.swatches { display: inline-flex; }
+.swatches i { width: 14px; height: 14px; margin-left: -4px; background: var(--s); border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+.swatches i:first-child { margin-left: 0; }
+.tenant-mark-themed { background: linear-gradient(135deg, var(--m-a), var(--m-b)); box-shadow: 0 10px 24px -10px var(--m-a); }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .swatches i { background: var(--sd); }
+    :root:not([data-theme="light"]) .tenant-mark-themed { background: linear-gradient(135deg, var(--m-da), var(--m-db)); box-shadow: 0 10px 24px -10px var(--m-da); }
+}
+:root[data-theme="dark"] .swatches i { background: var(--sd); }
+:root[data-theme="dark"] .tenant-mark-themed { background: linear-gradient(135deg, var(--m-da), var(--m-db)); box-shadow: 0 10px 24px -10px var(--m-da); }
+
+/* Hero: three portals drawn in their own theme colours */
+.showcase .hero { padding-bottom: 0; }
+/* Instead of the grid: a soft glow in the tenants' own colours, fading out towards the content. */
+.showcase .hero { --g1: var(--t1, var(--accent)); --g2: var(--t2, var(--accent-2)); }
+.showcase .hero::before {
+    inset: -80px -10% 0;
+    background:
+        radial-gradient(38% 46% at 18% 62%, color-mix(in srgb, var(--g1) 26%, transparent), transparent 72%),
+        radial-gradient(38% 46% at 82% 62%, color-mix(in srgb, var(--g2) 26%, transparent), transparent 72%),
+        radial-gradient(46% 38% at 50% 8%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 75%),
+        radial-gradient(30% 30% at 50% 100%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 80%);
+    background-size: auto;
+    filter: blur(24px);
+    mask-image: linear-gradient(#000 70%, transparent);
+}
+.showcase .hero::after { display: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .showcase .hero { --g1: var(--t1d, var(--accent)); --g2: var(--t2d, var(--accent-2)); }
+}
+:root[data-theme="dark"] .showcase .hero { --g1: var(--t1d, var(--accent)); --g2: var(--t2d, var(--accent-2)); }
+
+/* Example tenants */
+.tenant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+.tenant-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; }
+.tenant-band {
+    position: relative;
+    height: 84px;
+    background:
+        radial-gradient(circle at 85% -20%, color-mix(in srgb, var(--m-b) 55%, transparent), transparent 60%),
+        linear-gradient(135deg, color-mix(in srgb, var(--m-a) 28%, var(--surface)), color-mix(in srgb, var(--m-b) 14%, var(--surface)));
+    border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tenant-band { background: radial-gradient(circle at 85% -20%, color-mix(in srgb, var(--m-db) 45%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--m-da) 26%, var(--surface)), color-mix(in srgb, var(--m-db) 10%, var(--surface))); }
+}
+:root[data-theme="dark"] .tenant-band { background: radial-gradient(circle at 85% -20%, color-mix(in srgb, var(--m-db) 45%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--m-da) 26%, var(--surface)), color-mix(in srgb, var(--m-db) 10%, var(--surface))); }
+.tenant-band .tenant-mark { position: absolute; left: 24px; bottom: -26px; width: 56px; height: 56px; font-size: 22px; border: 4px solid var(--surface); border-radius: 16px; }
+.tenant-body { display: grid; gap: 8px; padding: 38px 24px 20px; }
+.tenant-body h3 { margin: 0; font-size: 19px; }
+.tenant-domain, .tenant-theme { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--muted); }
+.tenant-domain { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; }
+.chip-muted { font-weight: 500; color: var(--muted); }
+.tenant-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 14px 24px; font-size: 14px; font-weight: 600; color: var(--accent); border-top: 1px solid var(--border); }
+
+/* How it works */
+.roles .role { display: flex; flex-direction: column; }
+.roles .role:nth-child(2) .icon { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
+.roles .role:nth-child(3) .icon { color: var(--success); background: var(--success-soft); }
+.roles .role:nth-child(4) .icon { color: var(--warning); background: var(--warning-soft); }
+.facts { display: grid; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; list-style: none; font-size: 14px; border-top: 1px dashed var(--border); }
+.facts li { display: flex; align-items: center; gap: 8px; }
+.facts .inline-icon { color: var(--success); }
+
+/* Architecture */
+.showcase .diagram {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 48px 32px;
+    background:
+        radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 60%),
+        var(--surface);
+    border-radius: var(--radius-lg);
+}
+.showcase .node { max-width: 100%; }
+.showcase .node > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.showcase .node-main { padding: 18px 22px; box-shadow: 0 0 0 6px var(--accent-soft); }
+.showcase .connector { height: 36px; }
+.branches { position: relative; padding-top: 24px; }
+.branches::before { content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.node-tenant { position: relative; border-top: 3px solid var(--m-a); }
+.node-tenant::before { content: ""; position: absolute; top: -27px; left: 50%; width: 2px; height: 24px; background: linear-gradient(var(--accent), var(--m-a)); }
+.node-tenant .icon { color: var(--m-a); background: color-mix(in srgb, var(--m-a) 14%, transparent); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .node-tenant { border-top-color: var(--m-da); }
+    :root:not([data-theme="light"]) .node-tenant .icon { color: var(--m-da); background: color-mix(in srgb, var(--m-da) 16%, transparent); }
+}
+:root[data-theme="dark"] .node-tenant { border-top-color: var(--m-da); }
+:root[data-theme="dark"] .node-tenant .icon { color: var(--m-da); background: color-mix(in srgb, var(--m-da) 16%, transparent); }
+.route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.route code { padding: 1px 6px; font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; }
+
+/* Branding */
+.brand-cards .card { display: flex; flex-direction: column; }
+.brand-cards .card > :first-child { display: grid; height: 136px; margin-bottom: 22px; }
+.theme-stack { grid-template-columns: 1fr 1fr; align-content: center; gap: 8px; }
+.theme-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 10px; font-size: 13px; font-weight: 500; background: var(--surface-2); border-radius: 10px; }
+.layout-grid { grid-template-columns: repeat(5, 1fr); align-content: center; gap: 8px; }
+.layout-glyph { position: relative; height: 52px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
+.layout-glyph i { position: absolute; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.layout-glyph b { position: absolute; inset: auto 8px 8px auto; width: 45%; height: 12px; background: var(--border); border-radius: 3px; }
+.glyph-sidebar i { inset: 0 auto 0 0; width: 28%; }
+.glyph-topbar i { inset: 0 0 auto 0; height: 26%; }
+.mode-split { grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; }
+.mode-split > span { display: grid; align-content: center; gap: 8px; padding: 16px; }
+.mode-split i { height: 8px; border-radius: 4px; }
+.mode-split i:last-child { width: 70%; }
+.mode-light { color: #b45309; background: #f8fafc; }
+.mode-light i { background: #e2e8f0; }
+.mode-dark { color: #c7d2fe; background: #0f172a; }
+.mode-dark i { background: #1e293b; }
+
+/* Modules */
+.module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.module-card { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--surface); border: 1px solid var(--ring); border-radius: 16px; box-shadow: var(--shadow); }
+.module-card .icon { margin: 0; }
+.module-text { display: grid; gap: 6px; }
+.module-text strong { font-size: 16px; }
+.module-text small { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.module-card .status { align-self: flex-start; margin-top: auto; }
+.module-card.is-planned { background: transparent; border-style: dashed; border-color: var(--border); box-shadow: none; }
+.module-card.is-planned .icon { color: var(--muted); background: var(--surface-2); }
+
+.module-grid-fit { grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; }
+.layout-preview { place-items: center; }
+.layout-glyph-large { width: 100%; height: 100%; border-radius: 12px; }
+.layout-glyph-large b { inset: auto 16px 16px auto; width: 50%; height: 18px; }
+
+/* Features */
+.feature-groups { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.feature-group { padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.feature-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 16px; }
+.feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px 20px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.feature-list li { display: flex; align-items: flex-start; gap: 10px; }
+.feature-icon { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px; color: var(--success); background: var(--success-soft); border-radius: 50%; }
+.feature-group-planned { background: transparent; border-style: dashed; box-shadow: none; }
+.feature-group-planned .feature-list { grid-template-columns: minmax(0, 1fr); }
+.feature-group-planned .feature-icon { color: var(--warning); background: var(--warning-soft); }
+
+/* Stack */
+.showcase .stack span b { font-weight: 700; color: var(--text); }
+
+/* Call to action */
+.showcase .cta { position: relative; overflow: hidden; }
+.showcase .cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(40% 90% at 12% 0%, rgba(255, 255, 255, .22), transparent 70%),
+        radial-gradient(35% 80% at 90% 100%, rgba(255, 255, 255, .14), transparent 70%);
+    pointer-events: none;
+}
+.showcase .cta > * { position: relative; }
+.cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cta .btn.btn-on-color { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); }
+.cta .btn.btn-on-color:hover { background: rgba(255, 255, 255, .22); }
+
+/* A call to action in the page's own accent colours (the tenant's theme on tenant domains). */
+.cta-themed { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #000), color-mix(in srgb, var(--accent-2) 82%, #000)); }
+.cta-themed .btn { color: color-mix(in srgb, var(--accent) 60%, #000); }
+
+/* Footer */
+.showcase footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.showcase footer .logo { color: var(--text); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-links a:hover { color: var(--text); }
+
+@media (max-width: 1000px) {
+    .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .portals { height: 280px; margin-top: 48px; }
+    .portal-center { height: 270px; }
+    .portal-left, .portal-right { display: none; }
+    .portal-body { grid-template-columns: 76px minmax(0, 1fr); }
+    .branches::before, .node-tenant::before { display: none; }
+    .branches { padding-top: 0; }
+}
+
+@media (max-width: 560px) {
+    .module-grid { grid-template-columns: minmax(0, 1fr); }
+    .showcase .diagram { padding: 28px 18px; }
+    .feature-group { padding: 22px; }
+    .layout-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .layout-glyph { height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase *, .showcase *::before, .showcase *::after { transition: none !important; }
+}
+.powered { display: inline-flex; align-items: center; gap: 6px; }
+.powered .platform-logo { display: inline-block; box-shadow: none; }

@@ -4,21 +4,14 @@
 
 @section('content')
     <h1>Confirm password</h1>
-
     <p class="muted">This is a secure area. Please confirm your password before continuing.</p>
 
     <form method="POST" action="{{ route('password.confirm.store') }}">
         @csrf
 
-        <div class="field">
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required autofocus autocomplete="current-password">
-            @error('password') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        <x-auth.field name="password" type="password" label="Password" icon="lock" required autofocus autocomplete="current-password" />
 
-        <div class="actions">
-            <a href="{{ route('admin.dashboard') }}">Cancel</a>
-            <button type="submit" class="btn">Confirm</button>
-        </div>
+        <button type="submit" class="btn btn-block">Confirm</button>
+        <a href="{{ route('admin.dashboard') }}" class="auth-back"><x-icon name="back" class="btn-icon" /> Cancel</a>
     </form>
 @endsection

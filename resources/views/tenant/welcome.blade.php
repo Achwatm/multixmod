@@ -5,16 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.theme-script')
     <title>{{ $tenant->name }}</title>
+    @include('partials.favicon')
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 
-    @vite('resources/css/landing.css')
+    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css'])
     @include('partials.tenant-theme')
 </head>
-<body>
+<body class="showcase">
+    @php($tenant->loadMissing(['theme', 'layout', 'modules']))
     @php($accountUrl = auth('web')->check() ? route('tenant.dashboard') : route('tenant.login'))
     @php($accountLabel = auth('web')->check() ? 'Open dashboard' : 'Sign in')
+    @php($moduleIcons = ['Clients' => 'briefcase', 'Products' => 'package', 'Orders' => 'cart', 'Invoices' => 'receipt', 'Messages' => 'message', 'Tasks' => 'checklist', 'Processes' => 'workflow', 'Lists' => 'list'])
+    @php($light = \App\Models\Theme::palette($tenant->theme, 'light'))
+    @php($dark = \App\Models\Theme::palette($tenant->theme, 'dark'))
 
     <nav class="nav">
         <div class="wrap">
@@ -24,6 +29,11 @@
             </a>
 
             <div class="nav-links">
+                <a href="#who">Who it's for</a>
+                @if ($tenant->modules->isNotEmpty())
+                    <a href="#portal">In the portal</a>
+                @endif
+                <a href="#look">Look and feel</a>
                 <a href="{{ $accountUrl }}" class="btn btn-ghost">{{ $accountLabel }}</a>
             </div>
         </div>
@@ -43,46 +53,129 @@
             <div class="hero-actions">
                 <a href="{{ $accountUrl }}" class="btn btn-primary btn-lg">
                     {{ $accountLabel }}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <x-icon name="arrow-right" class="btn-icon" />
                 </a>
+                <a href="#who" class="btn btn-ghost btn-lg">Who it's for</a>
+            </div>
+
+            <div class="portals">
+                @include('partials.portal-preview', ['theme' => $tenant->theme, 'name' => $tenant->name, 'url' => $tenant->domain, 'mode' => 'light', 'class' => 'portal-left'])
+                @include('partials.portal-preview', ['theme' => $tenant->theme, 'name' => $tenant->name, 'url' => $tenant->domain, 'class' => 'portal-center'])
+                @include('partials.portal-preview', ['theme' => $tenant->theme, 'name' => $tenant->name, 'url' => $tenant->domain, 'mode' => 'dark', 'class' => 'portal-right'])
             </div>
         </div>
     </header>
 
     <main>
+        <section id="who">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Who it's for</div>
+                    <h2>One portal, three kinds of accounts</h2>
+                    <p>Your role decides what you see after signing in.</p>
+                </div>
+
+                <div class="cards cards-4 roles">
+                    @foreach ([
+                        ['shield', 'For admins', "Manage every account of {$tenant->name}.", ['Add and edit users', 'Change roles', 'Deactivate access']],
+                        ['briefcase', 'For employees', "Work with the clients of {$tenant->name} in one place.", ['Manage client accounts', 'Use the modules switched on', 'Everything in one menu']],
+                        ['user', 'For clients', "See your account and everything {$tenant->name} shares with you.", ['Your own dashboard', 'Update your profile', 'Light or dark mode']],
+                        ['database', 'Private by design', "{$tenant->name} has its own isolated database.", ['Own database', 'Own domain', 'Never shared with others']],
+                    ] as [$icon, $title, $text, $facts])
+                        <div class="card role">
+                            <div class="icon"><x-icon :name="$icon" class="icon-svg" /></div>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $text }}</p>
+                            <ul class="facts">
+                                @foreach ($facts as $fact)
+                                    <li><x-icon name="check" class="inline-icon" /> {{ $fact }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        @if ($tenant->modules->isNotEmpty())
+            <section id="portal">
+                <div class="wrap">
+                    <div class="section-head">
+                        <div class="eyebrow">In the portal</div>
+                        <h2>What {{ $tenant->name }} works with</h2>
+                        <p>These modules are switched on for {{ $tenant->name }}. Admins and employees find them in the menu after signing in.</p>
+                    </div>
+
+                    <div class="module-grid module-grid-fit">
+                        @foreach ($tenant->modules->sortBy('name') as $module)
+                            <div @class(['module-card', 'is-planned' => ! $module->modelExists()])>
+                                <span class="icon"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="icon-svg" /></span>
+                                <span class="module-text">
+                                    <strong>{{ $module->name }}</strong>
+                                    <small>{{ $module->description }}</small>
+                                </span>
+                                @unless ($module->modelExists())
+                                    <span class="status status-planned">Coming soon</span>
+                                @endunless
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        <section id="look">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Look and feel</div>
+                    <h2>Made for {{ $tenant->name }}</h2>
+                    <p>The portal uses the colours and navigation chosen for {{ $tenant->name }}.</p>
+                </div>
+
+                <div class="cards brand-cards">
+                    <div class="card">
+                        <div class="theme-stack" aria-hidden="true">
+                            @foreach (['bg' => 'Background', 'surface' => 'Surface', 'text' => 'Text', 'accent' => 'Accent', 'accent_2' => 'Second accent'] as $color => $label)
+                                <span class="theme-row">
+                                    <span class="swatches"><i style="--s: {{ $light[$color] }}; --sd: {{ $dark[$color] }}"></i></span>
+                                    <span class="theme-name">{{ $label }}</span>
+                                </span>
+                            @endforeach
+                        </div>
+                        <h3>{{ $tenant->theme?->name ?? 'Default colours' }}</h3>
+                        <p>A colour palette for light and dark mode, picked for {{ $tenant->name }}.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="layout-preview" aria-hidden="true">
+                            <span class="layout-glyph layout-glyph-large glyph-{{ $tenant->layout?->group->value ?? 'sidebar' }}"><i></i><b></b></span>
+                        </div>
+                        <h3>{{ $tenant->layout?->name ?? 'Classic sidebar' }}</h3>
+                        <p>The navigation of the portal. It works on phones, tablets and large screens.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="mode-split" aria-hidden="true">
+                            <span class="mode-light"><x-icon name="sun" class="icon-svg" /><i></i><i></i></span>
+                            <span class="mode-dark"><x-icon name="moon" class="icon-svg" /><i></i><i></i></span>
+                        </div>
+                        <h3>Light and dark</h3>
+                        <p>Pick light or dark mode after signing in. Your choice is remembered on every device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section>
             <div class="wrap">
-                <div class="cards cards-4">
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                        </div>
-                        <h3>For admins</h3>
-                        <p>Manage every account of {{ $tenant->name }}: add users, change roles and deactivate access.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                        </div>
-                        <h3>For employees</h3>
-                        <p>Work with the clients of {{ $tenant->name }} in one place and manage their accounts.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <h3>For clients</h3>
-                        <p>See your account and everything {{ $tenant->name }} shares with you.</p>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        </div>
-                        <h3>Private by design</h3>
-                        <p>{{ $tenant->name }} has its own isolated database. Your data is never shared with other organisations.</p>
+                <div class="cta cta-themed">
+                    <h2>{{ auth('web')->check() ? 'Welcome back' : 'Ready to start?' }}</h2>
+                    <p>{{ auth('web')->check() ? "Continue where you left off in {$tenant->name}." : "Sign in with the account {$tenant->name} gave you." }}</p>
+                    <div class="cta-actions">
+                        <a href="{{ $accountUrl }}" class="btn btn-lg">{{ $accountLabel }}</a>
+                        @guest('web')
+                            <a href="{{ route('tenant.password.request') }}" class="btn btn-lg btn-on-color">Forgot your password?</a>
+                        @endguest
                     </div>
                 </div>
             </div>
@@ -91,8 +184,19 @@
 
     <footer>
         <div class="wrap">
-            <span>&copy; {{ date('Y') }} {{ $tenant->name }}</span>
-            <span>Powered by {{ config('app.name') }}</span>
+            <a href="/" class="logo">
+                <span class="logo-mark">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                {{ $tenant->name }}
+            </a>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="#who">Who it's for</a>
+                @if ($tenant->modules->isNotEmpty())
+                    <a href="#portal">In the portal</a>
+                @endif
+                <a href="#look">Look and feel</a>
+                <a href="{{ $accountUrl }}">{{ $accountLabel }}</a>
+            </nav>
+            <span class="powered">&copy; {{ date('Y') }} {{ $tenant->name }}, powered by @include('partials.platform-logo', ['size' => 18]) {{ config('app.name') }}</span>
         </div>
     </footer>
 </body>

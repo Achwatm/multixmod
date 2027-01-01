@@ -11,26 +11,11 @@
 
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus autocomplete="username">
-            @error('email') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        <x-auth.field name="email" type="email" label="Email" icon="mail" :value="old('email', $request->email)" required autofocus autocomplete="username" />
+        <x-auth.field name="password" type="password" label="New password" icon="lock" strength required autocomplete="new-password" />
+        <x-auth.field name="password_confirmation" type="password" label="Confirm new password" icon="lock" matches="password" required autocomplete="new-password" />
 
-        <div class="field">
-            <label for="password">New password</label>
-            <input id="password" type="password" name="password" required autocomplete="new-password">
-            @error('password') <div class="error">{{ $message }}</div> @enderror
-        </div>
-
-        <div class="field">
-            <label for="password_confirmation">Confirm new password</label>
-            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
-        </div>
-
-        <div class="actions">
-            <a href="{{ route('tenant.login') }}">Back to log in</a>
-            <button type="submit" class="btn">Reset password</button>
-        </div>
+        <button type="submit" class="btn btn-block">Reset password</button>
+        <a href="{{ route('tenant.login') }}" class="auth-back"><x-icon name="back" class="btn-icon" /> Back to log in</a>
     </form>
 @endsection

@@ -9,6 +9,9 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/css/landing.css',
+                'resources/css/portal-preview.css',
+                'resources/css/showcase.css',
+                'resources/css/auth.css',
                 'resources/css/nav/base.css',
                 'resources/css/manage/base.css',
                 'resources/css/manage/people.css',
@@ -19,6 +22,7 @@ export default defineConfig({
                 'resources/css/tenant/products.css',
                 ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
                 'resources/js/app.js',
+                'resources/js/auth.js',
             ],
             refresh: true,
         }),

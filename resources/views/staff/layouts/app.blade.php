@@ -18,6 +18,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.theme-script')
     <title>@yield('title') · {{ config('app.name') }} Staff</title>
+    @include('partials.favicon')
     @include('partials.fonts')
     @vite(['resources/css/app.css', 'resources/css/nav/base.css', 'resources/css/layouts/staff.css', 'resources/js/app.js'])
     @stack('styles')
@@ -26,7 +27,7 @@
     <div class="tl-layout">
         <aside class="tl-sidebar tl-chrome" id="tl-sidebar" aria-label="Main navigation">
             <div class="tl-brand">
-                <span class="logo-mark"><x-icon name="layers" class="tl-icon-sm" /></span>
+                @include('partials.platform-logo', ['size' => 34])
                 <a href="{{ route('admin.dashboard') }}">{{ config('app.name') }}<small>Staff</small></a>
                 <button type="button" class="tl-icon-btn tl-close" data-nav-close aria-label="Close menu"><x-icon name="x" /></button>
             </div>

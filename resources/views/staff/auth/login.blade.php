@@ -13,26 +13,17 @@
     <form method="POST" action="{{ route('login.store') }}">
         @csrf
 
-        <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
-            @error('email') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        <x-auth.field name="email" type="email" label="Email" icon="mail" :value="old('email')" required autofocus autocomplete="username" />
+        <x-auth.field name="password" type="password" label="Password" icon="lock" required autocomplete="current-password" />
 
-        <div class="field">
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required autocomplete="current-password">
-            @error('password') <div class="error">{{ $message }}</div> @enderror
-        </div>
-
-        <label class="checkbox">
-            <input type="checkbox" name="remember" @checked(old('remember'))>
-            Remember me
-        </label>
-
-        <div class="actions">
+        <div class="auth-row">
+            <label class="checkbox">
+                <input type="checkbox" name="remember" @checked(old('remember'))>
+                Remember me
+            </label>
             <a href="{{ route('password.request') }}">Forgot your password?</a>
-            <button type="submit" class="btn">Log in</button>
         </div>
+
+        <button type="submit" class="btn btn-block">Log in <x-icon name="arrow-right" class="btn-icon" /></button>
     </form>
 @endsection

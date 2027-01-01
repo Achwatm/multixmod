@@ -343,3 +343,5 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
 .empty { text-align: center; color: var(--muted); }
 
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 28px; }
+
+.platform-logo { display: block; flex-shrink: 0; border-radius: 28%; box-shadow: 0 6px 16px -8px rgba(79, 70, 229, .7); }
