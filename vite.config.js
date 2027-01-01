@@ -25,6 +25,7 @@ export default defineConfig({
                 ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
                 'resources/js/app.js',
                 'resources/js/auth.js',
+                'resources/js/landing.js',
             ],
             refresh: true,
         }),

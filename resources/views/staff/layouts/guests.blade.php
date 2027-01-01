@@ -29,6 +29,7 @@
 <body>
     <main class="guest auth-split" style="@foreach ($palettes as $i => [$light, $dark])--t{{ $i + 1 }}: {{ $light }}; --t{{ $i + 1 }}d: {{ $dark }}; @endforeach">
         <div class="auth-main">
+            <div class="auth-theme">@include('partials.theme-switch', ['action' => null])</div>
             <a class="guest-brand" href="{{ route('home') }}">
                 @include('partials.platform-logo', ['size' => 34])
                 {{ config('app.name') }} · Staff

@@ -1,3 +1,5 @@
+import './components/theme-switch';
+
 document.querySelectorAll('[data-password-toggle]').forEach((button) => {
     const input = document.getElementById(button.getAttribute('aria-controls'));
     button.hidden = false;

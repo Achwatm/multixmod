@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 
-    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css'])
+    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css', 'resources/js/landing.js'])
 </head>
 <body class="showcase">
     @php($staffUrl = auth('staff')->check() ? route('admin.dashboard') : route('login'))
@@ -50,6 +50,7 @@
                 <a href="#branding">Branding</a>
                 <a href="#modules">Modules</a>
                 <a href="#features">Features</a>
+                @include('partials.theme-switch', ['action' => auth('staff')->check() ? route('admin.theme') : null])
                 <a href="{{ $staffUrl }}" class="btn btn-ghost">{{ $staffLabel }}</a>
             </div>
         </div>

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
 
-    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css'])
+    @vite(['resources/css/landing.css', 'resources/css/portal-preview.css', 'resources/css/showcase.css', 'resources/js/landing.js'])
     @include('partials.tenant-theme')
 </head>
 <body class="showcase">
@@ -33,6 +33,7 @@
                     <a href="#portal">In the portal</a>
                 @endif
                 <a href="#look">Look and feel</a>
+                @include('partials.theme-switch', ['action' => auth('web')->check() ? route('tenant.theme') : null])
                 <a href="{{ $accountUrl }}" class="btn btn-ghost">{{ $accountLabel }}</a>
             </div>
         </div>
