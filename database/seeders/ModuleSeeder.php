@@ -18,9 +18,8 @@ class ModuleSeeder extends Seeder
             ['name' => 'Orders', 'model' => 'App\Models\Order', 'description' => 'Client orders with their items, totals and status from placed to delivered.'],
             ['name' => 'Invoices', 'model' => 'App\Models\Invoice', 'description' => 'Invoices for orders and services, with due dates and payment status.'],
             ['name' => 'Messages', 'model' => 'App\Models\Message', 'description' => 'Conversations between employees and clients inside the portal.'],
-            ['name' => 'Tasks', 'model' => 'App\Models\Task', 'description' => 'To-dos with assignees, due dates and priorities to keep the team on track.'],
+            ['name' => 'Tickets', 'model' => 'App\Models\Ticket', 'description' => 'Support requests from clients and staff, with priorities, due dates and a status from open to closed.'],
             ['name' => 'Processes', 'model' => 'App\Models\Process', 'description' => 'Step-by-step workflows, such as onboarding or approvals, that track progress through each stage.'],
-            // "List" is a reserved word in PHP, so it can't be used as a class name.
             ['name' => 'Lists', 'model' => 'App\Models\CustomList', 'description' => 'Custom lists for anything else the team wants to keep track of, like suppliers or checklists.'],
         ];
 
