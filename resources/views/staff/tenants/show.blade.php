@@ -12,7 +12,7 @@
     @include('staff.tenants.partials.header', ['tab' => 'overview'])
 
     <div class="detail-grid">
-        <div class="card wide">
+        <div class="card">
             <h2>Details</h2>
             <dl class="facts">
                 <dt>ID</dt><dd>{{ $tenant->id }}</dd>
@@ -49,6 +49,23 @@
             </div>
             @if ($tenant->layout?->description)
                 <p class="muted" style="margin: 10px 0 0; font-size: 14px">{{ $tenant->layout->description }}</p>
+            @endif
+        </div>
+
+        <div class="card">
+            <h2>Auth layout</h2>
+            @include('staff.tenants.partials.auth-layout-thumb', ['layout' => $tenant->authLayout, 'tall' => true])
+            <div class="pick-meta">
+                <div>
+                    <strong>{{ $tenant->authLayout?->name ?? 'Default' }}</strong>
+                    <span class="muted">{{ $tenant->authLayout?->group->label() ?? 'Log-in and password pages' }}</span>
+                </div>
+                @if ($tenant->authLayout?->preview_path)
+                    <a href="{{ asset($tenant->authLayout->preview_path) }}" target="_blank" rel="noopener">Preview</a>
+                @endif
+            </div>
+            @if ($tenant->authLayout?->description)
+                <p class="muted" style="margin: 10px 0 0; font-size: 14px">{{ $tenant->authLayout->description }}</p>
             @endif
         </div>
 

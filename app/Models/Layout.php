@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\LayoutGroup;
+use App\Enums\LayoutType;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -14,8 +15,6 @@ class Layout extends Model
 {
     use UsesLandlordConnection;
 
-    public const FALLBACK_VIEW = 'tenant.layouts.nav.classic';
-
     protected $guarded = ['id'];
 
     /**
@@ -26,6 +25,7 @@ class Layout extends Model
     protected function casts(): array
     {
         return [
+            'type' => LayoutType::class,
             'group' => LayoutGroup::class,
             'sort_order' => 'integer',
             'is_active' => 'boolean',
@@ -49,9 +49,18 @@ class Layout extends Model
         $query->where('is_active', true)->orderBy('sort_order')->orderBy('id');
     }
 
-    public static function default(): ?self
+    /**
+     * @param  Builder<Layout>  $query
+     */
+    #[Scope]
+    protected function ofType(Builder $query, LayoutType $type): void
     {
-        return static::query()->active()->first();
+        $query->where('type', $type);
+    }
+
+    public static function default(LayoutType $type = LayoutType::App): ?self
+    {
+        return static::query()->ofType($type)->active()->first();
     }
 
     /**

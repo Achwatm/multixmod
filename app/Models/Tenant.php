@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\LayoutType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Multitenancy\Models\Tenant as BaseTenant;
 
-#[Fillable(['name', 'domain', 'database', 'theme_id', 'layout_id'])]
+#[Fillable(['name', 'domain', 'database', 'theme_id', 'layout_id', 'auth_layout_id'])]
 class Tenant extends BaseTenant
 {
     /**
@@ -28,15 +29,35 @@ class Tenant extends BaseTenant
         return $this->belongsTo(Layout::class);
     }
 
+    /**
+     * The layout of the log-in and password pages.
+     *
+     * @return BelongsTo<Layout, $this>
+     */
+    public function authLayout(): BelongsTo
+    {
+        return $this->belongsTo(Layout::class, 'auth_layout_id');
+    }
+
     public function layoutView(): string
     {
-        foreach ([$this->layout, Layout::default()] as $layout) {
-            if ($layout?->is_active && $layout->viewExists()) {
-                return $layout->view;
+        return $this->resolveLayoutView($this->layout, LayoutType::App);
+    }
+
+    public function authLayoutView(): string
+    {
+        return $this->resolveLayoutView($this->authLayout, LayoutType::Auth);
+    }
+
+    private function resolveLayoutView(?Layout $layout, LayoutType $type): string
+    {
+        foreach ([$layout, Layout::default($type)] as $candidate) {
+            if ($candidate?->is_active && $candidate->type === $type && $candidate->viewExists()) {
+                return $candidate->view;
             }
         }
 
-        return Layout::FALLBACK_VIEW;
+        return $type->fallbackView();
     }
 
     /**

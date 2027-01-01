@@ -21,6 +21,7 @@ export default defineConfig({
                 'resources/css/tenant/clients.css',
                 'resources/css/tenant/products.css',
                 'resources/css/tenant/tickets.css',
+                'resources/css/tenant/auth-layouts.css',
                 ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
                 'resources/js/app.js',
                 'resources/js/auth.js',

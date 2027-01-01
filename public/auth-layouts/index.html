@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tenant auth layouts · MultixMod</title>
+    <link rel="icon" type="image/svg+xml" href="../images/multixmod-icon.svg">
+    <link href="https://fonts.bunny.net/css?family=inter:400,600,800" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+        main { max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
+        header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+        header img { border-radius: 12px; }
+        h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
+        p { margin: 0 0 32px; color: #64748b; }
+        .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .list a { display: block; overflow: hidden; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; transition: transform .2s, border-color .2s; }
+        .list a:hover { transform: translateY(-3px); border-color: #a5b4fc; }
+        .list img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid #e2e8f0; }
+        .list strong { display: block; padding: 16px 18px 4px; font-size: 16px; }
+        .list span { display: block; padding: 0 18px 18px; font-size: 14px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <main>
+        <header><img src="../images/multixmod-icon.svg" width="44" height="44" alt=""><h1>Tenant auth layouts</h1></header>
+        <p>The tenant log-in page (Tenant 2) in five arrangements, with the current styles. Static HTML: the forms do not send anything. On phones the side panel is hidden and only the form shows, except in the banner layout.</p>
+        <div class="list"><a href="desc-left.html"><img src="thumbs/desc-left.png" alt="" loading="lazy"><strong>1. Description left, form right</strong><span>The showcase panel on the left, the form on the right.</span></a><a href="desc-right.html"><img src="thumbs/desc-right.png" alt="" loading="lazy"><strong>2. Form left, description right</strong><span>The current layout: the form on the left, the showcase panel on the right.</span></a><a href="center.html"><img src="thumbs/center.png" alt="" loading="lazy"><strong>3. Centred form only</strong><span>No description: the form alone in the middle of the page.</span></a><a href="stacked.html"><img src="thumbs/stacked.png" alt="" loading="lazy"><strong>4. Banner on top</strong><span>The description as a wide banner, with the form card overlapping its lower edge.</span></a><a href="boxed.html"><img src="thumbs/boxed.png" alt="" loading="lazy"><strong>5. Boxed split</strong><span>Form and description together in one centred box, like a dialog.</span></a></div>
+    </main>
+</body>
+</html>

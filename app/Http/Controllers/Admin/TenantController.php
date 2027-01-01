@@ -31,7 +31,7 @@ class TenantController extends Controller
         Gate::authorize('view', $tenant);
 
         return view('staff.tenants.show', [
-            'tenant' => $tenant->load(['theme', 'layout', 'staff']),
+            'tenant' => $tenant->load(['theme', 'layout', 'authLayout', 'staff']),
         ]);
     }
 

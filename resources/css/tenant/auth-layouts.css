@@ -1,0 +1,64 @@
+/* Arrangements of the tenant auth pages. The default split layout uses auth.css as it is. */
+
+@media (min-width: 1024px) {
+    .auth-layout-split-reverse .guest.auth-split { grid-template-columns: minmax(0, 1.15fr) minmax(480px, 1fr); }
+    .auth-layout-split-reverse .auth-aside { padding: 16px 0 16px 16px; }
+}
+
+.auth-layout-centered .guest.auth-split { grid-template-columns: minmax(0, 1fr); }
+.auth-layout-centered .guest.auth-split::before {
+    background:
+        radial-gradient(45% 45% at 50% 0%, color-mix(in srgb, var(--g1) 26%, transparent), transparent 75%),
+        radial-gradient(35% 40% at 15% 100%, color-mix(in srgb, var(--g1) 14%, transparent), transparent 75%),
+        radial-gradient(35% 40% at 85% 100%, color-mix(in srgb, var(--g2) 14%, transparent), transparent 75%);
+}
+.auth-layout-centered .auth-main { align-items: center; }
+.auth-layout-centered .auth-main .guest-brand { justify-content: center; }
+.auth-layout-centered .auth-main .guest-footer { text-align: center; }
+
+.auth-layout-banner .guest.auth-split { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.auth-layout-banner .auth-aside { display: block; padding: 16px 16px 0; }
+.auth-layout-banner .auth-panel { min-height: 0; height: auto; padding: 96px 32px 150px; align-items: center; text-align: center; }
+.auth-layout-banner .auth-panel h2 { max-width: 22ch; }
+.auth-layout-banner .auth-panel p { margin: 0 auto; }
+.auth-layout-banner .auth-chips { justify-content: center; }
+.auth-layout-banner .auth-main { position: static; min-height: 0; padding-top: 0; }
+.auth-layout-banner .auth-main .guest-brand { position: absolute; top: 40px; left: 44px; z-index: 2; }
+.auth-layout-banner .auth-main .guest-inner { position: relative; z-index: 2; margin: -120px auto 0; padding: 0 0 32px; }
+.auth-layout-banner .auth-main .guest-footer { position: relative; z-index: 2; text-align: center; }
+@media (max-width: 640px) {
+    .auth-layout-banner .auth-panel { padding: 84px 20px 130px; border-radius: 22px; }
+    .auth-layout-banner .auth-panel h2 { font-size: 28px; }
+    .auth-layout-banner .auth-main .guest-brand { top: 34px; left: 34px; }
+}
+
+.auth-layout-boxed { background: var(--bg); }
+.auth-layout-boxed::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(45% 45% at 20% 10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+        radial-gradient(40% 45% at 85% 90%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%);
+}
+.auth-layout-boxed .guest.auth-split {
+    max-width: 1160px;
+    min-height: 0;
+    margin: 48px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--g1) 45%, transparent);
+}
+.auth-layout-boxed .guest.auth-split::before { display: none; }
+.auth-layout-boxed .auth-main { min-height: 680px; }
+.auth-layout-boxed .auth-main .card { background: transparent; border: 0; box-shadow: none; }
+.auth-layout-boxed .auth-card::before { display: none; }
+.auth-layout-boxed .auth-aside { padding: 0; }
+.auth-layout-boxed .auth-panel { min-height: 100%; border: 0; border-left: 1px solid var(--border); border-radius: 0; }
+@media (max-width: 1023px) {
+    .auth-layout-boxed .guest.auth-split { margin: 16px; }
+    .auth-layout-boxed .auth-main { min-height: 0; }
+    .auth-layout-boxed .auth-main .card { padding-left: 0; padding-right: 0; }
+}

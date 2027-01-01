@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Enums\LayoutType;
 use App\Models\Layout;
 use App\Models\Theme;
 use Illuminate\Foundation\Http\FormRequest;
@@ -21,7 +22,8 @@ class UpdateTenantRequest extends FormRequest
     {
         return [
             'theme_id' => ['nullable', Rule::exists(Theme::class, 'id')],
-            'layout_id' => ['required', Rule::exists(Layout::class, 'id')->where('is_active', true)],
+            'layout_id' => ['required', Rule::exists(Layout::class, 'id')->where('type', LayoutType::App->value)->where('is_active', true)],
+            'auth_layout_id' => ['required', Rule::exists(Layout::class, 'id')->where('type', LayoutType::Auth->value)->where('is_active', true)],
         ];
     }
 
@@ -33,6 +35,7 @@ class UpdateTenantRequest extends FormRequest
         return [
             'theme_id' => 'theme',
             'layout_id' => 'layout',
+            'auth_layout_id' => 'auth layout',
         ];
     }
 }

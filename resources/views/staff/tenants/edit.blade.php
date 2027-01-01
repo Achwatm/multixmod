@@ -12,7 +12,7 @@
     <div class="page-head">
         <div>
             <h1>Update tenant</h1>
-            <p class="muted">Choose the colors and navigation of the {{ $tenant->name }} portal. Changes apply on the next page load.</p>
+            <p class="muted">Choose the colors, navigation and sign-in pages of the {{ $tenant->name }} portal. Changes apply on the next page load.</p>
         </div>
     </div>
 
@@ -57,6 +57,25 @@
                                 <span class="option-body">
                                     <strong>{{ $layout->name }} <span class="check"><x-icon name="check" class="i" /></span></strong>
                                     <p>{{ $layout->description }}</p>
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                @endforeach
+
+                <h2 class="section-title">Auth layout <span>{{ $options->authLayouts->count() }} options</span></h2>
+                <p class="muted" style="margin: -6px 0 14px; font-size: 14px">Used on the log-in, password reset and password confirmation pages.</p>
+                @error('auth_layout_id') <div class="error">{{ $message }}</div> @enderror
+                @foreach ($options->authLayoutGroups() as $group => $groupLayouts)
+                    <p class="group-title">{{ $group }}</p>
+                    <div class="options">
+                        @foreach ($groupLayouts as $authLayout)
+                            <label class="option">
+                                <input type="radio" name="auth_layout_id" value="{{ $authLayout->id }}" @checked((string) old('auth_layout_id', $tenant->auth_layout_id) === (string) $authLayout->id)>
+                                @include('staff.tenants.partials.auth-layout-thumb', ['layout' => $authLayout])
+                                <span class="option-body">
+                                    <strong>{{ $authLayout->name }} <span class="check"><x-icon name="check" class="i" /></span></strong>
+                                    <p>{{ $authLayout->description }}</p>
                                 </span>
                             </label>
                         @endforeach

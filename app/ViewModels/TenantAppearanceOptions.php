@@ -2,6 +2,7 @@
 
 namespace App\ViewModels;
 
+use App\Enums\LayoutType;
 use App\Models\Layout;
 use App\Models\Theme;
 use Illuminate\Support\Collection;
@@ -14,10 +15,14 @@ class TenantAppearanceOptions
     /** @var Collection<int, Layout> */
     public readonly Collection $layouts;
 
+    /** @var Collection<int, Layout> */
+    public readonly Collection $authLayouts;
+
     public function __construct()
     {
         $this->themes = Theme::query()->withCount('tenants')->orderBy('name')->get();
-        $this->layouts = Layout::query()->active()->get();
+        $this->layouts = Layout::query()->ofType(LayoutType::App)->active()->get();
+        $this->authLayouts = Layout::query()->ofType(LayoutType::Auth)->active()->get();
     }
 
     /**
@@ -26,6 +31,14 @@ class TenantAppearanceOptions
     public function layoutGroups(): Collection
     {
         return $this->layouts->groupBy(fn (Layout $layout) => $layout->group->label());
+    }
+
+    /**
+     * @return Collection<string, Collection<int, Layout>>
+     */
+    public function authLayoutGroups(): Collection
+    {
+        return $this->authLayouts->groupBy(fn (Layout $layout) => $layout->group->label());
     }
 
     /**

@@ -41,5 +41,25 @@ class AppServiceProvider extends ServiceProvider
                 'links' => TenantNavigation::links(),
             ]);
         });
+
+        View::composer('tenant.layouts.auth.*', function ($view) {
+            $tenant = Tenant::current()->loadMissing(['theme', 'modules']);
+            $view->with([
+                'tenant' => $tenant,
+                'cardIcon' => match (true) {
+                    request()->routeIs('tenant.password.request', 'tenant.password.email') => 'mail',
+                    request()->routeIs('tenant.password.reset', 'tenant.password.update') => 'lock',
+                    request()->routeIs('tenant.password.confirm') => 'shield',
+                    default => 'key',
+                },
+            ]);
+            [$headline, $text] = match (true) {
+                request()->routeIs('tenant.password.request', 'tenant.password.email') => ['Back in a minute.', "We will email you a link to choose a new password for your {$tenant->name} account."],
+                request()->routeIs('tenant.password.reset', 'tenant.password.update') => ['Nearly there.', "Pick a new password and you are back in the {$tenant->name} portal."],
+                request()->routeIs('tenant.password.confirm') => ['Just checking it is you.', 'Pages like your profile ask for your password again before you continue.'],
+                default => ["Your {$tenant->name} portal.", "Sign in to see your account and everything {$tenant->name} shares with you."],
+            };
+            $view->with(['headline' => $headline, 'text' => $text]);
+        });
     }
 }

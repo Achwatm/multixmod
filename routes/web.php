@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\CustomFieldSet;
+use App\Enums\LayoutType;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TenantController;
@@ -40,9 +41,9 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             'tenants' => Tenant::query()->with(['theme', 'modules'])->orderBy('id')->limit(4)->get(),
             'modules' => Module::query()->orderBy('name')->get(),
             'themes' => Theme::query()->orderBy('name')->limit(6)->get(),
-            'layouts' => Layout::query()->where('is_active', true)->orderBy('id')->get(),
+            'layouts' => Layout::query()->ofType(LayoutType::App)->where('is_active', true)->orderBy('id')->get(),
             'themeCount' => Theme::count(),
-            'layoutCount' => Layout::count(),
+            'layoutCount' => Layout::query()->ofType(LayoutType::App)->count(),
         ]);
     })->name('home');
 

@@ -104,6 +104,30 @@ dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .lt-title { width: 45%; height: 9px; margin-bottom: 8px; border-radius: 4px; background: var(--text); opacity: .8; }
 .lt-cta { display: block; width: 34%; height: 12px; margin: 10px; border-radius: 4px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
 
+.at { height: 120px; padding: 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.at.tall { height: 150px; border: 1px solid var(--border); border-radius: 12px; }
+.at-frame { display: flex; gap: 6px; height: 100%; padding: 5px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.at-frame.col { flex-direction: column; gap: 0; }
+.at-form { flex: 1; display: grid; place-items: center; }
+.at-card { width: 62%; max-width: 92px; padding: 7px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; }
+.at-card i { display: block; height: 5px; margin-bottom: 4px; border-radius: 3px; background: var(--border); }
+.at-card b { display: block; height: 8px; margin-top: 6px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.at-panel {
+    flex: 1.15;
+    background:
+        radial-gradient(70% 60% at 20% 90%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 75%),
+        radial-gradient(60% 60% at 90% 70%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 75%),
+        var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.at-banner { flex: 0 0 52%; }
+.at-frame.col .at-form { place-items: start center; margin-top: -22px; }
+.at-boxed { padding: 10px 14px; }
+.at-box { display: flex; flex: 1; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.at-box .at-card { border: 0; }
+.at-box .at-panel { border: 0; border-left: 1px solid var(--border); border-radius: 0; }
+
 .edit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
 .edit-grid .options { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .edit-aside { position: sticky; top: 88px; }
