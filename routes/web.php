@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\ClientController;
 use App\Http\Controllers\Tenant\ProductCategoryController;
 use App\Http\Controllers\Tenant\ProductController;
+use App\Http\Controllers\Tenant\TicketCategoryController;
+use App\Http\Controllers\Tenant\TicketController;
 use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Layout;
@@ -110,5 +112,9 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         // Registered before the products resource, so "categories" isn't read as a product slug.
         Route::resource('products/categories', ProductCategoryController::class)->except('show')->names('products.categories');
         Route::resource('products', ProductController::class);
+
+        // Registered before the tickets resource, so "categories" isn't read as a ticket number.
+        Route::resource('tickets/categories', TicketCategoryController::class)->except('show')->names('tickets.categories');
+        Route::resource('tickets', TicketController::class);
     });
 });

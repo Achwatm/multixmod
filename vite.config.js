@@ -20,6 +20,7 @@ export default defineConfig({
                 'resources/css/staff/custom-fields.css',
                 'resources/css/tenant/clients.css',
                 'resources/css/tenant/products.css',
+                'resources/css/tenant/tickets.css',
                 ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
                 'resources/js/app.js',
                 'resources/js/auth.js',
