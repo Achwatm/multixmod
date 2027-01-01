@@ -11,7 +11,7 @@
 
     <div class="page-head">
         <div class="member-head module-head">
-            <span class="module-mark"><x-icon name="puzzle" class="i" /></span>
+            <span class="module-mark"><x-icon :name="$module->icon()" class="i" /></span>
             <div>
                 <h1>{{ $module->name }}</h1>
                 <p class="muted">{{ $module->description ?: 'No description.' }}</p>

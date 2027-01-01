@@ -1,5 +1,4 @@
 .tk-row { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, .9fr) minmax(0, .9fr) 48px; }
-.cat-row { grid-template-columns: minmax(0, 2.4fr) minmax(0, .8fr) minmax(0, .9fr) 48px; }
 .ticket-mark { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; color: var(--accent); background: var(--accent-soft); border-radius: 12px; }
 .ticket-mark svg { width: 20px; height: 20px; }
 .ticket-head { display: flex; align-items: center; gap: 14px; }
@@ -7,7 +6,6 @@
 .ticket-head .ticket-mark svg { width: 24px; height: 24px; }
 .ticket-head h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ticket-number { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.t-cell.num { font-variant-numeric: tabular-nums; }
 
 .badge.priority-low { color: var(--muted); background: var(--surface-2); }
 .badge.priority-medium { color: var(--accent); background: var(--accent-soft); }
@@ -49,12 +47,6 @@
 .timeline strong { font-weight: 600; text-align: right; }
 
 @media (max-width: 860px) {
-    .tk-row, .cat-row { grid-template-columns: minmax(0, 1fr) 48px; }
-    .tk-row .t-cell:not(.keep), .cat-row .t-cell { display: none; }
-    .t-row.tk-row { grid-template-columns: max-content max-content minmax(0, 1fr) 48px; }
-    .t-row.tk-row .t-name { grid-column: 1 / 4; }
-    .t-row.tk-row .dropdown { grid-column: 4; grid-row: 1; }
-    .t-row.tk-row > .t-cell:nth-child(4) { display: inline-flex; grid-column: 1; grid-row: 2; }
-    .t-row.tk-row > .t-cell:nth-child(5) { display: inline-flex; grid-column: 2; grid-row: 2; }
+    .tk-row > .t-cell:not(.keep) { display: none; }
     .ticket-form .field-row.three { grid-template-columns: minmax(0, 1fr); }
 }

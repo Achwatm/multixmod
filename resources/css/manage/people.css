@@ -28,9 +28,7 @@
 .status-error::before { content: "!"; background: var(--danger); }
 
 @media (max-width: 860px) {
-    .m-row, .m-row.u-row { grid-template-columns: minmax(0, 1fr) 48px; }
-    .m-row .t-cell:nth-child(4), .m-row .t-cell:nth-child(5) { display: none; }
-    .m-row .t-cell:nth-child(2), .m-row .t-cell:nth-child(3) { display: inline-flex; }
+    .m-row > .t-cell:nth-child(4), .m-row > .t-cell:nth-child(5) { display: none; }
 }
 @media (max-width: 560px) {
     .field-row { grid-template-columns: minmax(0, 1fr); }

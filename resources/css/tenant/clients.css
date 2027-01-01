@@ -8,8 +8,9 @@
 .facts a { color: var(--accent); }
 
 @media (max-width: 860px) {
-    .m-row.c-row { grid-template-columns: minmax(0, 1fr) 48px; }
-    .m-row.c-row .t-cell { display: none; }
+    .m-row.c-row > .t-cell:nth-child(2), .m-row.c-row > .t-cell:nth-child(5) { display: none; }
+    .m-row.c-row > .t-cell:nth-child(3) { display: flex; }
+    .m-row.c-row.inactive > .t-cell:nth-child(4) { display: flex; }
 }
 @media (max-width: 560px) {
     .client-form .field-row.thirds, .client-form .field-row.city { grid-template-columns: minmax(0, 1fr); }

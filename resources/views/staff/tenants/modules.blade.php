@@ -24,7 +24,7 @@
                 @php($on = $active->has($module->id))
                 <div @class(['t-row', 'mod-row', 'tenant-mod', 'off' => ! $on])>
                     <div class="t-name">
-                        <span class="module-mark"><x-icon name="puzzle" class="i" /></span>
+                        <span class="module-mark"><x-icon :name="$module->icon()" class="i" /></span>
                         <div style="min-width: 0">
                             <a href="{{ route('admin.modules.show', $module) }}">{{ $module->name }}</a>
                             <small>{{ $module->description }}</small>

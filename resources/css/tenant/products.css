@@ -1,11 +1,9 @@
 .p-row { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .6fr) 48px; }
-.cat-row { grid-template-columns: minmax(0, 2.4fr) minmax(0, .8fr) minmax(0, .9fr) 48px; }
 .product-mark { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; color: var(--accent); background: var(--accent-soft); border-radius: 12px; }
 .product-mark svg { width: 20px; height: 20px; }
 .product-head { display: flex; align-items: center; gap: 14px; }
 .product-head .product-mark { width: 52px; height: 52px; border-radius: 14px; }
 .product-head .product-mark svg { width: 24px; height: 24px; }
-.t-cell.num { font-variant-numeric: tabular-nums; }
 .product-form { max-width: 760px; }
 .product-form h2 { margin: 8px 0 14px; font-size: 15px; }
 .product-form h2:first-of-type { margin-top: 0; }
@@ -15,8 +13,7 @@
 dl.facts dd.num { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 860px) {
-    .p-row, .cat-row { grid-template-columns: minmax(0, 1fr) 48px; }
-    .p-row .t-cell, .cat-row .t-cell { display: none; }
+    .p-row > .t-cell:nth-child(2), .p-row > .t-cell:nth-child(5) { display: none; }
     .product-form .field-row.prices { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
