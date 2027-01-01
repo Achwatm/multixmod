@@ -4,9 +4,9 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class DeleteClientFieldRequest extends FormRequest
+class DeleteCustomFieldRequest extends FormRequest
 {
-    protected $errorBag = 'deleteClientField';
+    protected $errorBag = 'deleteCustomField';
 
     public function authorize(): bool
     {

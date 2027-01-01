@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\ClientFieldType;
+use App\Enums\FieldType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -19,7 +19,7 @@ class ClientField extends Model
     protected function casts(): array
     {
         return [
-            'type' => ClientFieldType::class,
+            'type' => FieldType::class,
         ];
     }
 

@@ -2,13 +2,12 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Enums\ClientFieldType;
-use App\Models\ClientField;
+use App\Enums\FieldType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
-class ClientFieldRequest extends FormRequest
+class CustomFieldRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -32,14 +31,16 @@ class ClientFieldRequest extends FormRequest
             return ['display_name' => ['required', 'string', 'max:255']];
         }
 
+        $set = $this->route('fieldSet');
+
         return [
             'display_name' => ['required', 'string', 'max:255'],
             'machine_name' => [
                 'required', 'string', 'max:64', 'regex:/^[a-z][a-z0-9_]*$/',
-                Rule::notIn(Schema::connection('tenant')->getColumnListing('clients')),
-                Rule::unique(ClientField::class),
+                Rule::notIn(Schema::connection('tenant')->getColumnListing((new ($set->ownerModel()))->getTable())),
+                Rule::unique($set->model()),
             ],
-            'type' => ['required', Rule::enum(ClientFieldType::class)],
+            'type' => ['required', Rule::enum(FieldType::class)],
         ];
     }
 
@@ -48,9 +49,11 @@ class ClientFieldRequest extends FormRequest
      */
     public function messages(): array
     {
+        $owner = ucfirst($this->route('fieldSet')->owner());
+
         return [
             'machine_name.regex' => 'Use lowercase letters, numbers and underscores, starting with a letter.',
-            'machine_name.not_in' => 'Clients already have a column with this name.',
+            'machine_name.not_in' => "{$owner}s already have a column with this name.",
         ];
     }
 }

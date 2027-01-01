@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum ClientFieldType: string
+enum FieldType: string
 {
     case Varchar = 'varchar';
     case Text = 'text';

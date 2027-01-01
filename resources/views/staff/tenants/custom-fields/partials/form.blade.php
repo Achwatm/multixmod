@@ -6,8 +6,8 @@
 
     <div class="field">
         <label for="display_name">Display name</label>
-        <input id="display_name" type="text" name="display_name" value="{{ old('display_name', $field->display_name) }}" required maxlength="255" autocomplete="off" placeholder="Company website" data-display-name>
-        <div class="field-hint">The label tenant users see, for example Company website.</div>
+        <input id="display_name" type="text" name="display_name" value="{{ old('display_name', $field->display_name) }}" required maxlength="255" autocomplete="off" placeholder="{{ $set->example()[0] }}" data-display-name>
+        <div class="field-hint">The label tenant users see, for example {{ $set->example()[0] }}.</div>
         @error('display_name') <div class="error">{{ $message }}</div> @enderror
     </div>
 
@@ -24,7 +24,7 @@
     @else
         <div class="field">
             <label for="machine_name">Machine name</label>
-            <input id="machine_name" type="text" name="machine_name" value="{{ old('machine_name') }}" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="company_website" data-machine-name>
+            <input id="machine_name" type="text" name="machine_name" value="{{ old('machine_name') }}" required maxlength="64" autocomplete="off" spellcheck="false" placeholder="{{ $set->example()[1] }}" data-machine-name>
             <div class="field-hint">A unique key in lowercase with underscores. It can't be changed later.</div>
             @error('machine_name') <div class="error">{{ $message }}</div> @enderror
         </div>
@@ -41,6 +41,6 @@
 
     <div class="form-actions" style="margin-top: 8px">
         <button type="submit" class="btn">{{ $submit }}</button>
-        <a href="{{ route('admin.tenants.client-fields.index', $tenant) }}" class="btn btn-secondary">Cancel</a>
+        <a href="{{ route('admin.tenants.fields.index', [$tenant, $set]) }}" class="btn btn-secondary">Cancel</a>
     </div>
 </form>

@@ -1,13 +1,16 @@
 <?php
 
+use App\Enums\CustomFieldSet;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\StaffController;
-use App\Http\Controllers\Admin\TenantClientFieldController;
 use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\TenantCustomFieldController;
 use App\Http\Controllers\Admin\TenantModuleController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\ClientController;
+use App\Http\Controllers\Tenant\ProductCategoryController;
+use App\Http\Controllers\Tenant\ProductController;
 use App\Http\Controllers\Tenant\UserController;
 use App\Http\Controllers\UpdateThemeController;
 use App\Models\Layout;
@@ -58,7 +61,15 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             Route::get('/tenants/{tenant}/modules', [TenantModuleController::class, 'index'])->name('admin.tenants.modules.index');
             Route::put('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'store'])->name('admin.tenants.modules.store');
             Route::delete('/tenants/{tenant}/modules/{module}', [TenantModuleController::class, 'destroy'])->name('admin.tenants.modules.destroy');
-            Route::resource('tenants.client-fields', TenantClientFieldController::class)->except('show')->parameters(['client-fields' => 'field'])->names('admin.tenants.client-fields');
+            Route::controller(TenantCustomFieldController::class)->prefix('/tenants/{tenant}/{fieldSet}')->name('admin.tenants.fields.')
+                ->whereIn('fieldSet', array_column(CustomFieldSet::cases(), 'value'))->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/', 'store')->name('store');
+                    Route::get('/{field}/edit', 'edit')->name('edit');
+                    Route::put('/{field}', 'update')->name('update');
+                    Route::delete('/{field}', 'destroy')->name('destroy');
+                });
             Route::resource('modules', ModuleController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.modules');
             Route::resource('themes', ThemeController::class)->names('admin.themes');
             Route::resource('staff', StaffController::class)->except('destroy')->names('admin.staff');
@@ -91,5 +102,9 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
 
         Route::resource('clients', ClientController::class)->except('destroy');
         Route::patch('/clients/{client}/status', [ClientController::class, 'toggleStatus'])->name('clients.status');
+
+        // Registered before the products resource, so "categories" isn't read as a product slug.
+        Route::resource('products/categories', ProductCategoryController::class)->except('show')->names('products.categories');
+        Route::resource('products', ProductController::class);
     });
 });

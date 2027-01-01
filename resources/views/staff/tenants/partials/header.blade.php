@@ -26,6 +26,8 @@
 <nav class="page-tabs" aria-label="Tenant sections">
     <a href="{{ route('admin.tenants.show', $tenant) }}" @class(['active' => $tab === 'overview']) @if ($tab === 'overview') aria-current="page" @endif><x-icon name="building" class="i" /> Overview</a>
     <a href="{{ route('admin.tenants.modules.index', $tenant) }}" @class(['active' => $tab === 'modules']) @if ($tab === 'modules') aria-current="page" @endif><x-icon name="puzzle" class="i" /> Modules <span class="badge">{{ $tenant->modules()->count() }}</span></a>
-    <a href="{{ route('admin.tenants.client-fields.index', $tenant) }}" @class(['active' => $tab === 'client-fields']) @if ($tab === 'client-fields') aria-current="page" @endif><x-icon name="list" class="i" /> Client fields</a>
+    @foreach (\App\Enums\CustomFieldSet::cases() as $set)
+        <a href="{{ route('admin.tenants.fields.index', [$tenant, $set]) }}" @class(['active' => $tab === $set->value]) @if ($tab === $set->value) aria-current="page" @endif><x-icon :name="$set->icon()" class="i" /> {{ $set->title() }}</a>
+    @endforeach
 </nav>
 
