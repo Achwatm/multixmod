@@ -16,7 +16,6 @@
     @php($staffUrl = auth('staff')->check() ? route('admin.dashboard') : route('login'))
     @php($staffLabel = auth('staff')->check() ? 'Open dashboard' : 'Staff log in')
     @php($adminUrl = parse_url(route('admin.dashboard')))
-    @php($moduleIcons = ['Clients' => 'briefcase', 'Products' => 'package', 'Orders' => 'cart', 'Invoices' => 'receipt', 'Messages' => 'message', 'Tasks' => 'checklist', 'Processes' => 'workflow', 'Lists' => 'list'])
     @php($features = [
         ['Separate database per tenant', true],
         ['Staff log in, password reset and profile', true],
@@ -121,7 +120,7 @@
                                     </span>
                                     <span class="chips">
                                         @forelse ($tenant->modules as $module)
-                                            <span class="chip"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="inline-icon" /> {{ $module->name }}</span>
+                                            <span class="chip"><x-icon :name="$module->icon()" class="inline-icon" /> {{ $module->name }}</span>
                                         @empty
                                             <span class="chip chip-muted">No modules yet</span>
                                         @endforelse
@@ -264,7 +263,7 @@
                 <div class="module-grid">
                     @foreach ($modules as $module)
                         <div @class(['module-card', 'is-planned' => ! $module->modelExists()])>
-                            <span class="icon"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="icon-svg" /></span>
+                            <span class="icon"><x-icon :name="$module->icon()" class="icon-svg" /></span>
                             <span class="module-text">
                                 <strong>{{ $module->name }}</strong>
                                 <small>{{ $module->description }}</small>

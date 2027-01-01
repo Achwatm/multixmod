@@ -17,7 +17,6 @@
     @php($tenant->loadMissing(['theme', 'layout', 'modules']))
     @php($accountUrl = auth('web')->check() ? route('tenant.dashboard') : route('tenant.login'))
     @php($accountLabel = auth('web')->check() ? 'Open dashboard' : 'Sign in')
-    @php($moduleIcons = ['Clients' => 'briefcase', 'Products' => 'package', 'Orders' => 'cart', 'Invoices' => 'receipt', 'Messages' => 'message', 'Tasks' => 'checklist', 'Processes' => 'workflow', 'Lists' => 'list'])
     @php($light = \App\Models\Theme::palette($tenant->theme, 'light'))
     @php($dark = \App\Models\Theme::palette($tenant->theme, 'dark'))
 
@@ -109,7 +108,7 @@
                     <div class="module-grid module-grid-fit">
                         @foreach ($tenant->modules->sortBy('name') as $module)
                             <div @class(['module-card', 'is-planned' => ! $module->modelExists()])>
-                                <span class="icon"><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="icon-svg" /></span>
+                                <span class="icon"><x-icon :name="$module->icon()" class="icon-svg" /></span>
                                 <span class="module-text">
                                     <strong>{{ $module->name }}</strong>
                                     <small>{{ $module->description }}</small>

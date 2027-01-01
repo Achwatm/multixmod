@@ -23,6 +23,21 @@ class Module extends Model
         return $this->belongsToMany(Tenant::class)->withTimestamps();
     }
 
+    public function icon(): string
+    {
+        return match (class_basename($this->model)) {
+            'Client' => 'briefcase',
+            'Product' => 'package',
+            'Order' => 'cart',
+            'Invoice' => 'receipt',
+            'Message' => 'message',
+            'Ticket' => 'ticket',
+            'Process' => 'workflow',
+            'CustomList' => 'list',
+            default => 'puzzle',
+        };
+    }
+
     public function modelExists(): bool
     {
         return class_exists($this->model);

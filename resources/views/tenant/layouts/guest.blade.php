@@ -12,7 +12,6 @@
         request()->routeIs('tenant.password.confirm') => ['Just checking it is you.', 'Pages like your profile ask for your password again before you continue.'],
         default => ["Your {$tenant->name} portal.", "Sign in to see your account and everything {$tenant->name} shares with you."],
     };
-    $moduleIcons = ['Clients' => 'briefcase', 'Products' => 'package', 'Orders' => 'cart', 'Invoices' => 'receipt', 'Messages' => 'message', 'Tasks' => 'checklist', 'Processes' => 'workflow', 'Lists' => 'list'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ $themeMode }}">
@@ -54,7 +53,7 @@
                 @if ($tenant->modules->isNotEmpty())
                     <ul class="auth-chips" aria-label="Modules in the portal">
                         @foreach ($tenant->modules->sortBy('name') as $module)
-                            <li><x-icon :name="$moduleIcons[$module->name] ?? 'puzzle'" class="inline-icon" /> {{ $module->name }}</li>
+                            <li><x-icon :name="$module->icon()" class="inline-icon" /> {{ $module->name }}</li>
                         @endforeach
                     </ul>
                 @endif
