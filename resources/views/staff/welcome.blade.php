@@ -36,11 +36,13 @@
         ['Product catalogue with categories', true],
         ['Support tickets with categories', true],
         ['Orders with a cart and checkout', true],
+        ['Direct and group chats with an inbox', true],
         ['Stock kept in step with orders', true],
         ['Custom fields in every module', true],
         ['Creating new tenants', false],
         ['Two-factor authentication', false],
         ['Tenant switching for staff', false],
+        ['Real-time chat', false],
     ])
 
     <nav class="nav">
