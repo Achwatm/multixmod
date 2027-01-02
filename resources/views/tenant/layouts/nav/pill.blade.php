@@ -15,6 +15,7 @@
                 @endforeach
             </nav>
             <div class="tl-actions">
+                @include('tenant.layouts.partials.messages')
                 @include('tenant.layouts.partials.cart')
                 @include('partials.theme-switch', ['action' => route('tenant.theme')])
                 @include('tenant.layouts.partials.logout')

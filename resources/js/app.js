@@ -15,3 +15,4 @@ import './layouts/rail';
 import './layouts/dual';
 import './layouts/mega';
 import './components/cart';
+import './components/chat';

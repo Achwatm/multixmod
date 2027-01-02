@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Enums\ThemeMode;
+use App\Models\Message;
 use App\Models\Tenant;
 use App\Navigation\TenantNavigation;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
         // Lets a plain `php artisan migrate` (run on deploy) migrate the landlord database.
         // Tenant migrations run separately via `tenants:artisan`.
         $this->loadMigrationsFrom(database_path('migrations/landlord'));
+
+        Relation::morphMap(Message::RELATED);
 
         // The logged-in user's light / dark choice for <html data-theme>, dark for guests. The default
         // guard is staff on the main domain and tenant users on tenant domains.

@@ -12,6 +12,7 @@
             <span class="tl-slash">/</span>
             <span class="tl-page">@yield('title')</span>
             <div class="tl-actions">
+                @include('tenant.layouts.partials.messages')
                 @include('tenant.layouts.partials.cart')
                 @include('partials.theme-switch', ['action' => route('tenant.theme')])
                 <span class="avatar tl-desktop-only" title="{{ $user->name }}">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>

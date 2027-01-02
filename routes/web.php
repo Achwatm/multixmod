@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\CartController;
 use App\Http\Controllers\Tenant\ClientController;
+use App\Http\Controllers\Tenant\MessageController;
 use App\Http\Controllers\Tenant\OrderController;
 use App\Http\Controllers\Tenant\ProductCategoryController;
 use App\Http\Controllers\Tenant\ProductController;
@@ -151,5 +152,16 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
             Route::post('/checkout', 'place')->name('.place');
         });
         Route::resource('orders', OrderController::class)->except(['create', 'store']);
+
+        Route::controller(MessageController::class)->prefix('messages')->name('messages')->group(function () {
+            Route::get('/', 'index');
+            Route::get('/new', 'create')->name('.create');
+            Route::post('/', 'store')->name('.store');
+            Route::post('/groups', 'storeGroup')->name('.groups.store');
+            Route::get('/{conversation}', 'show')->whereNumber('conversation')->name('.show');
+            Route::post('/{conversation}', 'send')->whereNumber('conversation')->name('.send');
+            Route::patch('/{conversation}', 'update')->whereNumber('conversation')->name('.update');
+            Route::delete('/{conversation}/members/{member}', 'removeMember')->whereNumber(['conversation', 'member'])->name('.members.destroy');
+        });
     });
 });

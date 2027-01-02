@@ -43,6 +43,7 @@
                 <button type="button" class="tl-icon-btn tl-menu-btn" data-nav-toggle aria-controls="tl-sidebar" aria-expanded="false" aria-label="Open menu"><x-icon name="menu" /></button>
                 <span class="tl-title">@yield('title')</span>
                 <div class="tl-actions">
+                    @include('tenant.layouts.partials.messages')
                     @include('tenant.layouts.partials.cart')
                     @include('partials.theme-switch', ['action' => route('tenant.theme')])
                 </div>
