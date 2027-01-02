@@ -165,6 +165,7 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
             Route::post('/invoices/{invoice}/paid', 'markPaid')->whereNumber('invoice')->name('invoices.paid');
             Route::post('/invoices/{invoice}/unpaid', 'markUnpaid')->whereNumber('invoice')->name('invoices.unpaid');
             Route::post('/invoices/{invoice}/cancel', 'cancel')->whereNumber('invoice')->name('invoices.cancel');
+            Route::get('/invoices/{invoice}/pdf', 'pdf')->whereNumber('invoice')->name('invoices.pdf');
         });
         Route::resource('invoices', InvoiceController::class)->where(['invoice' => '[0-9]+']);
 

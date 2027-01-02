@@ -13,9 +13,11 @@ use App\Models\Invoice;
 use App\Models\InvoiceSetting;
 use App\Models\Product;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -148,6 +150,16 @@ class InvoiceController extends Controller
         $invoice->forceFill(['status' => InvoiceStatus::Cancelled, 'cancelled_at' => now()])->save();
 
         return back()->with('status', "{$invoice->invoice_number} was cancelled. It keeps its number.");
+    }
+
+    public function pdf(Invoice $invoice): Response
+    {
+        Gate::authorize('download', $invoice);
+
+        return Pdf::loadView('tenant.invoices.pdf', ['invoice' => $invoice->load('items')])
+            ->setOption('isFontSubsettingEnabled', true)
+            ->setPaper('a4')
+            ->download("{$invoice->invoice_number}.pdf");
     }
 
     /**

@@ -40,6 +40,9 @@
             @can('update', $invoice)
                 <a href="{{ route('tenant.invoices.edit', $invoice) }}" class="btn btn-secondary"><x-icon name="edit" class="i" /> Edit</a>
             @endcan
+            @can('download', $invoice)
+                <a href="{{ route('tenant.invoices.pdf', $invoice) }}" @class(['btn', 'btn-secondary' => auth()->user()->can('markPaid', $invoice)])><x-icon name="download" class="i" /> Download PDF</a>
+            @endcan
             @can('markPaid', $invoice)
                 <form method="POST" action="{{ route('tenant.invoices.paid', $invoice) }}">
                     @csrf

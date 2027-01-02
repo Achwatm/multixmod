@@ -12,7 +12,7 @@
     <div class="page-head">
         <div>
             <h1>Invoices <span class="badge">{{ $counts->sum() }}</span></h1>
-            <p class="muted">{{ $isAgent ? 'Drafts, issued and paid invoices.' : 'Invoices made out to you. Open one to see it.' }}</p>
+            <p class="muted">{{ $isAgent ? 'Drafts, issued and paid invoices.' : 'Invoices made out to you. Open one to see it or download the PDF.' }}</p>
         </div>
         @can('create', \App\Models\Invoice::class)
             <div class="head-actions">
@@ -66,6 +66,9 @@
                         <summary aria-label="Actions for {{ $invoice->title() }}"><x-icon name="more" class="i" /></summary>
                         <div class="dropdown-menu">
                             <a href="{{ route('tenant.invoices.show', $invoice) }}"><x-icon name="eye" class="i" /> Preview</a>
+                            @can('download', $invoice)
+                                <a href="{{ route('tenant.invoices.pdf', $invoice) }}"><x-icon name="download" class="i" /> Download PDF</a>
+                            @endcan
                             @can('update', $invoice)
                                 <a href="{{ route('tenant.invoices.edit', $invoice) }}"><x-icon name="edit" class="i" /> Edit</a>
                             @endcan

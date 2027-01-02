@@ -9,7 +9,7 @@ use App\Models\Tenant;
 use App\Models\User;
 
 /**
- * Admins and employees make and handle invoices; clients see the issued ones made out to them.
+ * Admins and employees make and handle invoices; clients see and download the issued ones made out to them.
  */
 class InvoicePolicy
 {
@@ -21,6 +21,11 @@ class InvoicePolicy
     public function view(User $user, Invoice $invoice): bool
     {
         return $this->viewAny($user) && ($this->isAgent($user) || ($invoice->customer_id === $user->id && ! $invoice->isDraft()));
+    }
+
+    public function download(User $user, Invoice $invoice): bool
+    {
+        return $this->view($user, $invoice) && ! $invoice->isDraft();
     }
 
     public function create(User $user): bool
