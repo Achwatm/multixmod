@@ -23,6 +23,7 @@ export default defineConfig({
                 'resources/css/tenant/tickets.css',
                 'resources/css/tenant/orders.css',
                 'resources/css/tenant/messages.css',
+                'resources/css/tenant/invoices.css',
                 'resources/css/tenant/auth-layouts.css',
                 ...layouts.map((layout) => `resources/css/layouts/${layout}.css`),
                 'resources/js/app.js',

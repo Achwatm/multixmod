@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\CartController;
 use App\Http\Controllers\Tenant\ClientController;
 use App\Http\Controllers\Tenant\InboxController;
+use App\Http\Controllers\Tenant\InvoiceController;
+use App\Http\Controllers\Tenant\InvoiceSettingsController;
 use App\Http\Controllers\Tenant\MessageController;
 use App\Http\Controllers\Tenant\OrderController;
 use App\Http\Controllers\Tenant\ProductCategoryController;
@@ -153,6 +155,18 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
             Route::post('/checkout', 'place')->name('.place');
         });
         Route::resource('orders', OrderController::class)->except(['create', 'store']);
+
+        Route::get('/invoices/settings', [InvoiceSettingsController::class, 'edit'])->name('invoices.settings');
+        Route::put('/invoices/settings', [InvoiceSettingsController::class, 'update'])->name('invoices.settings.update');
+        Route::controller(InvoiceController::class)->group(function () {
+            Route::get('/invoices/clients', 'searchClients')->name('invoices.clients');
+            Route::get('/invoices/products', 'searchProducts')->name('invoices.products');
+            Route::post('/invoices/{invoice}/issue', 'issue')->whereNumber('invoice')->name('invoices.issue');
+            Route::post('/invoices/{invoice}/paid', 'markPaid')->whereNumber('invoice')->name('invoices.paid');
+            Route::post('/invoices/{invoice}/unpaid', 'markUnpaid')->whereNumber('invoice')->name('invoices.unpaid');
+            Route::post('/invoices/{invoice}/cancel', 'cancel')->whereNumber('invoice')->name('invoices.cancel');
+        });
+        Route::resource('invoices', InvoiceController::class)->where(['invoice' => '[0-9]+']);
 
         Route::controller(InboxController::class)->prefix('messages/inbox')->name('messages.inbox')->group(function () {
             Route::get('/', 'index');
