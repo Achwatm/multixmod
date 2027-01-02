@@ -8,6 +8,7 @@ if (thread) {
 document.querySelectorAll('[data-chat-form]').forEach((form) => {
     const input = form.querySelector('[data-chat-input]');
     const button = form.querySelector('button[type="submit"]');
+    let sending = false;
 
     const resize = () => {
         input.style.height = 'auto';
@@ -21,18 +22,29 @@ document.querySelectorAll('[data-chat-form]').forEach((form) => {
     input.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && matchMedia('(pointer: fine)').matches) {
             event.preventDefault();
-            if (input.value.trim()) {
+            if (input.value.trim() && !event.repeat) {
                 form.requestSubmit();
             }
         }
     });
 
+    // Sending reloads the page, which can take a moment; every later Enter or click until then is ignored.
     form.addEventListener('submit', (event) => {
-        if (!input.value.trim()) {
+        if (sending || !input.value.trim()) {
             event.preventDefault();
             return;
         }
+        sending = true;
+        input.readOnly = true;
         button.disabled = true;
+    });
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            sending = false;
+            input.readOnly = false;
+            button.disabled = false;
+        }
     });
 
     if (thread && !input.value) {
