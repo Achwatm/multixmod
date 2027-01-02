@@ -24,7 +24,10 @@
                 </button>
             @endcan
             @can('update', $product)
-                <a href="{{ route('tenant.products.edit', $product) }}" class="btn"><x-icon name="edit" class="i" /> Edit</a>
+                <a href="{{ route('tenant.products.edit', $product) }}" @class(['btn', 'btn-secondary' => auth()->user()->can('buy', \App\Models\Order::class)])><x-icon name="edit" class="i" /> Edit</a>
+            @endcan
+            @can('buy', \App\Models\Order::class)
+                @include('tenant.products.partials.add-to-cart', ['product' => $product, 'quantity' => true])
             @endcan
         </div>
     </div>
@@ -32,6 +35,7 @@
     @if (session('status'))
         <div class="status">{{ session('status') }}</div>
     @endif
+    @error('cart') <div class="status status-error">{{ $message }}</div> @enderror
 
     <div class="detail-grid">
         <div class="card">
@@ -42,7 +46,9 @@
                 <dt>Category</dt><dd>{{ $product->category?->name ?? '—' }}</dd>
                 <dt>Type</dt><dd>{{ $product->type->label() }}</dd>
                 <dt>Stock</dt><dd class="num">{{ $product->stock_quantity }}</dd>
-                <dt>Slug</dt><dd><code class="db">{{ $product->slug }}</code></dd>
+                @can('update', $product)
+                    <dt>Slug</dt><dd><code class="db">{{ $product->slug }}</code></dd>
+                @endcan
                 <dt>Added</dt><dd>{{ $product->created_at?->format('d M Y, H:i') }}</dd>
                 <dt>Updated</dt><dd>{{ $product->updated_at?->format('d M Y, H:i') }}</dd>
             </dl>
@@ -54,8 +60,10 @@
                 <dt>Price</dt><dd class="num">{{ $product->money($product->price) }}</dd>
                 <dt>VAT</dt><dd class="num">{{ rtrim(rtrim($product->tax_rate, '0'), '.') }}%</dd>
                 <dt>Price incl. VAT</dt><dd class="num">{{ $product->money($product->grossPrice()) }}</dd>
-                <dt>Purchase price</dt><dd class="num">{{ $product->money($product->purchase_price) ?? '—' }}</dd>
-                <dt>Margin</dt><dd class="num">{{ $product->money($product->margin()) ?? '—' }}</dd>
+                @can('update', $product)
+                    <dt>Purchase price</dt><dd class="num">{{ $product->money($product->purchase_price) ?? '—' }}</dd>
+                    <dt>Margin</dt><dd class="num">{{ $product->money($product->margin()) ?? '—' }}</dd>
+                @endcan
                 <dt>Currency</dt><dd>{{ $product->currency->value }}</dd>
             </dl>
         </div>

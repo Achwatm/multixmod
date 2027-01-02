@@ -23,13 +23,16 @@
         <div class="status">{{ session('status') }}</div>
     @endif
 
+    @error('cart') <div class="status status-error">{{ $message }}</div> @enderror
+
     @include('tenant.products.partials.tabs', ['tab' => 'products'])
+    @php($canBuy = auth()->user()->can('buy', \App\Models\Order::class))
 
     <div class="card t-list">
         @if ($products->isEmpty())
             <p class="empty">No products yet.</p>
         @else
-            <div class="t-row p-row t-head">
+            <div @class(['t-row', 'p-row', 't-head', 'buy' => $canBuy])>
                 <span>Product</span>
                 <span>Category</span>
                 <span>Type</span>
@@ -39,7 +42,7 @@
             </div>
 
             @foreach ($products as $product)
-                <div class="t-row p-row">
+                <div @class(['t-row', 'p-row', 'buy' => $canBuy])>
                     <div class="t-name">
                         <span class="product-mark"><x-icon name="package" class="i" /></span>
                         <div style="min-width: 0">
@@ -51,6 +54,10 @@
                     <div class="t-cell"><span class="badge">{{ $product->type->label() }}</span></div>
                     <div class="t-cell num">{{ $product->money($product->price) }}</div>
                     <div class="t-cell num">{{ $product->stock_quantity }}</div>
+                    <div class="row-actions">
+                    @if ($canBuy)
+                        @include('tenant.products.partials.add-to-cart', ['product' => $product, 'compact' => true])
+                    @endif
                     <details class="dropdown">
                         <summary aria-label="Actions for {{ $product->name }}"><x-icon name="more" class="i" /></summary>
                         <div class="dropdown-menu">
@@ -65,6 +72,7 @@
                             @endcan
                         </div>
                     </details>
+                    </div>
                 </div>
             @endforeach
         @endif
