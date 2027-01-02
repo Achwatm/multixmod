@@ -40,6 +40,7 @@
                 <span class="tl-mobile-brand"><span class="logo-mark"><x-tenant-initial :tenant="$tenant" /></span> {{ $tenant->name }}</span>
                 <span class="tl-title">@yield('title')</span>
                 <div class="tl-actions">
+                    @include('tenant.layouts.partials.cart')
                     @include('partials.theme-switch', ['action' => route('tenant.theme')])
                     <span class="tl-mobile-only">@include('tenant.layouts.partials.logout')</span>
                 </div>

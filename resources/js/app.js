@@ -14,3 +14,4 @@ import './layouts/brand';
 import './layouts/rail';
 import './layouts/dual';
 import './layouts/mega';
+import './components/cart';

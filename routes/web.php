@@ -9,7 +9,9 @@ use App\Http\Controllers\Admin\TenantCustomFieldController;
 use App\Http\Controllers\Admin\TenantModuleController;
 use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Tenant\CartController;
 use App\Http\Controllers\Tenant\ClientController;
+use App\Http\Controllers\Tenant\OrderController;
 use App\Http\Controllers\Tenant\ProductCategoryController;
 use App\Http\Controllers\Tenant\ProductController;
 use App\Http\Controllers\Tenant\TicketCategoryController;
@@ -138,5 +140,15 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         // Registered before the tickets resource, so "categories" isn't read as a ticket number.
         Route::resource('tickets/categories', TicketCategoryController::class)->except('show')->names('tickets.categories');
         Route::resource('tickets', TicketController::class);
+
+        Route::controller(CartController::class)->prefix('cart')->name('cart')->group(function () {
+            Route::get('/', 'show');
+            Route::post('/items', 'add')->name('.add');
+            Route::patch('/items/{item}', 'updateItem')->name('.items.update');
+            Route::delete('/items/{item}', 'removeItem')->name('.items.destroy');
+            Route::get('/checkout', 'checkout')->name('.checkout');
+            Route::post('/checkout', 'place')->name('.place');
+        });
+        Route::resource('orders', OrderController::class)->except(['create', 'store']);
     });
 });

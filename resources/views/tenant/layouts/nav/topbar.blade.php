@@ -15,6 +15,7 @@
                 @endforeach
             </nav>
             <div class="tl-actions">
+                @include('tenant.layouts.partials.cart')
                 @include('partials.theme-switch', ['action' => route('tenant.theme')])
                 <span class="avatar tl-desktop-only" title="{{ $user->name }}">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
                 <span class="tl-desktop-only">@include('tenant.layouts.partials.logout')</span>

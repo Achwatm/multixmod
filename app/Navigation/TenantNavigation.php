@@ -3,6 +3,7 @@
 namespace App\Navigation;
 
 use App\Models\Client;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\Ticket;
 use App\Models\User;
@@ -19,6 +20,7 @@ class TenantNavigation
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home', 'route' => 'tenant.dashboard', 'description' => 'Your overview'],
             ['key' => 'clients', 'label' => 'Clients', 'icon' => 'briefcase', 'route' => 'tenant.clients.index', 'pattern' => 'tenant.clients.*', 'description' => 'Client companies and contact people', 'can' => ['viewAny', Client::class]],
             ['key' => 'products', 'label' => 'Products', 'icon' => 'package', 'route' => 'tenant.products.index', 'pattern' => 'tenant.products.*', 'description' => 'Products, services and their categories', 'can' => ['viewAny', Product::class]],
+            ['key' => 'orders', 'label' => 'Orders', 'icon' => 'clipboard', 'route' => 'tenant.orders.index', 'pattern' => 'tenant.orders.*', 'description' => 'Placed orders and their status', 'can' => ['viewAny', Order::class]],
             ['key' => 'tickets', 'label' => 'Tickets', 'icon' => 'ticket', 'route' => 'tenant.tickets.index', 'pattern' => 'tenant.tickets.*', 'description' => 'Support requests and their status', 'can' => ['viewAny', Ticket::class]],
             ['key' => 'users', 'label' => 'Users', 'icon' => 'users', 'route' => 'tenant.users.index', 'pattern' => 'tenant.users.*', 'description' => 'People with access to this portal', 'can' => ['viewAny', User::class]],
             ['key' => 'account', 'label' => 'Account', 'icon' => 'user', 'children' => [
