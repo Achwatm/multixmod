@@ -25,13 +25,19 @@
         ['Tenant management with live preview', true],
         ['Theme library with colour picker', true],
         ['Responsive navigation layouts', true],
-        ['Light and dark mode per user', true],
+        ['Sign-in page layouts per tenant', true],
+        ['SVG icons per tenant', true],
+        ['Light and dark mode for everyone', true],
         ['Tenant user log in', true],
         ['Tenant user management', true],
         ['Modules switched on per tenant', true],
+        ['Public landing page per tenant', true],
         ['Client management', true],
         ['Product catalogue with categories', true],
-        ['Custom client fields and product attributes', true],
+        ['Support tickets with categories', true],
+        ['Orders with a cart and checkout', true],
+        ['Stock kept in step with orders', true],
+        ['Custom fields in every module', true],
         ['Creating new tenants', false],
         ['Two-factor authentication', false],
         ['Tenant switching for staff', false],
@@ -151,7 +157,7 @@
                         ['building', 'Tenants', 'Every organisation is a tenant with its own domain and its own database.', ['Own domain', 'Own database', 'Users never mix']],
                         ['users', 'Staff', 'Platform staff log in centrally and support the tenants they look after.', ['Admin, manager or support', 'Access per tenant', 'One login for all']],
                         ['database', 'Landlord', 'A central database that routes every request to the right tenant.', ['Tenants and staff', 'Themes and layouts', 'Modules per tenant']],
-                        ['shield', 'Tenant users', 'Each tenant has its own people, with roles that decide what they can do.', ['Admins manage everyone', 'Employees manage clients', 'Clients see their portal']],
+                        ['shield', 'Tenant users', 'Each tenant has its own people, with roles that decide what they can do.', ['Admins manage everyone', 'Employees handle clients and orders', 'Clients shop and raise tickets']],
                     ] as [$icon, $title, $text, $facts])
                         <div class="card role">
                             <div class="icon"><x-icon :name="$icon" class="icon-svg" /></div>
@@ -208,7 +214,7 @@
                 <div class="section-head">
                     <div class="eyebrow">Branding</div>
                     <h2>Every portal its own look</h2>
-                    <p>Staff choose a theme and a navigation layout for each tenant, with a live preview before saving.</p>
+                    <p>Staff choose a theme, a navigation layout, a sign-in page and an icon for each tenant, with a live preview before saving.</p>
                 </div>
 
                 <div class="cards brand-cards">
@@ -237,8 +243,18 @@
                                 <span class="layout-glyph glyph-{{ $layout->group->value }}" title="{{ $layout->name }}"><i></i><b></b></span>
                             @endforeach
                         </div>
-                        <h3>{{ $layoutCount }} {{ Str::plural('layout', $layoutCount) }}</h3>
+                        <h3>{{ $layoutCount }} navigation {{ Str::plural('layout', $layoutCount) }}</h3>
                         <p>Sidebars, rails and top bars. Every layout is responsive and works on phones.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="layout-grid" aria-hidden="true">
+                            @foreach ($authLayouts as $layout)
+                                <span class="layout-glyph auth-glyph glyph-{{ Str::afterLast($layout->view, '.') }}" title="{{ $layout->name }}"><i></i><b></b></span>
+                            @endforeach
+                        </div>
+                        <h3>{{ $authLayouts->count() }} sign-in {{ Str::plural('page', $authLayouts->count()) }}</h3>
+                        <p>Split screens, a boxed dialog, a centred form or a banner, all in the tenant's colours.</p>
                     </div>
 
                     <div class="card">
@@ -247,7 +263,7 @@
                             <span class="mode-dark"><x-icon name="moon" class="icon-svg" /><i></i><i></i></span>
                         </div>
                         <h3>Light and dark</h3>
-                        <p>Every user picks light or dark mode, and the choice is remembered across devices.</p>
+                        <p>Every user picks light or dark mode, remembered across devices. Visitors can switch too, on landing and sign-in pages.</p>
                     </div>
                 </div>
             </div>
@@ -327,6 +343,7 @@
                     <span>Laravel Fortify</span>
                     <span>Vite</span>
                     <span>TiDB Cloud</span>
+                    <span>Backblaze B2</span>
                     <span>Docker</span>
                     <span>Render</span>
                 </div>

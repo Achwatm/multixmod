@@ -60,6 +60,7 @@ Route::domain(config('fortify.domain'))->group(function () use ($fortifyRoutes) 
             'layouts' => Layout::query()->ofType(LayoutType::App)->where('is_active', true)->orderBy('id')->get(),
             'themeCount' => Theme::count(),
             'layoutCount' => Layout::query()->ofType(LayoutType::App)->count(),
+            'authLayouts' => Layout::query()->ofType(LayoutType::Auth)->active()->get(),
         ]);
     })->name('home');
 

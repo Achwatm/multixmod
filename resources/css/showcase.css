@@ -109,6 +109,7 @@
 .route code { padding: 1px 6px; font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; }
 
 /* Branding */
+.brand-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .brand-cards .card { display: flex; flex-direction: column; }
 .brand-cards .card > :first-child { display: grid; height: 136px; margin-bottom: 22px; }
 .theme-stack { grid-template-columns: 1fr 1fr; align-content: center; gap: 8px; }
@@ -119,6 +120,16 @@
 .layout-glyph b { position: absolute; inset: auto 8px 8px auto; width: 45%; height: 12px; background: var(--border); border-radius: 3px; }
 .glyph-sidebar i { inset: 0 auto 0 0; width: 28%; }
 .glyph-topbar i { inset: 0 0 auto 0; height: 26%; }
+.auth-glyph b { inset: 30% auto auto 12%; width: 28%; height: 40%; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; }
+.glyph-split i { inset: 0 0 0 52%; }
+.glyph-split-reverse i { inset: 0 52% 0 0; }
+.glyph-split-reverse b { inset: 30% 12% auto auto; }
+.glyph-boxed::before { content: ""; position: absolute; inset: 20% 12%; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.glyph-boxed i { inset: 20% 12% 20% 50%; border-radius: 0 4px 4px 0; }
+.glyph-boxed b { inset: 34% auto auto 18%; width: 24%; height: 32%; border: 0; background: var(--border); }
+.glyph-centered i { display: none; }
+.glyph-centered b, .glyph-banner b { inset: 28% auto auto 34%; width: 32%; height: 48%; }
+.glyph-banner i { inset: 0 0 auto 0; height: 42%; }
 .mode-split { grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; }
 .mode-split > span { display: grid; align-content: center; gap: 8px; padding: 16px; }
 .mode-split i { height: 8px; border-radius: 4px; }
@@ -190,6 +201,7 @@
 }
 
 @media (max-width: 760px) {
+    .brand-cards { grid-template-columns: minmax(0, 1fr); }
     .portals { height: 280px; margin-top: 48px; }
     .portal-center { height: 270px; }
     .portal-left, .portal-right { display: none; }
