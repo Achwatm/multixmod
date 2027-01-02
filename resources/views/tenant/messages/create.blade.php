@@ -51,19 +51,10 @@
                             <textarea id="body" name="body" rows="4" required maxlength="5000" placeholder="Write a message">{{ old('body') }}</textarea>
                             @error('body') <div class="error">{{ $message }}</div> @enderror
                         </div>
-                        @if ($relatedOptions)
+                        @if ($relatedTypes)
                             <div class="field">
-                                <label for="related">About <span class="optional">optional</span></label>
-                                <select id="related" name="related">
-                                    <option value="">Not about an order or ticket</option>
-                                    @foreach ($relatedOptions as $group => $options)
-                                        <optgroup label="{{ $group }}">
-                                            @foreach ($options as $optionKey => $optionLabel)
-                                                <option value="{{ $optionKey }}" @selected(old('related', $related) === $optionKey)>{{ Str::limit($optionLabel, 70) }}</option>
-                                            @endforeach
-                                        </optgroup>
-                                    @endforeach
-                                </select>
+                                <span class="field-label">About <span class="optional">optional</span></span>
+                                @include('tenant.messages.partials.related-picker')
                                 @error('related') <div class="error">{{ $message }}</div> @enderror
                             </div>
                         @endif
@@ -107,4 +98,6 @@
             </div>
         </section>
     </div>
+
+    @include('tenant.messages.partials.related-modal')
 @endsection

@@ -16,3 +16,4 @@ import './layouts/dual';
 import './layouts/mega';
 import './components/cart';
 import './components/chat';
+import './components/related-picker';

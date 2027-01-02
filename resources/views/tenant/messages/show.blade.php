@@ -102,7 +102,7 @@
                     <label for="chat-body" class="visually-hidden">Message</label>
                     <textarea id="chat-body" name="body" rows="1" maxlength="5000" required placeholder="Write a message" data-chat-input>{{ old('body') }}</textarea>
                     <div class="chat-composer-bar">
-                        @include('tenant.messages.partials.related-select')
+                        @include('tenant.messages.partials.related-picker')
                         <span class="chat-hint">Enter sends, Shift+Enter adds a line</span>
                         <button type="submit" class="btn chat-send"><x-icon name="send" class="i" /> Send</button>
                     </div>
@@ -110,4 +110,6 @@
             @endcan
         </section>
     </div>
+
+    @include('tenant.messages.partials.related-modal')
 @endsection

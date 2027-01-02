@@ -163,6 +163,7 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         Route::controller(MessageController::class)->prefix('messages')->name('messages')->group(function () {
             Route::get('/', 'index');
             Route::get('/new', 'create')->name('.create');
+            Route::get('/related', 'searchRelated')->name('.related');
             Route::post('/', 'store')->name('.store');
             Route::post('/groups', 'storeGroup')->name('.groups.store');
             Route::get('/{conversation}', 'show')->whereNumber('conversation')->name('.show');

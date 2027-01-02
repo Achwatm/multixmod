@@ -12,6 +12,7 @@ use App\Models\Conversation;
 use App\Models\Message;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -43,7 +44,7 @@ class MessageController extends Controller
             'conversations' => $this->conversations($user),
             'recipients' => Conversation::recipientsFor($user),
             'members' => User::query()->where('is_active', true)->whereKeyNot($user->id)->orderBy('name')->get(),
-            'relatedOptions' => Message::relatedOptions($user),
+            'relatedTypes' => Message::relatedTypes($user),
             'related' => $related && $user->can('view', $related) ? $request->query('related') : null,
             'recipientId' => $request->integer('to') ?: null,
         ]);
@@ -111,7 +112,7 @@ class MessageController extends Controller
             'hasEarlier' => $hasEarlier,
             'isEarlierPage' => (bool) $before,
             'conversations' => $this->conversations($user),
-            'relatedOptions' => Message::relatedOptions($user),
+            'relatedTypes' => Message::relatedTypes($user),
             'addable' => $user->can('manageMembers', $conversation)
                 ? User::query()->where('is_active', true)->whereKeyNot($conversation->participants->modelKeys())->orderBy('name')->get()
                 : new Collection,
@@ -170,6 +171,18 @@ class MessageController extends Controller
         $conversation->markReadBy($user);
 
         return redirect()->route('tenant.messages.show', $conversation);
+    }
+
+    /**
+     * Orders or tickets for the link dialog, loaded as the user types.
+     */
+    public function searchRelated(Request $request): JsonResponse
+    {
+        Gate::authorize('viewAny', Conversation::class);
+
+        return response()->json([
+            'data' => Message::searchRelated($request->user(), (string) $request->query('type'), trim((string) $request->query('q'))),
+        ]);
     }
 
     /**

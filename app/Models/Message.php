@@ -94,25 +94,70 @@ class Message extends Model
     }
 
     /**
-     * Recent orders and tickets the user can open, for the "About" menu when writing.
+     * The kinds of records the user can link a message to, with their tab names.
      *
-     * @return array<string, array<string, string>>
+     * @return array<string, string>
      */
-    public static function relatedOptions(User $user): array
+    public static function relatedTypes(User $user): array
     {
-        $options = [];
+        return array_filter([
+            'order' => $user->can('viewAny', Order::class) ? 'Orders' : null,
+            'ticket' => $user->can('viewAny', Ticket::class) ? 'Tickets' : null,
+        ]);
+    }
 
-        if ($user->can('viewAny', Order::class)) {
-            $options['Orders'] = Order::query()->visibleTo($user)->with(['client', 'creator'])->latest('ordered_at')->limit(30)->get()
-                ->mapWithKeys(fn (Order $order) => ["order:{$order->id}" => "{$order->order_number}, {$order->customerName()}"])->all();
+    /**
+     * Orders or tickets the user can open, matching the search or the most recent ones, for the link dialog.
+     *
+     * @return list<array{key: string, title: string, text: string, status: string, date: ?string, label: string}>
+     */
+    public static function searchRelated(User $user, string $type, string $term): array
+    {
+        if (! array_key_exists($type, static::relatedTypes($user))) {
+            return [];
         }
 
-        if ($user->can('viewAny', Ticket::class)) {
-            $options['Tickets'] = Ticket::query()->visibleTo($user)->latest('last_activity_at')->limit(30)->get()
-                ->mapWithKeys(fn (Ticket $ticket) => ["ticket:{$ticket->id}" => "{$ticket->ticket_number} {$ticket->subject}"])->all();
+        $like = '%'.addcslashes($term, '\\%_').'%';
+
+        if ($type === 'order') {
+            return Order::query()
+                ->visibleTo($user)
+                ->with(['client', 'creator'])
+                ->when($term !== '', fn ($query) => $query->where(fn ($query) => $query
+                    ->where('order_number', 'like', $like)
+                    ->orWhereHas('client', fn ($query) => $query->where('first_name', 'like', $like)->orWhere('last_name', 'like', $like)->orWhere('company_name', 'like', $like))
+                    ->orWhereHas('creator', fn ($query) => $query->where('name', 'like', $like))))
+                ->latest('ordered_at')
+                ->limit(10)
+                ->get()
+                ->map(fn (Order $order) => [
+                    'key' => "order:{$order->id}",
+                    'title' => $order->order_number,
+                    'text' => $order->customerName(),
+                    'status' => $order->status->label(),
+                    'date' => $order->ordered_at?->format('d M Y'),
+                    'label' => static::labelFor($order),
+                ])
+                ->all();
         }
 
-        return array_filter($options);
+        return Ticket::query()
+            ->visibleTo($user)
+            ->when($term !== '', fn ($query) => $query->where(fn ($query) => $query
+                ->where('ticket_number', 'like', $like)
+                ->orWhere('subject', 'like', $like)))
+            ->latest('last_activity_at')
+            ->limit(10)
+            ->get()
+            ->map(fn (Ticket $ticket) => [
+                'key' => "ticket:{$ticket->id}",
+                'title' => $ticket->ticket_number,
+                'text' => $ticket->subject,
+                'status' => $ticket->status->label(),
+                'date' => $ticket->last_activity_at?->format('d M Y'),
+                'label' => static::labelFor($ticket),
+            ])
+            ->all();
     }
 
     /**
@@ -153,9 +198,14 @@ class Message extends Model
      */
     public function relatedLabel(): ?string
     {
+        return $this->related ? static::labelFor($this->related) : null;
+    }
+
+    public static function labelFor(Model $record): ?string
+    {
         return match (true) {
-            $this->related instanceof Order => $this->related->order_number,
-            $this->related instanceof Ticket => "{$this->related->ticket_number} {$this->related->subject}",
+            $record instanceof Order => $record->order_number,
+            $record instanceof Ticket => "{$record->ticket_number} {$record->subject}",
             default => null,
         };
     }
