@@ -9,6 +9,8 @@
 @section('content')
     @php($canGroup = auth()->user()->can('createGroup', \App\Models\Conversation::class))
 
+    @include('tenant.messages.partials.tabs')
+
     <div class="chat-app is-open">
         @include('tenant.messages.partials.list')
 

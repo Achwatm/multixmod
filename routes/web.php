@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\TenantStaffController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Tenant\CartController;
 use App\Http\Controllers\Tenant\ClientController;
+use App\Http\Controllers\Tenant\InboxController;
 use App\Http\Controllers\Tenant\MessageController;
 use App\Http\Controllers\Tenant\OrderController;
 use App\Http\Controllers\Tenant\ProductCategoryController;
@@ -153,6 +154,12 @@ Route::middleware([NeedsTenant::class, EnsureValidTenantSession::class])->name('
         });
         Route::resource('orders', OrderController::class)->except(['create', 'store']);
 
+        Route::controller(InboxController::class)->prefix('messages/inbox')->name('messages.inbox')->group(function () {
+            Route::get('/', 'index');
+            Route::post('/read', 'markAllRead')->name('.read');
+            Route::get('/{message}', 'show')->whereNumber('message')->name('.show');
+            Route::patch('/{message}', 'update')->whereNumber('message')->name('.update');
+        });
         Route::controller(MessageController::class)->prefix('messages')->name('messages')->group(function () {
             Route::get('/', 'index');
             Route::get('/new', 'create')->name('.create');

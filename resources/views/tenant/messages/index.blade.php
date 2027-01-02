@@ -11,6 +11,8 @@
         <div class="status">{{ session('status') }}</div>
     @endif
 
+    @include('tenant.messages.partials.tabs')
+
     <div class="chat-app">
         @include('tenant.messages.partials.list')
 

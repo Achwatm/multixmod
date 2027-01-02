@@ -10,6 +10,8 @@
     @php($viewer = auth()->user())
     @php($other = $conversation->isGroup() ? null : $conversation->otherParticipant($viewer))
 
+    @include('tenant.messages.partials.tabs')
+
     <div class="chat-app is-open">
         @include('tenant.messages.partials.list')
 

@@ -1,7 +1,7 @@
 @php($viewer = auth()->user())
 <aside class="chat-list" aria-label="Chats">
     <div class="chat-list-head">
-        <h1>Messages</h1>
+        <h1>Chats</h1>
         <a href="{{ route('tenant.messages.create') }}" @class(['btn', 'btn-sm', 'btn-secondary' => request()->routeIs('tenant.messages.create')])><x-icon name="plus" class="i" /> New</a>
     </div>
 

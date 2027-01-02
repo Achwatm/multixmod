@@ -11,9 +11,10 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Spatie\Multitenancy\Models\Concerns\UsesTenantConnection;
 
 /**
- * One message in a chat, optionally about an order or a ticket.
+ * A message in a chat, or a single message in one person's inbox (with no sender when the system sends it).
+ * Either can be about an order or a ticket.
  */
-#[Fillable(['user_id', 'body', 'is_system', 'related_type', 'related_id'])]
+#[Fillable(['user_id', 'recipient_id', 'subject', 'body', 'is_system', 'related_type', 'related_id', 'read_at'])]
 class Message extends Model
 {
     use UsesTenantConnection;
@@ -30,18 +31,55 @@ class Message extends Model
     {
         return [
             'is_system' => 'boolean',
+            'read_at' => 'datetime',
         ];
     }
 
     protected static function booted(): void
     {
         static::created(function (Message $message) {
+            if (! $message->conversation_id) {
+                return;
+            }
+
             $message->conversation()->update(['last_message_at' => $message->created_at]);
 
             if ($message->user_id) {
                 $message->conversation->participants()->updateExistingPivot($message->user_id, ['last_read_message_id' => $message->id]);
             }
         });
+    }
+
+    /**
+     * Puts a single message in each recipient's inbox. Without a sender it comes from the system.
+     *
+     * @param  User|iterable<User>  $recipients
+     */
+    public static function sendToInbox(User|iterable $recipients, string $subject, string $body, ?Model $related = null, ?User $sender = null): void
+    {
+        foreach ($recipients instanceof User ? [$recipients] : $recipients as $recipient) {
+            static::create([
+                'recipient_id' => $recipient->id,
+                'user_id' => $sender?->id,
+                'subject' => $subject,
+                'body' => $body,
+                'related_type' => $related?->getMorphClass(),
+                'related_id' => $related?->getKey(),
+            ]);
+        }
+    }
+
+    public function isInbox(): bool
+    {
+        return $this->conversation_id === null;
+    }
+
+    /**
+     * Who the message is from, as shown in lists.
+     */
+    public function senderName(): string
+    {
+        return $this->user_id ? ($this->sender?->name ?? 'Former user') : 'System';
     }
 
     /**
@@ -78,14 +116,27 @@ class Message extends Model
     }
 
     /**
-     * Messages in the user's own chats.
+     * Messages in the user's own chats and inbox.
      *
      * @param  Builder<Message>  $query
      */
     #[Scope]
     protected function visibleTo(Builder $query, User $user): void
     {
-        $query->whereHas('conversation.participants', fn ($query) => $query->whereKey($user->id));
+        $query->where(fn ($query) => $query
+            ->whereHas('conversation.participants', fn ($query) => $query->whereKey($user->id))
+            ->orWhere(fn ($query) => $query->whereNull('conversation_id')->where('recipient_id', $user->id)));
+    }
+
+    /**
+     * The single messages sent to the user.
+     *
+     * @param  Builder<Message>  $query
+     */
+    #[Scope]
+    protected function inbox(Builder $query, User $user): void
+    {
+        $query->whereNull('conversation_id')->where('recipient_id', $user->id);
     }
 
     /**
@@ -123,6 +174,14 @@ class Message extends Model
     public function sender(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function recipient(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'recipient_id');
     }
 
     /**
