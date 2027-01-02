@@ -3,7 +3,7 @@
 @section('title', "{$ticket->ticket_number} {$ticket->subject}")
 
 @push('styles')
-    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/tickets.css'])
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/tickets.css', 'resources/css/tenant/messages.css'])
 @endpush
 
 @section('content')
@@ -78,6 +78,8 @@
         </div>
 
         @include('partials.manage.custom-fields-card', ['owner' => $ticket, 'relation' => 'ticketFields'])
+
+        @include('tenant.messages.partials.related-card', ['related' => $ticket])
     </div>
 
     @can('delete', $ticket)

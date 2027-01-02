@@ -3,7 +3,7 @@
 @section('title', $order->order_number)
 
 @push('styles')
-    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/orders.css'])
+    @vite(['resources/css/manage/base.css', 'resources/css/manage/people.css', 'resources/css/tenant/orders.css', 'resources/css/tenant/messages.css'])
 @endpush
 
 @section('content')
@@ -107,6 +107,8 @@
         @endif
 
         @include('partials.manage.custom-fields-card', ['owner' => $order, 'relation' => 'orderFields'])
+
+        @include('tenant.messages.partials.related-card', ['related' => $order])
     </div>
 
     @can('delete', $order)
