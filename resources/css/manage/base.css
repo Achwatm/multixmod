@@ -45,6 +45,11 @@ code.db { padding: 2px 8px; font-size: 13px; background: var(--surface-2); borde
 .page-tabs a { display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; padding: 10px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--muted); border-bottom: 2px solid transparent; }
 .page-tabs a:hover { color: var(--text); text-decoration: none; }
 .page-tabs a.active { color: var(--accent); border-color: var(--accent); }
+.status-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+.status-filter a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+.status-filter a:hover { color: var(--text); text-decoration: none; }
+.status-filter a.active { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--accent-soft); }
+.status-filter small { font-size: 12px; font-weight: 600; opacity: .8; }
 .empty { padding: 40px 24px; text-align: center; color: var(--muted); }
 
 .dropdown { position: relative; justify-self: end; }
