@@ -35,6 +35,10 @@ class Module extends Model
             'Process' => 'workflow',
             'CustomList' => 'list',
             'LandingPage' => 'globe',
+            'ActivityLog' => 'activity',
+            'Event' => 'calendar',
+            'Notification' => 'bell',
+            'Document' => 'file',
             default => 'puzzle',
         };
     }
